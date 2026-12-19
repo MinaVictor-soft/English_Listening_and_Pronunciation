@@ -9,7 +9,7 @@ fidelity. Use participant codes only (`P01`, `P02`, …) — never a name.
 Two related but distinct records:
 - **Attendance** — who was present/absent, per session, per participant
   code — needed to interpret missing data and apply the attrition threshold
-  in `Session_Implementation_Guide.md`.
+  in `../02_Research_Design/School_Fieldwork_Protocol.md`.
 - **Implementation fidelity** — whether each session was actually delivered
   as planned (right activities, right duration, right level of
   researcher/teacher support) — needed so that a null or unexpected result

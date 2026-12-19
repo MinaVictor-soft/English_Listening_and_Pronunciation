@@ -1,94 +1,76 @@
-# Session Implementation Guide — DRAFT, PENDING APPROVAL
+# دليل المدرب المبسّط لتشغيل التطبيق — مسودة، في انتظار الاعتماد
+# (Simplified Trainer's Guide — DRAFT, PENDING APPROVAL)
 
-This is the day-to-day operational guide a researcher/teacher follows during
-the actual intervention, once `Readiness_Checklist.md` is fully checked. It
-sits alongside, and does not replace,
-`../02_Research_Design/School_Fieldwork_Protocol.md` (the research-design
-rationale for each phase) — this guide is the room-by-room run sheet.
+هذا دليل بسيط وعملي **للمدربين** الذين سيشغّلون التطبيق (GradMind) مع
+التلاميذ أثناء التدريب، خطوة بخطوة، بدون مصطلحات بحثية معقّدة. إذا احتجت
+تفاصيل أعمق (مثل الموافقات، البيانات، أو التعامل مع حالات نادرة)، ارجع إلى
+الملفات الأخرى في هذا المجلد — لكن هذا الملف وحده يكفي لتشغيل جلسة عادية.
 
-## Placeholders pending confirmation
+**تنبيه مهم:** لا يبدأ أي تدريب فيه تلاميذ حقيقيون إلا بعد اكتمال كل بنود
+`Readiness_Checklist.md` (موافقة المشرف، موافقة المدرسة، موافقة ولي الأمر).
+هذا الدليل يشرح "كيف" تُدار الجلسة، وليس إذنًا بالبدء.
 
-| Item | Placeholder | Confirmed? |
+## معلومات لم تتأكد بعد [TBC]
+
+| البند | الحالي | هل تأكد؟ |
 |---|---|---|
-| Number of intervention sessions | **[TBC — e.g., 6, 8, 10 sessions]** | No |
-| Session duration | **[TBC — e.g., 30, 40, 45 minutes]** | No |
-| Sessions per week | **[TBC]** | No |
-| Total intervention duration (weeks) | **[TBC]** | No |
-| Baseline session(s) | **[TBC — likely 1 session before Session 1]** | No |
-| Post-intervention session(s) | **[TBC — likely 1 session after the last intervention session]** | No |
-| Delayed follow-up (if used) | **[TBC — interval, e.g., 2–4 weeks post]** | No |
-| Attrition/incomplete-case threshold | **[TBC — e.g., missed more than N sessions]** | No |
+| عدد الجلسات | **[لم يتحدد بعد]** | لا |
+| مدة كل جلسة | **[لم تتحدد بعد — مثال: 30 أو 40 دقيقة]** | لا |
 
-Do not fill these in from assumption. Update this table only once the
-supervisor and school confirm each value, and note the confirmation date.
+لا تملأ هذه الخانات من عندك — انتظر تأكيد المشرف/المدرسة.
 
-## Before every session (every single time, not just the first)
+## قبل أي جلسة (في كل مرة)
 
-1. Arrive early enough to set up devices and confirm network/app access
-   before students enter the room.
-2. Run the **device/audio pre-check** from `Troubleshooting_Guide.md` on
-   every device that will be used that session — not a sample of them.
-3. Confirm the day's participant list against the consent/assent records;
-   do not seat a student who lacks on-file consent.
-4. Have `Attendance_and_Fidelity_Log.md` and
-   `Unexpected_Difficulties_Log.md` open/printed and ready before students
-   arrive, not created after the session from memory.
+1. افتح التطبيق على كل الأجهزة قبل دخول التلاميذ بوقت كافٍ، وتأكد أن
+   الصفحة الرئيسية (الشعار + اسم الكلية + أسماء الفريق) تظهر بشكل صحيح.
+2. جرّب الصوت على كل جهاز (ليس جهازًا واحدًا فقط) — اضغط أي زر صوت وتأكد
+   أنه مسموع وواضح.
+3. تأكد أن كل تلميذ سيشارك لديه كود مشارك مُعد مسبقًا (مثل `P01`) — لا
+   تخترع كودًا جديدًا في اللحظة الأخيرة.
+4. إذا واجهت أي مشكلة في هذه الخطوة، راجع `Troubleshooting_Guide.md`.
 
-## Session type: Baseline (pre-intervention)
+## خطوات الجلسة (نفس الخطوات تقريبًا في كل مرة)
 
-1. Welcome students; explain the activity in neutral terms (avoid implying
-   a "right" amount of effort/help is expected).
-2. Administer the vocabulary pretest, then the listening pretest (order
-   **[TBC — consider counterbalancing]**).
-3. Collect responses using the participant code only.
-4. Complete the attendance log and note session duration actually taken.
+1. **رحّب بالتلاميذ** واشرح بإيجاز أنهم سيستخدمون تطبيقًا تعليميًا بسيطًا
+   باللغة الإنجليزية.
+2. من الصفحة الرئيسية، اضغط **"🚀 ابدأ استخدام التطبيق"**.
+3. سيظهر طلب **"أدخل كود المشارك"** — أدخل كود كل تلميذ (`P01`, `P02`, …)
+   بدون كتابة أي اسم، ثم اضغط **"ابدأ الجلسة"**.
+4. دع التلميذ يبدأ بالنشاط الذي حدّدته لهذه الجلسة. الأنشطة المتاحة، من
+   الأسهل للأكثر تفاعلاً:
+   - **🔤 الصوتيات** — تمييز أصوات بسيطة بين كلمتين.
+   - **🗣️ المفردات** — استمع، كرر، ثم استخدم الكلمة (روتين Listen-Repeat-Use).
+   - **🎮 الاختبار** — اختبار مصوّر بالنقاط، يعطي نتيجة نهائية "س من ص"
+     في آخره.
+   - **📖 المسموع** — تمرين فهم مسموع (استماع لفقرة قصيرة ثم أسئلة).
+5. **قاعدة واحدة مهمة:** ساعد التلميذ في أي مشكلة تقنية (الجهاز، الصوت،
+   تسجيل الدخول) فقط. **لا تعطِ له الإجابة الصحيحة** على سؤال داخل النشاط —
+   هذا يغيّر النتيجة الحقيقية.
+6. إذا أراد التلميذ العودة للصفحة الرئيسية، اضغط على **شعار GradMind**
+   أعلى الصفحة في أي وقت.
+7. في نهاية الجلسة، افتح **"📊 بوابة الباحث"** (بكلمة المرور المتفق عليها)
+   وتأكد أن النتائج ظهرت لهذا اليوم، ثم صدّرها (CSV أو JSON) كما هو موضح
+   في `../04_Prototype/README_Setup_and_Run.md`.
 
-## Session type: Intervention (repeat per confirmed schedule)
+## بعد الجلسة
 
-1. Brief orientation to that session's planned activities (per the
-   confirmed content plan for that session number).
-2. Students work through the app's activities for the planned duration.
-   The researcher/teacher is present throughout, helping only with
-   **technical** issues (device, login, audio) — never giving content
-   answers, so engagement data reflects actual app use.
-3. During the session, log (not just at the end):
-   - any device/connectivity/audio/login issue, however minor
-     (`Troubleshooting_Guide.md` + `Unexpected_Difficulties_Log.md`);
-   - implementation fidelity — did the session cover the planned
-     activities in the planned time, or was something skipped/shortened
-     (`Attendance_and_Fidelity_Log.md`).
-4. At session end, spot-check that the app's own event log captured that
-   session's activity (open the researcher portal, confirm recent events
-   exist for today's participant codes) — do not just assume it worked.
-5. Export the day's data (CSV/JSON, per
-   `../04_Prototype/README_Setup_and_Run.md`) before leaving the room, and
-   store it per `Data_Handling_Plan.md`.
+- [ ] سجّل الحضور (من حضر ومن غاب) بالكود فقط.
+- [ ] إذا حدثت أي مشكلة (جهاز، صوت، اتصال)، اكتبها بإيجاز في
+      `Unexpected_Difficulties_Log.md` — حتى لو كانت بسيطة.
+- [ ] صدّر بيانات اليوم واحفظها كما هو موضح في `Data_Handling_Plan.md`.
+- [ ] اترك الجهاز/الغرفة كما كانت.
 
-## Session type: Post-intervention
+## ملاحظة للمشرف البحثي
 
-1. Administer the vocabulary posttest, then the listening posttest (the
-   equivalent, not identical, form to the pretest where one exists).
-2. Administer the learner feedback questionnaire **after** the posttest,
-   not before, so feedback does not prime test performance.
-3. Collect all materials using the participant code only.
-4. Note any student who missed enough sessions to be flagged against the
-   attrition threshold above, once confirmed.
+هذا الملف نسخة مبسّطة موجّهة للمدربين لتشغيل كل أنشطة التطبيق بخطوات
+عملية سهلة، بدلاً من الصيغة البحثية التفصيلية (مراحل القياس القبلي/
+البعدي، معايير الانقطاع عن الحضور، موازنة ترتيب الاختبارات، إلخ). تلك
+التفاصيل البحثية ما زالت موجودة ومرجعية في
+`../02_Research_Design/School_Fieldwork_Protocol.md`، وتُستخدم عند تصميم
+التجربة البحثية الكاملة، بينما هذا الملف هو ما يُعطى فعليًا للمدرب في يوم
+التدريب.
 
-## Session type: Delayed follow-up (only if confirmed as part of the design)
+## الحالة
 
-1. Repeat the post-assessment procedure at the agreed interval.
-2. Explicitly log attrition (present at post but not at follow-up) rather
-   than silently dropping those cases from the total.
-
-## After every session
-
-- [ ] Attendance and fidelity log entries completed.
-- [ ] Any unexpected difficulty logged, however minor.
-- [ ] Data exported and stored per `Data_Handling_Plan.md`.
-- [ ] Devices/room left as found (confirm with school contact if the room
-      is shared).
-
-## Status
-No intervention session has been run. This guide is a procedure to follow
-once `Readiness_Checklist.md` is fully satisfied and the placeholders above
-are confirmed — not a record of sessions that have occurred.
+لم تُشغَّل أي جلسة تدريب فعلية بعد. هذا دليل إجراءات يُتَّبع لاحقًا، وليس
+سجلًا لجلسات حدثت.

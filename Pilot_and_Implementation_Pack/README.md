@@ -27,7 +27,7 @@ rehearsal** — never for collecting data from actual school pupils.
 |---|---|
 | `Readiness_Checklist.md` | Single master go/no-go checklist spanning approvals, consent, instruments, content, devices, connectivity, audio, room setup, and roles — the gate before any pilot or intervention session. |
 | `Pilot_Protocol.md` | How a small controlled pilot will check clarity, timing, technical reliability, content suitability, and instrument instructions **before** the real intervention — and how pilot data will (or will not) count toward the final dataset. |
-| `Session_Implementation_Guide.md` | Session-by-session operational guide for the actual intervention, with explicit placeholders for duration and number of sessions until the supervisor/school confirm them. |
+| `Session_Implementation_Guide.md` | **Simplified trainer-facing guide (in Arabic)** — simple, step-by-step instructions for the trainer (المدرب) actually running a session with the app: before-session checks, how to walk a student through each activity, and the one rule (technical help only, never content answers). Placeholders for duration/session count still noted but kept minimal. |
 | `Attendance_and_Fidelity_Log.md` | Per-session attendance and implementation-fidelity log templates, using anonymous participant codes only. |
 | `Troubleshooting_Guide.md` | Step-by-step fixes for device, browser, audio, connectivity, and login/session-code problems during a live session. |
 | `Unexpected_Difficulties_Log.md` | A neutral, low-pressure process and template for recording anything that went wrong or surprised the researcher, without putting students on the spot. |
@@ -39,10 +39,11 @@ This pack does not replace the project's existing design/ethics work — it
 operationalizes it:
 - `../05_Ethics/Ethics_and_Safeguarding_Checklist.md` — the approval/consent
   gate this pack assumes is satisfied before real use.
-- `../02_Research_Design/School_Fieldwork_Protocol.md` — the research-design
-  level procedure (what each research phase is for); `Session_Implementation_Guide.md`
-  here is the day-to-day operational checklist a researcher/teacher actually
-  runs session by session.
+- `../02_Research_Design/School_Fieldwork_Protocol.md` — the full
+  research-design level procedure (baseline/intervention/post phases,
+  instrument ordering, attrition handling); `Session_Implementation_Guide.md`
+  here is the simplified version actually handed to the trainer running the
+  session day to day.
 - `../03_Instruments/Researcher_Session_Log.md` and
   `../03_Instruments/Classroom_Observation_Checklist.md` — the existing
   research-construct logs; `Attendance_and_Fidelity_Log.md` and
