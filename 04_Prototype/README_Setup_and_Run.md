@@ -62,10 +62,11 @@ deployed app.)
 
 ## 4. Deploying for an actual session
 
-Copy the `04_Prototype/app/` folder (both files together) to wherever
+Copy the `04_Prototype/app/` folder (including its assets) to wherever
 it will be hosted — anything that can serve plain static files works:
 - `Primary_English_Listening_and_Pronunciation_Pedagogy.html`
 - `research-logic.js`
+- `assets/`
 
 Options, roughly in order of simplicity for a school setting:
 - A folder shared/opened from a USB drive or local network share,
@@ -74,6 +75,11 @@ Options, roughly in order of simplicity for a school setting:
 - A free static host (GitHub Pages, Netlify, etc.) if internet access
   at the school is reliable — the app itself needs no server-side
   logic or database.
+
+For GitHub Pages, set **Settings > Pages > Source** to **GitHub Actions**.
+The deployment workflow publishes the root redirect and app folder on pushes
+to `main`, or can be run manually from the Actions tab. The site URL is
+<https://minavictor-soft.github.io/English_Listening_and_Pronunciation/>.
 
 The app does not require an internet connection once loaded, except
 that `speechSynthesis` (built into the browser) and the one Lucide
