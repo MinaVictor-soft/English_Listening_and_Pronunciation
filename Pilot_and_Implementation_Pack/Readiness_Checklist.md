@@ -58,11 +58,13 @@ not just a researcher's recollection that it was done.
       written out verbatim, not left to be improvised in the moment.
 
 ## 6. Lesson content
-- [ ] Vocabulary set and listening passages for every planned session
-      finalized and age/level-appropriate **[placeholder content in the app
-      must be replaced with reviewed content before real use]**.
+- [x] **Decision (confirmed by the team, 2026-12-19):** the vocabulary and
+      listening content already in the app (`04_Prototype/app/`) is the
+      content that will actually be used — no separate content-development
+      task is planned. See `../00_Project_Management/Decision_Log.md`.
 - [ ] Content reviewed for cultural appropriateness and alignment with the
-      school's own curriculum/policies.
+      school's own curriculum/policies (still needed even though the
+      content itself is not being replaced).
 - [ ] Any audio script read aloud by the app's speech synthesis spot-checked
       for correct pronunciation and pacing on the actual device/browser to
       be used.
