@@ -33,6 +33,14 @@
     "timestamp"
   ];
 
+  // Same template as MINIMAL_EXPORT_FIELDS (one row per event, so it still
+  // pastes straight into the main research spreadsheet the same way), plus
+  // one derived column: that row's session's overall score so far. This is
+  // computed at export time (from summarizeBySession), never stored on the
+  // event record itself, since a session's score isn't final until the
+  // session's last answer is recorded.
+  var EVENT_EXPORT_COLUMNS = MINIMAL_EXPORT_FIELDS.concat(["session_score_percent"]);
+
   var VALID_EVENT_TYPES = [
     "session_started",
     "activity_started",
@@ -100,14 +108,27 @@
    */
   function toCSV(records) {
     records = Array.isArray(records) ? records : [];
-    var lines = [MINIMAL_EXPORT_FIELDS.join(",")];
+    var sessionScores = sessionScoreLookup(records);
+    var lines = [EVENT_EXPORT_COLUMNS.join(",")];
     records.forEach(function (record) {
-      var row = MINIMAL_EXPORT_FIELDS.map(function (field) {
+      var row = EVENT_EXPORT_COLUMNS.map(function (field) {
+        if (field === "session_score_percent") {
+          return csvEscape(sessionScores[record.session_id]);
+        }
         return csvEscape(record[field]);
       });
       lines.push(row.join(","));
     });
     return lines.join("\n");
+  }
+
+  /** session_id -> score_percent (or null), for stamping onto the per-event export. */
+  function sessionScoreLookup(records) {
+    var lookup = {};
+    summarizeBySession(records).forEach(function (s) {
+      lookup[s.session_id] = s.score_percent;
+    });
+    return lookup;
   }
 
   /**
@@ -118,9 +139,14 @@
    */
   function toJSON(records) {
     records = Array.isArray(records) ? records : [];
+    var sessionScores = sessionScoreLookup(records);
     var minimal = records.map(function (record) {
       var row = {};
-      MINIMAL_EXPORT_FIELDS.forEach(function (field) {
+      EVENT_EXPORT_COLUMNS.forEach(function (field) {
+        if (field === "session_score_percent") {
+          row[field] = sessionScores[record.session_id] !== undefined ? sessionScores[record.session_id] : null;
+          return;
+        }
         row[field] = record[field] !== undefined ? record[field] : null;
       });
       return row;
@@ -284,6 +310,7 @@
 
   return {
     MINIMAL_EXPORT_FIELDS: MINIMAL_EXPORT_FIELDS,
+    EVENT_EXPORT_COLUMNS: EVENT_EXPORT_COLUMNS,
     SESSION_SUMMARY_FIELDS: SESSION_SUMMARY_FIELDS,
     VALID_EVENT_TYPES: VALID_EVENT_TYPES,
     isValidParticipantCode: isValidParticipantCode,

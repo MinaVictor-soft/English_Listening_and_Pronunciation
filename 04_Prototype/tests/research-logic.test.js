@@ -75,7 +75,7 @@ test("toCSV never includes a column outside the minimal export field list", () =
   record.student_name = "Sara Ahmed";
   const csv = RL.toCSV([record]);
   assert.ok(!csv.includes("Sara Ahmed"), "a field outside the allow-list must never reach the export");
-  assert.ok(csv.startsWith(RL.MINIMAL_EXPORT_FIELDS.join(",")), "header must match the fixed field order");
+  assert.ok(csv.startsWith(RL.EVENT_EXPORT_COLUMNS.join(",")), "header must match the fixed field order");
 });
 
 test("toCSV escapes commas and quotes safely", () => {
@@ -95,8 +95,25 @@ test("toJSON never includes a field outside the minimal export field list", () =
   const json = RL.toJSON([record]);
   const parsed = JSON.parse(json);
   assert.equal(parsed.length, 1);
-  assert.deepEqual(Object.keys(parsed[0]).sort(), [...RL.MINIMAL_EXPORT_FIELDS].sort());
+  assert.deepEqual(Object.keys(parsed[0]).sort(), [...RL.EVENT_EXPORT_COLUMNS].sort());
   assert.ok(!json.includes("Sara Ahmed"), "a field outside the allow-list must never reach the export");
+});
+
+test("toCSV/toJSON stamp each event row with its session's overall score", () => {
+  const dataMode = "research";
+  const records = [
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "answer_submitted", isCorrect: true, dataMode }),
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "answer_submitted", isCorrect: false, dataMode })
+  ];
+  const csv = RL.toCSV(records);
+  const lines = csv.split("\n");
+  assert.ok(lines[0].endsWith("session_score_percent"));
+  assert.ok(lines[1].endsWith("50"), "both rows of session s1 carry that session's 50% score");
+  assert.ok(lines[2].endsWith("50"));
+
+  const parsed = JSON.parse(RL.toJSON(records));
+  assert.equal(parsed[0].session_score_percent, 50);
+  assert.equal(parsed[1].session_score_percent, 50);
 });
 
 test("summarizeByParticipant counts sessions and completions per code, not globally", () => {

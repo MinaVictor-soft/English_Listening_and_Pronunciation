@@ -566,6 +566,13 @@
       box-shadow: var(--shadow-pink);
       text-align: center;
     }
+    .cover-logo {
+      display: block;
+      margin: 0 auto var(--space-md);
+      height: 64px;
+      width: auto;
+    }
+    .formal-header-brand a { display: flex; align-items: center; }
     .team-wrap { display: flex; flex-direction: column; gap: var(--space-md); }
     .team-grid {
       display: grid;
@@ -1181,29 +1188,11 @@
 
   <div class="page-grid">
 
-    <!-- FORMAL IDENTIFICATION BAR (research/academic header, with logo + section navigation) -->
-    <div class="formal-header-bar no-print">
-      <div class="formal-header-brand">
-        <img src="assets/gradmind-logo.png" alt="GradMind" class="formal-header-logo">
-        <div>
-          <span class="formal-header-title"><bdi dir="ltr">GradMind — Technology-Enhanced Learning Environments</bdi></span><br>
-          <span class="formal-header-sub">أداة بحثية لمشروع تخرج أكاديمي — المرحلة الابتدائية — اكتساب المفردات وفهم المسموع</span>
-        </div>
-      </div>
-      <nav class="formal-header-nav" aria-label="التنقل بين أقسام التطبيق">
-        <a href="#page-home" onclick="goHome(event)">🏠 الرئيسية</a>
-        <a href="#sec-phonics" onclick="goToPupilSection(event, 'sec-phonics')">🔤 الصوتيات</a>
-        <a href="#sec-routine" onclick="goToPupilSection(event, 'sec-routine')">🗣️ المفردات</a>
-        <a href="#sec-quiz" onclick="goToPupilSection(event, 'sec-quiz')">🎮 الاختبار</a>
-        <a href="#sec-listening" onclick="goToPupilSection(event, 'sec-listening')">📖 المسموع</a>
-        <button type="button" onclick="enterApp(); switchPortal('research');">📊 بوابة الباحث</button>
-      </nav>
-    </div>
-
     <!-- PAGE 0: HOME / COVER PAGE — faculty, department & project team.
          Shown first, on its own, before the pupil can reach any quiz/activity page. -->
     <section id="page-home" class="section-block cover-section">
       <div class="cover-card">
+        <img src="assets/gradmind-logo.png" alt="GradMind" class="cover-logo">
         <span class="badge-pill grape">🎓 مشروع تخرج — العام الجامعي 2026</span>
         <h2 class="section-title" style="margin-top: var(--space-sm);">كلية التربية — جامعة طنطا</h2>
         <p class="muted-copy" style="font-size: 1.05rem; font-weight: 700;">قسم تعليم أساسي — شعبة اللغة الإنجليزية</p>
@@ -1223,11 +1212,39 @@
           <span>🚀 ابدأ استخدام التطبيق</span>
         </button>
       </div>
+
+      <p style="text-align:center; font-size: 0.8rem;" class="no-print">
+        <a href="https://gradmind.net/" target="_blank" rel="noopener noreferrer" class="muted-copy">
+          🔗 الموقع الرسمي <bdi dir="ltr">gradmind.net</bdi>
+        </a>
+      </p>
     </section>
 
     <!-- PAGE 1: THE APP ITSELF (hero, activities, quizzes, researcher portal) —
          a separate page from the home/cover page above; reached only after "ابدأ". -->
-    <div id="app-body" hidden>
+    <div id="app-body" class="hidden-portal">
+
+    <!-- FORMAL IDENTIFICATION BAR (research/academic header, with logo + section navigation).
+         Deliberately NOT shown on the home/cover page (#page-home) — only inside the app itself. -->
+    <div class="formal-header-bar no-print">
+      <div class="formal-header-brand">
+        <a href="#page-home" onclick="goHome(event)" title="العودة للصفحة الرئيسية">
+          <img src="assets/gradmind-logo.png" alt="GradMind — العودة للصفحة الرئيسية" class="formal-header-logo">
+        </a>
+        <div>
+          <span class="formal-header-title"><bdi dir="ltr">GradMind — Technology-Enhanced Learning Environments</bdi></span><br>
+          <span class="formal-header-sub">أداة بحثية لمشروع تخرج أكاديمي — المرحلة الابتدائية — اكتساب المفردات وفهم المسموع</span>
+        </div>
+      </div>
+      <nav class="formal-header-nav" aria-label="التنقل بين أقسام التطبيق">
+        <a href="#page-home" onclick="goHome(event)">🏠 الرئيسية</a>
+        <a href="#sec-phonics" onclick="goToPupilSection(event, 'sec-phonics')">🔤 الصوتيات</a>
+        <a href="#sec-routine" onclick="goToPupilSection(event, 'sec-routine')">🗣️ المفردات</a>
+        <a href="#sec-quiz" onclick="goToPupilSection(event, 'sec-quiz')">🎮 الاختبار</a>
+        <a href="#sec-listening" onclick="goToPupilSection(event, 'sec-listening')">📖 المسموع</a>
+        <button type="button" onclick="switchPortal('research');">📊 بوابة الباحث</button>
+      </nav>
+    </div>
 
     <!-- HERO HEADER -->
     <header class="hero-panel">
@@ -1628,6 +1645,7 @@
             <h2 class="section-title">بيانات الجلسات <em>(الحد الأدنى فقط)</em> 📊</h2>
             <p class="muted-copy">
               لا تحتوي هذه البيانات على اسم أو صورة أو موقع — فقط كود المشارك والأحداث المرتبطة به.
+              كل صف في تصدير الأحداث يحمل أيضاً عمود «نتيجة الجلسة%» — نفس قالب التصدير المعتاد، مع إضافة النتيجة الإجمالية لتلك الجلسة.
             </p>
           </div>
           <div class="controls-cluster no-print">
@@ -1697,9 +1715,6 @@
           نموذج التكرار الثلاثي (LearnLink) · تدريبات الإملاء والنطق للمبتدئين <bdi dir="ltr">A1</bdi> (English4real) ·
           أنشطة الاستماع المبكر (Playful Classroom) · مصادر <bdi dir="ltr">LearnEnglish Kids</bdi> (British Council).
         </span>
-      </div>
-      <div class="no-print">
-        <span>أداة بحثية — مستوى <bdi dir="ltr">A1</bdi> — المرحلة الابتدائية — بيانات مجهولة المصدر بالكامل</span>
       </div>
       <div class="powered-by-row">
         <span class="muted-copy">Powered by</span>
@@ -2215,6 +2230,7 @@
       if (gate) gate.hidden = true;
       logResearchEvent({ eventType: `session_started`, activityType: `session` });
       showToast(`بدأت الجلسة للمشارك ` + currentParticipantCode);
+      revealAppBody();
     }
 
     // =========================================================================
@@ -2411,10 +2427,23 @@
     }
 
     function enterApp() {
+      // First time leaving the home page: require the participant code
+      // ("start session") before revealing any activity/quiz page.
+      if (!currentParticipantCode) {
+        const gate = document.getElementById(`code-gate-overlay`);
+        if (gate) gate.hidden = false;
+        const codeInput = document.getElementById(`code-gate-input`);
+        if (codeInput) codeInput.focus();
+        return;
+      }
+      revealAppBody();
+    }
+
+    function revealAppBody() {
       const home = document.getElementById(`page-home`);
       const body = document.getElementById(`app-body`);
-      if (home) home.hidden = true;
-      if (body) body.hidden = false;
+      if (home) home.classList.add(`hidden-portal`);
+      if (body) body.classList.remove(`hidden-portal`);
       window.scrollTo({ top: 0, behavior: `smooth` });
     }
 
@@ -2422,8 +2451,8 @@
       if (evt) evt.preventDefault();
       const home = document.getElementById(`page-home`);
       const body = document.getElementById(`app-body`);
-      if (body) body.hidden = true;
-      if (home) home.hidden = false;
+      if (body) body.classList.add(`hidden-portal`);
+      if (home) home.classList.remove(`hidden-portal`);
       window.scrollTo({ top: 0, behavior: `smooth` });
     }
 
@@ -3262,13 +3291,12 @@
         window.lucide.createIcons();
       }
 
-      // Loading finished; now require a participant code before anything else is usable.
+      // Loading finished. The home page is shown first, with no popup; the
+      // participant code ("start session") is only requested once the pupil
+      // tries to leave the home page for the activities/quiz pages — see
+      // enterApp().
       const loadingEl = document.getElementById(`loading-overlay`);
       if (loadingEl) loadingEl.hidden = true;
-      const gateEl = document.getElementById(`code-gate-overlay`);
-      if (gateEl) gateEl.hidden = false;
-      const codeInput = document.getElementById(`code-gate-input`);
-      if (codeInput) codeInput.focus();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
