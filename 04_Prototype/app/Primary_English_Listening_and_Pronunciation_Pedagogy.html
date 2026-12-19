@@ -2308,6 +2308,7 @@
         answerKey: pickB ? `b` : `a`,
         spokenWord: pickB ? pair.b.word : pair.a.word
       };
+      logResearchEvent({ eventType: `activity_started`, activityId: `ear-` + pair.id, activityType: `listening` });
       const wrap = document.getElementById(`ear-buttons-wrap`);
       const optA = document.getElementById(`ear-opt-a`);
       const optB = document.getElementById(`ear-opt-b`);
@@ -2324,11 +2325,19 @@
     function checkEarAnswer(chosenKey) {
       if (!currentEarChallenge) return;
       const status = document.getElementById(`ear-status-text`);
-      if (chosenKey === currentEarChallenge.answerKey) {
+      const isCorrect = chosenKey === currentEarChallenge.answerKey;
+      logResearchEvent({
+        eventType: `answer_submitted`,
+        activityId: `ear-` + currentEarChallenge.pair.id,
+        activityType: `listening`,
+        isCorrect: isCorrect
+      });
+      if (isCorrect) {
         if (status) status.textContent = `🎉 أحسنت! الكلمة كانت ` + currentEarChallenge.spokenWord + `!`;
         if (appState.masteredPairs.indexOf(currentEarChallenge.pair.id) === -1) {
           appState.masteredPairs.push(currentEarChallenge.pair.id);
           renderPhonicsGrid();
+          logResearchEvent({ eventType: `activity_completed`, activityId: `ear-` + currentEarChallenge.pair.id, activityType: `listening`, isCorrect: true });
         }
         awardStar(1, `أذن ذكية! ميّزت كلمة ` + currentEarChallenge.spokenWord);
         currentEarChallenge = null;
