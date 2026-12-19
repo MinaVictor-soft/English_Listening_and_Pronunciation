@@ -21,6 +21,14 @@ Until then, this pack may only be used for **planning, pilot design with
 non-student test users (e.g., peers, the researcher, consenting adults), and
 rehearsal** — never for collecting data from actual school pupils.
 
+## Start here
+
+New to this pack, or just need the team's roles and what's required before
+any real session? Read **[`ملخص_سريع_للفريق.md`](ملخص_سريع_للفريق.md)**
+first — one page, in Arabic, no need to read anything else below to get
+started. The files below are the detailed reference each role in that
+page points to when needed.
+
 ## Contents
 
 | File | Purpose |
