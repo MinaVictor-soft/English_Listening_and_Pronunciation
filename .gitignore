@@ -3,6 +3,9 @@
 Thumbs.db
 *.bak
 *.tmp
+~$*.docx
+~$*.xlsx
+~$*.pptx
 
 # Local Claude Code session config (dev server launcher, machine-specific)
 .claude/
