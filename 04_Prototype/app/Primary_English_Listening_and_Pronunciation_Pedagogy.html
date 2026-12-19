@@ -1191,14 +1191,43 @@
         </div>
       </div>
       <nav class="formal-header-nav" aria-label="التنقل بين أقسام التطبيق">
-        <a href="#sec-home" onclick="goToPupilSection(event, 'sec-home')">🏠 الرئيسية</a>
+        <a href="#page-home" onclick="goHome(event)">🏠 الرئيسية</a>
         <a href="#sec-phonics" onclick="goToPupilSection(event, 'sec-phonics')">🔤 الصوتيات</a>
         <a href="#sec-routine" onclick="goToPupilSection(event, 'sec-routine')">🗣️ المفردات</a>
         <a href="#sec-quiz" onclick="goToPupilSection(event, 'sec-quiz')">🎮 الاختبار</a>
         <a href="#sec-listening" onclick="goToPupilSection(event, 'sec-listening')">📖 المسموع</a>
-        <button type="button" onclick="switchPortal('research')">📊 بوابة الباحث</button>
+        <button type="button" onclick="enterApp(); switchPortal('research');">📊 بوابة الباحث</button>
       </nav>
     </div>
+
+    <!-- PAGE 0: HOME / COVER PAGE — faculty, department & project team.
+         Shown first, on its own, before the pupil can reach any quiz/activity page. -->
+    <section id="page-home" class="section-block cover-section">
+      <div class="cover-card">
+        <span class="badge-pill grape">🎓 مشروع تخرج — العام الجامعي 2026</span>
+        <h2 class="section-title" style="margin-top: var(--space-sm);">كلية التربية — جامعة طنطا</h2>
+        <p class="muted-copy" style="font-size: 1.05rem; font-weight: 700;">قسم تعليم أساسي — شعبة اللغة الإنجليزية</p>
+        <p class="muted-copy">
+          أداة بحثية تفاعلية ضمن مشروع تخرج أكاديمي، لدعم اكتساب المفردات وفهم المسموع في اللغة الإنجليزية
+          لتلاميذ المرحلة الابتدائية.
+        </p>
+      </div>
+
+      <div class="team-wrap">
+        <h3 class="subhead">👥 إعداد الطالبات/الطلاب:</h3>
+        <div class="team-grid" id="team-grid"></div>
+      </div>
+
+      <div class="controls-cluster" style="justify-content: center;">
+        <button type="button" class="btn btn-primary" onclick="enterApp()">
+          <span>🚀 ابدأ استخدام التطبيق</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 1: THE APP ITSELF (hero, activities, quizzes, researcher portal) —
+         a separate page from the home/cover page above; reached only after "ابدأ". -->
+    <div id="app-body" hidden>
 
     <!-- HERO HEADER -->
     <header class="hero-panel">
@@ -1287,27 +1316,9 @@
          ========================================================= -->
     <main id="portal-pupil" class="section-block">
 
-      <!-- SECTION 0: HOME / COVER — faculty, department & project team -->
-      <section id="sec-home" class="section-block cover-section">
-        <div class="cover-card">
-          <span class="badge-pill grape">🎓 مشروع تخرج — العام الجامعي 2026</span>
-          <h2 class="section-title" style="margin-top: var(--space-sm);">كلية التربية — جامعة طنطا</h2>
-          <p class="muted-copy" style="font-size: 1.05rem; font-weight: 700;">قسم تعليم أساسي — شعبة اللغة الإنجليزية</p>
-          <p class="muted-copy">
-            أداة بحثية تفاعلية ضمن مشروع تخرج أكاديمي، لدعم اكتساب المفردات وفهم المسموع في اللغة الإنجليزية
-            لتلاميذ المرحلة الابتدائية.
-          </p>
-        </div>
-
-        <div class="team-wrap">
-          <h3 class="subhead">👥 إعداد الطالبات/الطلاب:</h3>
-          <div class="team-grid" id="team-grid"></div>
-        </div>
-      </section>
-
       <!-- Quick Jump Navigation -->
       <div class="jump-nav no-print">
-        <a href="#sec-home" class="jump-link">🏠 الرئيسية</a>
+        <a href="#page-home" onclick="goHome(event)" class="jump-link">🏠 الرئيسية</a>
         <a href="#sec-phonics" class="jump-link">🔤 مستكشف الصوتيات</a>
         <a href="#sec-routine" class="jump-link">🗣️ استمع وكرّر واستخدم</a>
         <a href="#sec-quiz" class="jump-link">🎮 ساحة الألعاب والاختبار</a>
@@ -1620,8 +1631,8 @@
             </p>
           </div>
           <div class="controls-cluster no-print">
-            <button type="button" class="btn btn-mint" onclick="exportResearchData('csv')">⬇️ تصدير CSV</button>
-            <button type="button" class="btn btn-sky" onclick="exportResearchData('json')">⬇️ تصدير JSON</button>
+            <button type="button" class="btn btn-mint" onclick="exportResearchData('csv')">⬇️ تصدير الأحداث CSV</button>
+            <button type="button" class="btn btn-sky" onclick="exportResearchData('json')">⬇️ تصدير الأحداث JSON</button>
           </div>
         </div>
 
@@ -1644,8 +1655,39 @@
             <tbody id="research-table-body"></tbody>
           </table>
         </div>
+
+        <div class="section-header" style="margin-top: var(--space-xl);">
+          <div>
+            <h3 class="subhead">نتيجة كل جلسة <em>(الدرجة وكل ما يخصها)</em> 🏅</h3>
+            <p class="muted-copy">صف واحد لكل جلسة: عدد الإجابات، الإجابات الصحيحة، نسبة الدرجة، الأنشطة المكتملة، ووقت الأداء.</p>
+          </div>
+          <div class="controls-cluster no-print">
+            <button type="button" class="btn btn-mint" onclick="exportSessionSummary('csv')">⬇️ تصدير نتائج الجلسات CSV</button>
+            <button type="button" class="btn btn-sky" onclick="exportSessionSummary('json')">⬇️ تصدير نتائج الجلسات JSON</button>
+          </div>
+        </div>
+
+        <div id="session-table-wrap" style="overflow-x:auto;">
+          <table class="research-table" id="session-table" hidden>
+            <thead>
+              <tr>
+                <th>كود المشارك</th>
+                <th>الجلسة</th>
+                <th>إجابات</th>
+                <th>صحيحة</th>
+                <th>الدرجة %</th>
+                <th>أنشطة مكتملة</th>
+                <th>وقت الأداء (ث)</th>
+                <th>آخر حدث</th>
+              </tr>
+            </thead>
+            <tbody id="session-table-body"></tbody>
+          </table>
+        </div>
       </div>
     </section>
+
+    </div> <!-- /#app-body -->
 
     <!-- FOOTER & SOURCES -->
     <footer class="site-footer">
@@ -2368,8 +2410,26 @@
       saveAppState();
     }
 
+    function enterApp() {
+      const home = document.getElementById(`page-home`);
+      const body = document.getElementById(`app-body`);
+      if (home) home.hidden = true;
+      if (body) body.hidden = false;
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function goHome(evt) {
+      if (evt) evt.preventDefault();
+      const home = document.getElementById(`page-home`);
+      const body = document.getElementById(`app-body`);
+      if (body) body.hidden = true;
+      if (home) home.hidden = false;
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
     function goToPupilSection(evt, sectionId) {
       if (evt) evt.preventDefault();
+      enterApp();
       if (appState.activePortal !== `pupil`) switchPortal(`pupil`);
       const el = document.getElementById(sectionId);
       if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
@@ -2830,6 +2890,47 @@
           `<td>` + (row.lastEventAt ? new Date(row.lastEventAt).toLocaleString(`ar-EG`) : `—`) + `</td>`;
         tbody.appendChild(tr);
       });
+
+      const sessionTable = document.getElementById(`session-table`);
+      const sessionTbody = document.getElementById(`session-table-body`);
+      if (sessionTable && sessionTbody) {
+        const sessions = ResearchLogic.summarizeBySession(events);
+        sessionTable.hidden = sessions.length === 0;
+        sessionTbody.innerHTML = ``;
+        sessions.sort(function (a, b) {
+          return (b.last_event_at || ``).localeCompare(a.last_event_at || ``);
+        }).forEach(function (s) {
+          const tr = document.createElement(`tr`);
+          tr.innerHTML =
+            `<td><bdi dir="ltr">` + s.participant_code + `</bdi></td>` +
+            `<td><bdi dir="ltr">` + s.session_id + `</bdi></td>` +
+            `<td>` + s.answers_submitted + `</td>` +
+            `<td>` + s.answers_correct + `</td>` +
+            `<td>` + (s.score_percent == null ? `—` : s.score_percent + `%`) + `</td>` +
+            `<td>` + s.activities_completed + `</td>` +
+            `<td>` + s.total_time_on_task_seconds + `</td>` +
+            `<td>` + (s.last_event_at ? new Date(s.last_event_at).toLocaleString(`ar-EG`) : `—`) + `</td>`;
+          sessionTbody.appendChild(tr);
+        });
+      }
+    }
+
+    function exportSessionSummary(format) {
+      const events = getResearchEvents();
+      if (!events.length) {
+        showToast(`لا توجد بيانات لتصديرها بعد.`);
+        return;
+      }
+      const sessions = ResearchLogic.summarizeBySession(events);
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      if (format === `json`) {
+        const json = ResearchLogic.sessionSummaryToJSON(sessions);
+        downloadTextFile(json, `application/json`, `gradmind-session-scores-` + dateStamp + `.json`);
+      } else {
+        const csv = ResearchLogic.sessionSummaryToCSV(sessions);
+        downloadTextFile(csv, `text/csv`, `gradmind-session-scores-` + dateStamp + `.csv`);
+      }
+      showToast(`تم تصدير نتائج ` + sessions.length + ` جلسة 📄`);
     }
 
     function exportResearchData(format) {

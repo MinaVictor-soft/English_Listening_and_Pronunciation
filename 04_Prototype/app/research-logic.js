@@ -128,6 +128,104 @@
     return JSON.stringify(minimal, null, 2);
   }
 
+  // Fixed column order for the per-session score export, same allow-list
+  // principle as MINIMAL_EXPORT_FIELDS above.
+  var SESSION_SUMMARY_FIELDS = [
+    "participant_code",
+    "session_id",
+    "data_mode",
+    "answers_submitted",
+    "answers_correct",
+    "score_percent",
+    "activities_completed",
+    "audio_failures",
+    "total_time_on_task_seconds",
+    "session_started_at",
+    "last_event_at"
+  ];
+
+  /**
+   * Per-session score summary: one row per session_id, with the overall
+   * score (answers_correct / answers_submitted) and everything else a
+   * researcher would want about that session, computed only from events —
+   * never from anything the pupil typed as free text.
+   */
+  function summarizeBySession(records) {
+    records = Array.isArray(records) ? records : [];
+    var sessions = {};
+    records.forEach(function (record) {
+      var sid = record.session_id;
+      if (!sid) return;
+      if (!sessions[sid]) {
+        sessions[sid] = {
+          participant_code: record.participant_code || "",
+          session_id: sid,
+          data_mode: record.data_mode || "",
+          answers_submitted: 0,
+          answers_correct: 0,
+          activities_completed: 0,
+          audio_failures: 0,
+          total_time_on_task_seconds: 0,
+          session_started_at: null,
+          last_event_at: null
+        };
+      }
+      var entry = sessions[sid];
+      if (record.event_type === "answer_submitted") {
+        entry.answers_submitted += 1;
+        if (record.is_correct === true) entry.answers_correct += 1;
+      }
+      if (record.event_type === "activity_completed") {
+        entry.activities_completed += 1;
+      }
+      if (record.event_type === "audio_failed") {
+        entry.audio_failures += 1;
+      }
+      if (typeof record.time_on_task_seconds === "number") {
+        entry.total_time_on_task_seconds += record.time_on_task_seconds;
+      }
+      if (record.event_type === "session_started") {
+        entry.session_started_at = record.timestamp;
+      }
+      if (!entry.last_event_at || record.timestamp > entry.last_event_at) {
+        entry.last_event_at = record.timestamp;
+      }
+    });
+
+    return Object.keys(sessions).map(function (sid) {
+      var entry = sessions[sid];
+      entry.score_percent = entry.answers_submitted > 0
+        ? Math.round((entry.answers_correct / entry.answers_submitted) * 1000) / 10
+        : null;
+      entry.total_time_on_task_seconds = Math.round(entry.total_time_on_task_seconds * 10) / 10;
+      return entry;
+    });
+  }
+
+  function sessionSummaryToCSV(sessions) {
+    sessions = Array.isArray(sessions) ? sessions : [];
+    var lines = [SESSION_SUMMARY_FIELDS.join(",")];
+    sessions.forEach(function (s) {
+      var row = SESSION_SUMMARY_FIELDS.map(function (field) {
+        return csvEscape(s[field]);
+      });
+      lines.push(row.join(","));
+    });
+    return lines.join("\n");
+  }
+
+  function sessionSummaryToJSON(sessions) {
+    sessions = Array.isArray(sessions) ? sessions : [];
+    var minimal = sessions.map(function (s) {
+      var row = {};
+      SESSION_SUMMARY_FIELDS.forEach(function (field) {
+        row[field] = s[field] !== undefined ? s[field] : null;
+      });
+      return row;
+    });
+    return JSON.stringify(minimal, null, 2);
+  }
+
   /**
    * Per-participant-code summary for the researcher/teacher view: sessions
    * touched, activities completed, and the most recent activity timestamp.
@@ -186,6 +284,7 @@
 
   return {
     MINIMAL_EXPORT_FIELDS: MINIMAL_EXPORT_FIELDS,
+    SESSION_SUMMARY_FIELDS: SESSION_SUMMARY_FIELDS,
     VALID_EVENT_TYPES: VALID_EVENT_TYPES,
     isValidParticipantCode: isValidParticipantCode,
     normalizeParticipantCode: normalizeParticipantCode,
@@ -193,6 +292,9 @@
     toCSV: toCSV,
     toJSON: toJSON,
     summarizeByParticipant: summarizeByParticipant,
+    summarizeBySession: summarizeBySession,
+    sessionSummaryToCSV: sessionSummaryToCSV,
+    sessionSummaryToJSON: sessionSummaryToJSON,
     scoreVocabularyAnswer: scoreVocabularyAnswer,
     scorePassageAnswers: scorePassageAnswers
   };

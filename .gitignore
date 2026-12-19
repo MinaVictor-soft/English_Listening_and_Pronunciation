@@ -16,3 +16,5 @@ Thumbs.db
 # or in 06_Raw_Data/ with this ignore rule removed for that path only.
 gradmind-events-*.csv
 gradmind-events-*.json
+gradmind-session-scores-*.csv
+gradmind-session-scores-*.json

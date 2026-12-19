@@ -114,6 +114,34 @@ test("summarizeByParticipant counts sessions and completions per code, not globa
   assert.equal(summary.P02.activitiesCompleted, 1);
 });
 
+test("summarizeBySession computes a per-session score from answer_submitted events", () => {
+  const dataMode = "research";
+  const records = [
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "session_started", dataMode }),
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "answer_submitted", isCorrect: true, dataMode }),
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "answer_submitted", isCorrect: false, dataMode }),
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "activity_completed", timeOnTaskSeconds: 10, dataMode }),
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s2", eventType: "answer_submitted", isCorrect: true, dataMode })
+  ];
+  const sessions = RL.summarizeBySession(records);
+  const s1 = sessions.find((s) => s.session_id === "s1");
+  assert.equal(s1.answers_submitted, 2);
+  assert.equal(s1.answers_correct, 1);
+  assert.equal(s1.score_percent, 50);
+  assert.equal(s1.activities_completed, 1);
+  assert.equal(s1.total_time_on_task_seconds, 10);
+  const s2 = sessions.find((s) => s.session_id === "s2");
+  assert.equal(s2.score_percent, 100);
+});
+
+test("sessionSummaryToCSV only includes the fixed session-summary columns", () => {
+  const sessions = RL.summarizeBySession([
+    RL.createEventRecord({ participantCode: "P01", sessionId: "s1", eventType: "answer_submitted", isCorrect: true, dataMode: "research" })
+  ]);
+  const csv = RL.sessionSummaryToCSV(sessions);
+  assert.ok(csv.startsWith(RL.SESSION_SUMMARY_FIELDS.join(",")));
+});
+
 test("scoreVocabularyAnswer only trusts an explicit correct:true", () => {
   assert.equal(RL.scoreVocabularyAnswer({ correct: true }), true);
   assert.equal(RL.scoreVocabularyAnswer({ correct: false }), false);
