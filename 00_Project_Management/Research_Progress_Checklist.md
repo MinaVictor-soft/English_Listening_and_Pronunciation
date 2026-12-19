@@ -47,8 +47,13 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Existing related asset found and reviewed: `Primary_English_Listening_and_Pronunciation_Pedagogy.html` (A1 primary listening/pronunciation app) — **confirmed 2026-12-19 by student as this project's prototype base**, to be extended, not replaced
 - [ ] Specification reviewed/approved by supervisor (build already started ahead of formal review — see note below)
 - [x] First working implementation built (2026-12-19): listening comprehension module, anonymous-code gate, minimal event logging, passcode-gated researcher view with CSV export, localStorage/Blob fallbacks replacing the claude.ai-only `notebookAppApi` for research data — see `04_Prototype/README_Setup_and_Run.md`; **not reviewed by supervisor, not field-tested**
-- [x] Unit tests written and passing for the pure data-handling logic (11/11, `node --test 04_Prototype/tests/research-logic.test.js`) — 2026-12-19
+- [x] Unit tests written and passing for the pure data-handling logic (12/12, `node --test 04_Prototype/tests/research-logic.test.js`) — 2026-12-19
 - [x] Manual browser verification of listening scoring, audio-failure handling, participant-code gating, researcher export, and a mobile viewport — 2026-12-19, see `04_Prototype/README_Setup_and_Run.md` §6
+- [x] Scope reduced to research-only (2026-12-19): removed teacher-practicum portal and music/rhythm mini-games; single data environment (no dev/test/research split); JSON export added alongside CSV; slower default narration speed; automatic time-on-task tracking; professional header/footer; entrance/hover animations
+- [x] Every quiz-like activity audited (2026-12-19): the 8-question quiz, the Hurrah/Boo game, and the minimal-pairs ear-challenge all now log research events and the quiz + Hurrah game show an explicit "X out of Y" final score (Hurrah previously had none); mobile-viewport overflow in the storage-warning banner fixed
+- [x] App moved into `04_Prototype/app/` (2026-12-19) so the prototype deliverable is self-contained in its own folder
+- [x] Local git repository initialized, one commit so far — **not pushed, no remote added** (student has no repo link yet)
+- [x] Arabic Word guide for the discussion committee drafted (`04_Prototype/Dalil_Al_Tatbiq_Arabic_Guide.docx`) — structure/content verified, **visual layout not verified** (no LibreOffice/Python available in this environment)
 - [ ] Prototype tested for classroom use (real devices, real school network, real pupils) — not done
 
 ## Stage 5 — Ethics
