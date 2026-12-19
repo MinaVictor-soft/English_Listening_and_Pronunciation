@@ -5,21 +5,29 @@ Status: **first working implementation, not yet field-tested.** See
 
 ## 1. What this is
 
-A single HTML file — `Primary_English_Listening_and_Pronunciation_Pedagogy.html`
-(project root) — plus one small supporting script,
-`research-logic.js` (same folder). No build step, no framework, no
-install step. Opening the HTML file (served over `http://`, not
-`file://` — see §3) in a browser runs the whole app.
+A single HTML file — `app/Primary_English_Listening_and_Pronunciation_Pedagogy.html`
+— plus one small supporting script, `app/research-logic.js` (same
+folder). No build step, no framework, no install step, no AI. Opening
+the HTML file (served over `http://`, not `file://` — see §3) in a
+browser runs the whole app.
 
-It extends the existing phonics/vocabulary prototype with:
+It is a research tool only, built around:
 - A **listening comprehension module** (`LISTENING_PASSAGES` data +
   "فهم المسموع" section) using the browser's built-in `speechSynthesis`
-  for audio — no audio files, no microphone/recording access.
+  for audio, set to a slower/clearer default rate for primary-age
+  learners — no audio files, no microphone/recording access.
+- A **vocabulary practice routine** ("استمع، كرّر، واستخدم"), plus two
+  scored games (the 8-question quiz and the "Hurrah/Boo" game), each
+  showing a running score and a final "X out of Y" result.
 - A **minimal research-data layer**: anonymous participant codes,
   event logging to `localStorage`, a passcode-gated researcher view,
-  and CSV export.
-- A permanent **data-mode ribbon** so development/test data can never
-  be mistaken for real research data.
+  and CSV/JSON export — one single data environment (no separate
+  "test" vs "real" mode to mix up).
+
+The earlier student-teacher practicum portal (lesson plans, classroom
+activities, worksheets) and the music/rhythm mini-games have been
+removed — they were not needed for the research purpose and added
+complexity the app doesn't need.
 
 ## 2. Configuring content (per grade / per class)
 
@@ -29,9 +37,9 @@ before a session is in plain `const` arrays near the top of the main
 
 | What | Where | Notes |
 |---|---|---|
-| Vocabulary items | `MINIMAL_PAIRS`, `ECHO_ROUNDS`, etc. (existing arrays) | unchanged from the original prototype |
+| Vocabulary items | `MINIMAL_PAIRS`, `ECHO_ROUNDS`, `QUIZ_QUESTIONS`, `HURRAH_ITEMS` | unchanged from the original prototype |
 | Listening passages & questions | `LISTENING_PASSAGES` | **currently one sample passage only** — clearly commented as placeholder/sample content, not the approved instrument. Add more objects to the array in the same shape to add passages. |
-| Data mode | `const DATA_MODE = 'development';` | Set to `'research'` before real data collection. This changes the storage key, the ribbon color/text, and the `data_mode` field stamped on every record. **Never switch this back to `'development'` once real data exists for a session** — the two are stored under different keys and are never merged. |
+| Narration speed | `appState.speechSpeed` default (`0.85`) | Already set slower/clearer than normal speech for primary-age listeners; the in-app speed button toggles between this and an even slower `0.65` for extra practice. |
 | Researcher passcode | `const RESEARCH_PASSCODE = 'gradmind2026';` | Local-only soft gate (keeps pupils from wandering into the data view by accident). It is **not** a security boundary — anyone with the file can read this constant. Do not rely on it to protect sensitive data; combine with controlling who has access to the device/export file. |
 
 ## 3. Running it locally for testing
@@ -40,21 +48,22 @@ Opening the HTML file directly via `file://` works for the cosmetic
 UI, but **`research-logic.js` will not load** (browsers restrict
 script loading across the `file:` scheme in some contexts), which
 breaks participant-code validation, logging, and export — so always
-serve it over plain HTTP. A zero-dependency static server is included:
+serve it over plain HTTP. A zero-dependency static server is included
+at the project root:
 
 ```powershell
 node dev-static-server.js
 ```
 
-This serves the project root at `http://localhost:8743/`. Open
-`http://localhost:8743/Primary_English_Listening_and_Pronunciation_Pedagogy.html`.
+This serves the whole project at `http://localhost:8743/` — opening
+that root URL loads the app directly (`04_Prototype/app/Primary_...html`).
 (`dev-static-server.js` is a developer convenience, not part of the
 deployed app.)
 
 ## 4. Deploying for an actual session
 
-Copy these two files together to wherever they will be hosted —
-anything that can serve plain static files works:
+Copy the `04_Prototype/app/` folder (both files together) to wherever
+it will be hosted — anything that can serve plain static files works:
 - `Primary_English_Listening_and_Pronunciation_Pedagogy.html`
 - `research-logic.js`
 
@@ -79,53 +88,60 @@ first-load should be tested on the actual network it will run on.
    usable. Enter the pre-assigned anonymous code (format `P01`,
    `P02`, …) and press Enter or the button. No names are ever
    entered.
-3. The pupil works through the activities as normal. A small ribbon
-   at the top always shows whether this is development/test data or
-   real research data.
-4. To view or export collected data: click the third tab,
-   **"📊 بوابة بيانات الباحث"**, enter the researcher passcode, then:
+3. The pupil works through the activities as normal — vocabulary
+   routine, the two scored games, and the listening module. Each
+   quiz/game shows its own live score and a final "X / Y" result.
+4. To view or export collected data: click the second tab,
+   **"📊 بوابة بيانات الباحث"**, enter the researcher passcode (default
+   `gradmind2026`), then:
    - **تصدير CSV** downloads all currently stored events as a CSV
      file (only the minimal fields in `MINIMAL_EXPORT_FIELDS` —
      participant code, session id, activity id/type, event type,
      correctness, time-on-task, timestamp, data mode). No names, no
      device identifiers, no free text.
-   - **مسح بيانات التجربة (Dev فقط)** clears stored data, but is
-     disabled whenever `DATA_MODE` is `'research'` — it can only
-     ever delete development/test data, by design, so a researcher
-     cannot accidentally wipe real session data from this button.
+   - **تصدير JSON** downloads the same minimal fields as a
+     pretty-printed JSON file, for scripted/programmatic analysis.
 5. Data lives in the browser's `localStorage`, scoped to that
-   device/browser. **Export after every session** — there is no
-   automatic sync between devices or to any server.
+   device/browser, under one single key (`gradmind_events`) — there is
+   no "test mode" vs "real mode" switch to confuse. **Export after
+   every session** — there is no automatic sync between devices or to
+   any server. (Data recorded by an earlier build of this app, under
+   an older per-mode key, is picked up and merged in automatically the
+   first time the researcher view is opened after updating.)
 
 ## 6. Testing performed
 
 - **Automated:** `node --test 04_Prototype/tests/research-logic.test.js`
-  — 11/11 unit tests pass, covering participant-code validation,
+  — 12/12 unit tests pass, covering participant-code validation,
   event-record creation (including rejecting a missing/invalid
-  `data_mode` or event type), CSV export (field allow-list enforced,
-  comma/quote escaping), per-participant summarization, and both
-  scoring functions.
-- **Manual, in the built-in browser pane** (this session, served over
-  real HTTP, not a file snapshot):
+  `data_mode` or event type), CSV and JSON export (field allow-list
+  enforced, comma/quote escaping), per-participant summarization, and
+  both scoring functions.
+- **Manual, in the built-in browser pane**, served over real HTTP, not
+  a file snapshot:
   - Participant code gate blocks all interaction until a valid code
     is entered, by mouse click and by keyboard (Enter key); focus
     starts on the code field on load.
-  - Vocabulary "use it" step logs an `answer_submitted` event and an
-    `activity_completed` event on first mastery, visible immediately
-    in the researcher table.
+  - Vocabulary "use it" step, the 8-question quiz, and the Hurrah/Boo
+    game all log `answer_submitted` per question and
+    `activity_completed` with the final score; the quiz and Hurrah
+    game both show a proper "X out of Y" final screen with a replay
+    button, matching the listening module's scoring.
   - Listening module: passage renders, answer selection updates
     visibly, submitting with an unanswered question is rejected with
-    a message instead of scoring, submitting all three correct
-    answers shows the 3/3 result and awards a star.
+    a message instead of scoring, submitting all correct answers shows
+    the right score and awards a star; time-on-task is recorded
+    automatically between an activity's start and completion.
   - Audio failure path: with `speechSynthesis.speak` made to fail,
     the on-screen "تعذّر التشغيل" banner appears and an `audio_failed`
     event is logged — confirmed by reading `localStorage` directly.
-  - Researcher view: passcode gate, per-participant summary table,
-    and CSV export all produced correct results against the actual
-    events recorded during the manual test above.
-  - Responsive: reflows correctly at a 375×812 mobile viewport
-    (code gate, hero, cards all readable, no horizontal overflow
-    observed in the sections checked).
+  - Researcher view: passcode gate, per-participant summary table, and
+    both CSV and JSON export all produced correct results against the
+    actual events recorded during manual testing; legacy per-mode
+    storage keys from an earlier build are migrated in correctly.
+  - Responsive: reflows correctly at a 375×812 mobile viewport,
+    including the toast/warning banner (previously could overflow the
+    screen with a long message — fixed to wrap within the viewport).
   - This was exploratory, manual verification in a Chromium-based
     pane, not an automated end-to-end suite and not a cross-browser
     or cross-device matrix.
@@ -157,9 +173,14 @@ first-load should be tested on the actual network it will run on.
   still persists via `window.notebookAppApi`, which only exists
   inside the claude.ai preview host — in a standalone deployment that
   part of the app will not remember progress between visits (it will
-  simply reset each load). Only the new research-data layer was given
-  an independent `localStorage` fallback, because that was the part
-  this task required to work outside the authoring environment.
+  simply reset each load). Only the research-data layer was given an
+  independent `localStorage` fallback, because that was the part this
+  task required to work outside the authoring environment.
+- **The phonics mastery tracker and vocabulary routine** show ongoing
+  progress counts (e.g. "mastered X / 8") but not a single bounded
+  "quiz" score the way the 8-question quiz, Hurrah game, and listening
+  module do — by design, since they're continuous practice activities
+  rather than a one-shot test.
 - **This has not been reviewed by the supervisor or piloted with
   real pupils.** It should not be treated as field-ready until that
   review and a real pilot happen, per the project's own research

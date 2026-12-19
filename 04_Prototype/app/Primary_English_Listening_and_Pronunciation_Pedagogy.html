@@ -911,15 +911,31 @@
       background: var(--on-surface);
       color: var(--on-primary);
       padding: var(--space-sm) var(--space-lg);
-      border-radius: var(--rounded-full);
+      border-radius: var(--rounded);
       box-shadow: var(--shadow-pink-deep);
       font-weight: 700;
       display: none;
       align-items: center;
+      flex-wrap: wrap;
       gap: var(--space-sm);
       z-index: 95;
+      max-width: min(92vw, 460px);
+      width: max-content;
+      text-align: right;
+      line-height: 1.5;
     }
-    .toast-banner.show { display: inline-flex; }
+    .toast-banner.show { display: flex; }
+    @media (max-width: 480px) {
+      .toast-banner {
+        left: var(--space-md);
+        right: var(--space-md);
+        transform: none;
+        max-width: none;
+        width: auto;
+        font-size: 0.85rem;
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
 
     .hidden-portal { display: none; }
 
@@ -1363,21 +1379,34 @@
             <p class="muted-copy" style="margin: 0 auto;">انظر إلى الصورة، ثم اضغط «استمع للصوت»، وقرر فوراً: هل نطقنا اسم الصورة الصحيح أم كلمة مختلفة؟</p>
           </div>
 
-          <div class="card tint-sun" style="max-width: 420px; margin: 0 auto; width: 100%;">
-            <div id="hurrah-emoji" style="font-size: 4rem;">🐱</div>
-            <div id="hurrah-target-label" class="word-title" style="margin-bottom: var(--space-md);">?</div>
-            <button type="button" class="btn btn-sky" onclick="playHurrahPrompt()">🔊 استمع للصوت الآن</button>
+          <div class="controls-cluster" style="justify-content: center;">
+            <span class="badge-pill" id="hurrah-progress-label">الجولة 1 / 6</span>
+            <span class="badge-pill mint" id="hurrah-score-label">النتيجة: 0 ⭐</span>
           </div>
 
-          <div class="controls-cluster" style="justify-content: center;">
-            <button type="button" class="btn btn-mint" onclick="answerHurrah(true)">🎉 صحيح! هُتاف <bdi dir="ltr">(Hurrah!)</bdi></button>
-            <button type="button" class="btn btn-coral" onclick="answerHurrah(false)">🙅 خطأ! صوت مختلف <bdi dir="ltr">(Boo!)</bdi></button>
+          <div id="hurrah-active-view">
+            <div class="card tint-sun" style="max-width: 420px; margin: 0 auto; width: 100%;">
+              <div id="hurrah-emoji" style="font-size: 4rem;">🐱</div>
+              <div id="hurrah-target-label" class="word-title" style="margin-bottom: var(--space-md);">?</div>
+              <button type="button" class="btn btn-sky" onclick="playHurrahPrompt()">🔊 استمع للصوت الآن</button>
+            </div>
+
+            <div class="controls-cluster" style="justify-content: center;">
+              <button type="button" class="btn btn-mint" onclick="answerHurrah(true)">🎉 صحيح! هُتاف <bdi dir="ltr">(Hurrah!)</bdi></button>
+              <button type="button" class="btn btn-coral" onclick="answerHurrah(false)">🙅 خطأ! صوت مختلف <bdi dir="ltr">(Boo!)</bdi></button>
+            </div>
+            <p id="hurrah-feedback" style="margin: 0; font-weight: 800; min-height: 28px;"></p>
           </div>
-          <p id="hurrah-feedback" style="margin: 0; font-weight: 800; min-height: 28px;"></p>
+
+          <div id="hurrah-finish-view" style="display: none; padding: var(--space-lg) 0;">
+            <div style="font-size: 3rem;">🏁</div>
+            <p id="hurrah-final-summary" class="word-title"></p>
+            <button type="button" class="btn btn-primary" onclick="restartHurrah()">🔄 العب مرة أخرى</button>
+          </div>
         </div>
       </section>
 
-      <!-- SECTION 5: LISTENING COMPREHENSION (PASSAGE-LEVEL) — research module -->
+      <!-- SECTION 4: LISTENING COMPREHENSION (PASSAGE-LEVEL) — research module -->
       <section id="sec-listening" class="section-block">
         <div class="section-header">
           <div>
@@ -1833,6 +1862,8 @@
       quizScore: 0,
       quizFinished: false,
       hurrahIndex: 0,
+      hurrahScore: 0,
+      hurrahFinished: false,
       passageIndex: 0,
       passageAnswers: []
     };
@@ -1869,11 +1900,34 @@
       }
     }
 
+    // Earlier builds of this app stored events under a mode-suffixed key
+    // (e.g. "gradmind_events_development"). Reading those in here too, once,
+    // means data recorded before this single-environment change is never
+    // silently stranded under a key nothing reads anymore.
+    const LEGACY_STORAGE_KEYS = [`gradmind_events_development`, `gradmind_events_research`];
+
     function getResearchEvents() {
       if (!localStorageAvailable) return inMemoryEventFallback.slice();
       try {
         const raw = window.localStorage.getItem(RESEARCH_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
+        let events = raw ? JSON.parse(raw) : [];
+        let migrated = false;
+        LEGACY_STORAGE_KEYS.forEach(function (key) {
+          const legacyRaw = window.localStorage.getItem(key);
+          if (!legacyRaw) return;
+          try {
+            const legacyEvents = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyEvents) && legacyEvents.length) {
+              events = events.concat(legacyEvents);
+              migrated = true;
+            }
+          } catch (e) { /* ignore unreadable legacy data */ }
+          window.localStorage.removeItem(key);
+        });
+        if (migrated) {
+          window.localStorage.setItem(RESEARCH_STORAGE_KEY, JSON.stringify(events));
+        }
+        return events;
       } catch (e) {
         return [];
       }
@@ -2743,7 +2797,15 @@
       const btns = optsWrap.querySelectorAll(`.quiz-opt-btn`);
       btns.forEach(function (b) { b.disabled = true; });
 
-      if (opt.correct) {
+      const isCorrect = !!opt.correct;
+      logResearchEvent({
+        eventType: `answer_submitted`,
+        activityId: `quiz-` + appState.quizIndex,
+        activityType: `vocabulary`,
+        isCorrect: isCorrect
+      });
+
+      if (isCorrect) {
         if (btns[optIdx]) btns[optIdx].classList.add(`correct`);
         appState.quizScore += 1;
         if (fb) fb.textContent = `🌟 إجابة ممتازة! أذنك حادة جداً!`;
@@ -2764,6 +2826,12 @@
       appState.quizIndex += 1;
       if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
         appState.quizFinished = true;
+        logResearchEvent({
+          eventType: `activity_completed`,
+          activityId: `quiz-game`,
+          activityType: `vocabulary`,
+          isCorrect: appState.quizScore === QUIZ_QUESTIONS.length
+        });
         playCelebrationChime();
         triggerBurst();
       }
@@ -2775,12 +2843,33 @@
       appState.quizIndex = 0;
       appState.quizScore = 0;
       appState.quizFinished = false;
+      logResearchEvent({ eventType: `activity_started`, activityId: `quiz-game`, activityType: `vocabulary` });
       renderQuizQuestion();
       saveAppState();
     }
 
     function renderHurrahCard() {
-      const item = HURRAH_ITEMS[appState.hurrahIndex % HURRAH_ITEMS.length];
+      const activeView = document.getElementById(`hurrah-active-view`);
+      const finishView = document.getElementById(`hurrah-finish-view`);
+      const progLabel = document.getElementById(`hurrah-progress-label`);
+      const scoreLabel = document.getElementById(`hurrah-score-label`);
+
+      if (scoreLabel) scoreLabel.textContent = `النتيجة: ` + appState.hurrahScore + ` ⭐`;
+
+      if (appState.hurrahFinished || appState.hurrahIndex >= HURRAH_ITEMS.length) {
+        if (activeView) activeView.style.display = `none`;
+        if (finishView) finishView.style.display = `block`;
+        if (progLabel) progLabel.textContent = `مكتمل ` + HURRAH_ITEMS.length + ` / ` + HURRAH_ITEMS.length;
+        const sum = document.getElementById(`hurrah-final-summary`);
+        if (sum) sum.textContent = `لقد حصلت على ` + appState.hurrahScore + ` من أصل ` + HURRAH_ITEMS.length + ` في لعبة هتاف أم خطأ!`;
+        return;
+      }
+
+      if (activeView) activeView.style.display = `block`;
+      if (finishView) finishView.style.display = `none`;
+      if (progLabel) progLabel.textContent = `الجولة ` + (appState.hurrahIndex + 1) + ` / ` + HURRAH_ITEMS.length;
+
+      const item = HURRAH_ITEMS[appState.hurrahIndex];
       const emojiEl = document.getElementById(`hurrah-emoji`);
       const lblEl = document.getElementById(`hurrah-target-label`);
       const fb = document.getElementById(`hurrah-feedback`);
@@ -2790,23 +2879,53 @@
     }
 
     function playHurrahPrompt() {
-      const item = HURRAH_ITEMS[appState.hurrahIndex % HURRAH_ITEMS.length];
+      if (appState.hurrahIndex >= HURRAH_ITEMS.length) return;
+      const item = HURRAH_ITEMS[appState.hurrahIndex];
       speakEnglish(item.spokenWord);
     }
 
     function answerHurrah(userSaidHurrah) {
-      const item = HURRAH_ITEMS[appState.hurrahIndex % HURRAH_ITEMS.length];
+      if (appState.hurrahIndex >= HURRAH_ITEMS.length) return;
+      const item = HURRAH_ITEMS[appState.hurrahIndex];
       const fb = document.getElementById(`hurrah-feedback`);
-      if (userSaidHurrah === item.isMatch) {
+      const isCorrect = userSaidHurrah === item.isMatch;
+      logResearchEvent({
+        eventType: `answer_submitted`,
+        activityId: `hurrah-` + appState.hurrahIndex,
+        activityType: `vocabulary`,
+        isCorrect: isCorrect
+      });
+      if (isCorrect) {
         if (fb) fb.textContent = `🎉 هُتاف! إجابة صحيحة! سننتقل للصورة التالية...`;
+        appState.hurrahScore += 1;
         awardStar(1, `أحسنت في لعبة هتاف أم خطأ!`);
-        appState.hurrahIndex = (appState.hurrahIndex + 1) % HURRAH_ITEMS.length;
+        appState.hurrahIndex += 1;
+        if (appState.hurrahIndex >= HURRAH_ITEMS.length) {
+          appState.hurrahFinished = true;
+          logResearchEvent({
+            eventType: `activity_completed`,
+            activityId: `hurrah-game`,
+            activityType: `vocabulary`,
+            isCorrect: appState.hurrahScore === HURRAH_ITEMS.length
+          });
+          playCelebrationChime();
+          triggerBurst();
+        }
         setTimeout(renderHurrahCard, 1200);
         saveAppState();
       } else {
         playGentleErrorTone();
         if (fb) fb.textContent = `انتبه! الكلمة المسموعة كانت (` + item.spokenWord + `) والصورة (` + item.shownWord + `).`;
       }
+    }
+
+    function restartHurrah() {
+      appState.hurrahIndex = 0;
+      appState.hurrahScore = 0;
+      appState.hurrahFinished = false;
+      logResearchEvent({ eventType: `activity_started`, activityId: `hurrah-game`, activityType: `vocabulary` });
+      renderHurrahCard();
+      saveAppState();
     }
 
     // =========================================================================

@@ -3,13 +3,13 @@
  * Run with: node --test 04_Prototype/tests/research-logic.test.js
  * (Node's built-in test runner — no npm install needed.)
  *
- * research-logic.js itself lives at the project root, next to the deployed
- * HTML app (Primary_English_Listening_and_Pronunciation_Pedagogy.html), so
- * its <script src="research-logic.js"> resolves as a same-directory file.
+ * research-logic.js lives in 04_Prototype/app/, next to the deployed HTML
+ * app (Primary_English_Listening_and_Pronunciation_Pedagogy.html), so its
+ * <script src="research-logic.js"> resolves as a same-directory file.
  */
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const RL = require("../../research-logic.js");
+const RL = require("../app/research-logic.js");
 
 test("isValidParticipantCode accepts P01-style codes only", () => {
   assert.equal(RL.isValidParticipantCode("P01"), true);

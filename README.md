@@ -17,10 +17,9 @@ for primary-stage pupils, delivered through a single web app used in a school-ba
 | `02_Research_Design/` | Research framework, methodology options, fieldwork protocol |
 | `03_Instruments/` | Pre/post tests, questionnaires, observation checklist, consent/assent drafts |
 | `04_Prototype/` | The web app's specification, setup guide, and tests |
+| `04_Prototype/app/` | **The app itself** — `Primary_English_Listening_and_Pronunciation_Pedagogy.html` and `research-logic.js` (served over HTTP, see below) |
 | `05_Ethics/` | Ethics/safeguarding checklist, consent/assent drafts |
 | `06_Raw_Data/`, `07_Analysis/`, `08_Final_Writing/` | Reserved for later project stages |
-| `Primary_English_Listening_and_Pronunciation_Pedagogy.html` | **The app itself** — open this file (served over HTTP, see below) |
-| `research-logic.js` | The app's testable data-handling logic (participant codes, event records, export, scoring) |
 
 ## Running the app
 
@@ -32,7 +31,7 @@ passcode). In short:
 node dev-static-server.js
 ```
 
-Then open `http://localhost:8743/Primary_English_Listening_and_Pronunciation_Pedagogy.html`.
+Then open `http://localhost:8743/` (it opens the app directly).
 
 ## Status
 
