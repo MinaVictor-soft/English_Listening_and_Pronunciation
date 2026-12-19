@@ -1,0 +1,199 @@
+/**
+ * research-logic.js
+ *
+ * Pure, DOM-free logic for the research-specific features added to
+ * Primary_English_Listening_and_Pronunciation_Pedagogy.html:
+ * participant codes, event records, CSV export, and scoring.
+ *
+ * No DOM access here on purpose, so this file can be loaded both in the
+ * browser (via <script src="research-logic.js">) and in plain Node.js for
+ * unit tests (tests/research-logic.test.js), without a build step.
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.ResearchLogic = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  // Only these fields ever leave the app in an export. Keeping this as an
+  // explicit allow-list (not "export everything") is what makes the
+  // minimal-data-capture requirement enforceable in code, not just in docs.
+  var MINIMAL_EXPORT_FIELDS = [
+    "data_mode",
+    "participant_code",
+    "session_id",
+    "activity_id",
+    "activity_type",
+    "event_type",
+    "is_correct",
+    "time_on_task_seconds",
+    "timestamp"
+  ];
+
+  var VALID_EVENT_TYPES = [
+    "session_started",
+    "activity_started",
+    "activity_completed",
+    "answer_submitted",
+    "audio_failed",
+    "feedback_submitted"
+  ];
+
+  // Participant codes are expected to look like P01, P02, P123 ... — see
+  // Ethics_and_Safeguarding_Checklist.md. This never accepts a name.
+  function isValidParticipantCode(code) {
+    if (typeof code !== "string") return false;
+    return /^P\d{2,4}$/i.test(code.trim());
+  }
+
+  function normalizeParticipantCode(code) {
+    return typeof code === "string" ? code.trim().toUpperCase() : code;
+  }
+
+  /**
+   * Builds one event record. Throws on missing required fields rather than
+   * silently recording an incomplete/ambiguous row.
+   */
+  function createEventRecord(input) {
+    input = input || {};
+    if (!isValidParticipantCode(input.participantCode)) {
+      throw new Error("createEventRecord: invalid or missing participantCode");
+    }
+    if (VALID_EVENT_TYPES.indexOf(input.eventType) === -1) {
+      throw new Error("createEventRecord: unknown eventType '" + input.eventType + "'");
+    }
+    if (!input.dataMode || (input.dataMode !== "development" && input.dataMode !== "research")) {
+      throw new Error("createEventRecord: dataMode must be 'development' or 'research'");
+    }
+
+    return {
+      data_mode: input.dataMode,
+      participant_code: normalizeParticipantCode(input.participantCode),
+      session_id: input.sessionId != null ? String(input.sessionId) : "",
+      activity_id: input.activityId != null ? String(input.activityId) : "",
+      activity_type: input.activityType || "",
+      event_type: input.eventType,
+      is_correct:
+        typeof input.isCorrect === "boolean" ? input.isCorrect : null,
+      time_on_task_seconds:
+        typeof input.timeOnTaskSeconds === "number" ? input.timeOnTaskSeconds : null,
+      timestamp: input.timestamp || new Date().toISOString()
+    };
+  }
+
+  function csvEscape(value) {
+    if (value === null || value === undefined) return "";
+    var str = String(value);
+    if (/[",\n]/.test(str)) {
+      return '"' + str.replace(/"/g, '""') + '"';
+    }
+    return str;
+  }
+
+  /**
+   * Converts an array of event records into a CSV string using ONLY the
+   * minimal-export field list, in a fixed column order, regardless of what
+   * extra properties a record object might carry.
+   */
+  function toCSV(records) {
+    records = Array.isArray(records) ? records : [];
+    var lines = [MINIMAL_EXPORT_FIELDS.join(",")];
+    records.forEach(function (record) {
+      var row = MINIMAL_EXPORT_FIELDS.map(function (field) {
+        return csvEscape(record[field]);
+      });
+      lines.push(row.join(","));
+    });
+    return lines.join("\n");
+  }
+
+  /**
+   * Converts an array of event records into a pretty-printed JSON string,
+   * restricted to the same minimal-export field list and column order as
+   * toCSV, so JSON and CSV exports can never silently diverge in what they
+   * reveal.
+   */
+  function toJSON(records) {
+    records = Array.isArray(records) ? records : [];
+    var minimal = records.map(function (record) {
+      var row = {};
+      MINIMAL_EXPORT_FIELDS.forEach(function (field) {
+        row[field] = record[field] !== undefined ? record[field] : null;
+      });
+      return row;
+    });
+    return JSON.stringify(minimal, null, 2);
+  }
+
+  /**
+   * Per-participant-code summary for the researcher/teacher view: sessions
+   * touched, activities completed, and the most recent activity timestamp.
+   */
+  function summarizeByParticipant(records) {
+    records = Array.isArray(records) ? records : [];
+    var summary = {};
+    records.forEach(function (record) {
+      var code = record.participant_code;
+      if (!code) return;
+      if (!summary[code]) {
+        summary[code] = {
+          participantCode: code,
+          sessionIds: [],
+          activitiesCompleted: 0,
+          audioFailures: 0,
+          lastEventAt: null
+        };
+      }
+      var entry = summary[code];
+      if (record.session_id && entry.sessionIds.indexOf(record.session_id) === -1) {
+        entry.sessionIds.push(record.session_id);
+      }
+      if (record.event_type === "activity_completed") {
+        entry.activitiesCompleted += 1;
+      }
+      if (record.event_type === "audio_failed") {
+        entry.audioFailures += 1;
+      }
+      if (!entry.lastEventAt || record.timestamp > entry.lastEventAt) {
+        entry.lastEventAt = record.timestamp;
+      }
+    });
+    return summary;
+  }
+
+  /** Vocabulary practice item scoring: a single multiple-choice answer. */
+  function scoreVocabularyAnswer(choice) {
+    return !!(choice && choice.correct === true);
+  }
+
+  /**
+   * Listening passage scoring: compares submitted answer indices against
+   * each question's correct_index. Returns {correct, total} — never a
+   * single collapsed boolean, so partial performance is never lost.
+   */
+  function scorePassageAnswers(questions, answerIndices) {
+    questions = Array.isArray(questions) ? questions : [];
+    answerIndices = Array.isArray(answerIndices) ? answerIndices : [];
+    var correct = 0;
+    questions.forEach(function (q, i) {
+      if (q && answerIndices[i] === q.correct_index) correct += 1;
+    });
+    return { correct: correct, total: questions.length };
+  }
+
+  return {
+    MINIMAL_EXPORT_FIELDS: MINIMAL_EXPORT_FIELDS,
+    VALID_EVENT_TYPES: VALID_EVENT_TYPES,
+    isValidParticipantCode: isValidParticipantCode,
+    normalizeParticipantCode: normalizeParticipantCode,
+    createEventRecord: createEventRecord,
+    toCSV: toCSV,
+    toJSON: toJSON,
+    summarizeByParticipant: summarizeByParticipant,
+    scoreVocabularyAnswer: scoreVocabularyAnswer,
+    scorePassageAnswers: scorePassageAnswers
+  };
+});

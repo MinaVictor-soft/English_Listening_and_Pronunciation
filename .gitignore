@@ -1,0 +1,15 @@
+# Editor/OS noise
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# Local Claude Code session config (dev server launcher, machine-specific)
+.claude/
+
+# Real research data must never be committed to a public repo.
+# The app's own export files are named like gradmind-events-*.csv/json —
+# keep any you download for local analysis outside this repository,
+# or in 06_Raw_Data/ with this ignore rule removed for that path only.
+gradmind-events-*.csv
+gradmind-events-*.json

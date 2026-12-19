@@ -1,0 +1,75 @@
+# Research Progress Checklist
+
+Check off items only when genuinely complete (not drafted-but-unverified). Dates mark when each stage started/finished.
+
+## Stage 0 — Setup
+- [x] Project brief written and topic/RQ confirmed fixed (2026-12-19)
+- [x] Folder structure created (2026-12-19)
+- [x] Decision log, assumptions register, reference ledger, evidence matrix templates created (2026-12-19)
+- [ ] Supervisor has confirmed the vocabulary + listening operational focus
+
+## Stage 1 — Literature Review
+- [x] Search strategy defined (databases, keywords, inclusion/exclusion criteria) — 2026-12-19, see Search_Protocol.md
+- [x] First-pass searches run and logged (2026-12-19) — see Screening_Log.md
+- [x] 6 sources verified and screened (3 fully verified, 2 partially verified, 1 flagged) — see Screening_Log.md
+- [ ] Additional searches to cover remaining unverified candidates and fill gaps (e.g. listening systematic review full text, K-12-specific studies)
+- [x] Verified sources logged in Reference_Ledger.md (S1–S6)
+- [x] First 8 claims mapped in Claim_to_Source_Evidence_Matrix.md (2026-12-19) — more to follow as more sources are verified
+- [x] Literature review draft written (thematic, 5 themes, 6 sources) — 2026-12-19, see Literature_Review_Draft.md; Theme 2 (listening) and 6 named complications still have no verified-source content
+- [x] Research gap and rationale drafted — see Research_Gap_and_Rationale.md
+- [ ] Literature review reviewed by supervisor
+- [ ] Additional searches run to fill Theme 2 and the 6 unsupported complication themes (see Claims_Needing_Stronger_Evidence.md)
+
+## Stage 2 — Research Design
+- [x] Research framework drafted (objectives, sub-questions, definitions, conceptual framework) — 2026-12-19
+- [ ] Research framework approved by supervisor (see Research_Framework.md Section 11)
+- [x] Methodology options compared and a default design recommended (Option A, one-group pretest/posttest) — 2026-12-19, see Methodology_Options_and_Recommendation.md; **not yet approved**
+- [x] Draft methodology chapter structure, school fieldwork protocol, and ethics/safeguarding checklist written — see 02_Research_Design/ and 05_Ethics/Ethics_and_Safeguarding_Checklist.md
+- [ ] Methodology approved by supervisor
+- [ ] School identified and access requested
+- [ ] Grade/level, participant count, sample size confirmed
+- [ ] Duration and session schedule confirmed
+- [ ] Institutional/school ethics approval, parent/guardian consent, and child assent obtained (none obtained yet — see Ethics_and_Safeguarding_Checklist.md)
+- [ ] Research design document reviewed by supervisor
+
+## Stage 3 — Instruments
+- [x] Vocabulary pre/post test drafted (placeholder items, parallel forms) — 2026-12-19, see Vocabulary_Test_PrePost.md; **not validated, not piloted**
+- [x] Listening pre/post test drafted (script only, audio not produced) — see Listening_Test_PrePost.md; **not validated, not piloted**
+- [x] Learner feedback questionnaire, classroom observation checklist, researcher session log, and optional teacher feedback form drafted — see 03_Instruments/
+- [x] Instrument-to-RQ alignment table created — see Instrument_to_RQ_Alignment_Table.md
+- [x] Consent/assent/school-approval drafts written — see 05_Ethics/Consent_Assent_Drafts.md; **drafts only, not approved or distributed**
+- [ ] Instruments reviewed/approved by supervisor
+- [ ] Audio recorded/produced for Listening_Test_PrePost.md
+- [ ] Instruments piloted with non-sample students
+
+## Stage 4 — Prototype (web application)
+- [x] Prototype requirements defined from instruments — 2026-12-19: PRD, user flows, screen list/content model, data model/privacy, acceptance criteria, tech stack proposal in 04_Prototype/
+- [x] Existing related asset found and reviewed: `Primary_English_Listening_and_Pronunciation_Pedagogy.html` (A1 primary listening/pronunciation app) — **confirmed 2026-12-19 by student as this project's prototype base**, to be extended, not replaced
+- [ ] Specification reviewed/approved by supervisor (build already started ahead of formal review — see note below)
+- [x] First working implementation built (2026-12-19): listening comprehension module, anonymous-code gate, minimal event logging, passcode-gated researcher view with CSV export, localStorage/Blob fallbacks replacing the claude.ai-only `notebookAppApi` for research data — see `04_Prototype/README_Setup_and_Run.md`; **not reviewed by supervisor, not field-tested**
+- [x] Unit tests written and passing for the pure data-handling logic (11/11, `node --test 04_Prototype/tests/research-logic.test.js`) — 2026-12-19
+- [x] Manual browser verification of listening scoring, audio-failure handling, participant-code gating, researcher export, and a mobile viewport — 2026-12-19, see `04_Prototype/README_Setup_and_Run.md` §6
+- [ ] Prototype tested for classroom use (real devices, real school network, real pupils) — not done
+
+## Stage 5 — Ethics
+- [ ] Institutional/school ethics or approval process identified
+- [ ] Consent/assent forms drafted
+- [ ] Ethics approval obtained
+- [ ] Data protection/storage plan documented
+
+## Stage 6 — Data Collection
+- [ ] Experiment run with real participants
+- [ ] Raw data collected and stored per data protection plan
+- [ ] Data anonymized
+
+## Stage 7 — Analysis
+- [ ] Analysis plan matched to collected data and RQ
+- [ ] Analysis performed on genuine data only
+- [ ] Findings related back to the RQ (alleviation vs. complication)
+
+## Stage 8 — Final Writing
+- [ ] Full draft assembled from literature review, design, data, and analysis
+- [ ] All claims traced through the evidence matrix
+- [ ] Reference list finalized and checked against Reference Ledger
+- [ ] Final document reviewed by supervisor
+- [ ] Final document submitted

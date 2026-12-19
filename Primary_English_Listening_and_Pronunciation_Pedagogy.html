@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>مغامرة الاستماع والنطق — بوابة التلميذ والمعلم المتدرب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+Arabic:wght@400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style base tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* 2. Kid-friendly requested palette extensions */
+      --coral: #d4245c;
+      --coral-soft: #ffe5ee;
+      --sunshine: #ffd644;
+      --sunshine-soft: #fff8d6;
+      --mint: #0c7c57;
+      --mint-fill: #34d399;
+      --mint-soft: #dffcf0;
+      --sky-soft: #e0f5ff;
+      --sky-dark: #006c96;
+      --grape-soft: #f0e8ff;
+      --error-soft: #fde8e8;
+
+      /* 3. Shared tokens */
+      --positive: #0c7c57;
+      --warning: #b86e00;
+      --focus: #c2207f;
+
+      --font-headline: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'DM Sans', monospace;
+      --font-en: 'DM Sans', 'Noto Sans Arabic', sans-serif;
+
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.3vw, 1.28rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.8125rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 6px 20px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 12px 30px rgb(224 64 160 / 0.3);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.18);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.18);
+      --shadow-mint: 0 6px 20px rgb(12 124 87 / 0.18);
+      --shadow-sun: 0 6px 20px rgb(217 148 0 / 0.22);
+
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--coral);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .muted-copy {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+    .en-word {
+      font-family: var(--font-en);
+      font-weight: 800;
+      direction: ltr;
+      unicode-bidi: isolate;
+      letter-spacing: -0.01em;
+    }
+    .ipa-tag {
+      font-family: var(--font-en);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Formal identification bar (academic/research header) */
+    .formal-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-bottom: 3px solid var(--primary);
+      font-size: 0.9rem;
+    }
+    .formal-header-title {
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .formal-header-sub {
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero & Mascot */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--sunshine);
+      color: var(--on-surface);
+    }
+    .badge-pill.mint {
+      background: var(--mint-soft);
+      color: var(--mint);
+    }
+    .badge-pill.sky {
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+    }
+    .badge-pill.pink {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+    .badge-pill.grape {
+      background: var(--grape-soft);
+      color: var(--secondary);
+    }
+
+    .mascot-card {
+      background: var(--sunshine-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sun);
+    }
+    .mascot-bubble {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Status & Controls Ribbon */
+    .status-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-height: 44px;
+    }
+    .kpi-pill.stars { background: var(--sunshine-soft); }
+    .kpi-pill.sounds { background: var(--mint-soft); color: var(--mint); }
+    .kpi-pill.level { background: var(--grape-soft); color: var(--secondary); }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Segmented Dual Portal Switcher */
+    .portal-switcher-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .portal-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-high);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+    }
+    .portal-btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 48px;
+      font-size: var(--body-size);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .portal-btn:hover {
+      transform: var(--pop-scale);
+      color: var(--on-surface);
+    }
+    .portal-btn.active-pupil {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .portal-btn.active-research {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-mint {
+      background: var(--mint);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-mint);
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-sun {
+      background: var(--sunshine);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sun);
+    }
+    .btn-sky {
+      background: var(--sky-dark);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Quick Jump Pills */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: var(--shadow-sky);
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .jump-link:hover { transform: var(--pop-scale); color: var(--primary); }
+
+    /* Cards & Adaptive Grids */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      animation: fadeSlideIn 0.45s var(--ease-out, ease-out) both;
+      transition: transform var(--dur-short, 160ms) var(--ease-bounce, ease-out),
+                  box-shadow var(--dur-short, 160ms) var(--ease-out, ease-out);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-grape);
+    }
+    .card.tint-sky { box-shadow: var(--shadow-sky); }
+    .card.tint-grape { box-shadow: var(--shadow-grape); }
+    .card.tint-mint { box-shadow: var(--shadow-mint); }
+    .card.tint-sun { box-shadow: var(--shadow-sun); }
+    .btn-primary {
+      animation: gentlePulse 2.6s ease-in-out infinite;
+    }
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 35%, transparent); }
+      50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--primary) 0%, transparent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .btn-primary { animation: none; }
+      .card:hover { transform: none; }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-dense {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+
+    /* Phonics Minimal Pair Card */
+    .pair-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .pair-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .pair-card:nth-child(3n+3) { box-shadow: var(--shadow-mint); }
+    .pair-card.mastered {
+      outline: 3px solid var(--mint-fill);
+    }
+    .pair-words-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .sound-word-btn {
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      background: var(--surface-container);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 112px;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sound-word-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--sky-soft);
+      box-shadow: var(--shadow-sky);
+    }
+    .sound-word-btn.word-a:hover { background: var(--coral-soft); box-shadow: var(--shadow-pink); }
+    .sound-word-btn.word-b:hover { background: var(--mint-soft); box-shadow: var(--shadow-mint); }
+    .sound-word-btn.speaking {
+      background: var(--sunshine-soft);
+      border-color: var(--primary);
+      transform: var(--pop-scale);
+    }
+    .emoji-lg { font-size: 2rem; line-height: 1.1; }
+    .word-title {
+      font-family: var(--font-en);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      direction: ltr;
+    }
+    .word-ar {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .tip-strip {
+      background: var(--sunshine-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Ear Challenge & Music Lab */
+    .ear-challenge-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    /* 3-Step Routine Workspace */
+    .routine-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .vocab-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .vocab-tile {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 98px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short);
+    }
+    .vocab-tile:hover { transform: var(--lift); box-shadow: var(--shadow-sky); }
+    .vocab-tile.selected {
+      background: var(--sunshine-soft);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .vocab-tile.done {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+    }
+
+    .step-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .step-badge.s1 { background: var(--sky-soft); color: var(--sky-dark); }
+    .step-badge.s2 { background: var(--coral-soft); color: var(--coral); }
+    .step-badge.s3 { background: var(--mint-soft); color: var(--mint); }
+
+    .echo-wave {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+    }
+    .echo-bar {
+      width: 6px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: height var(--dur-micro) var(--ease-out);
+    }
+    .echo-wave.active .echo-bar:nth-child(odd) { height: 26px; }
+    .echo-wave.active .echo-bar:nth-child(even) { height: 16px; }
+
+    .use-choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .use-choice-btn {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 82px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .use-choice-btn:hover { transform: var(--pop-scale); }
+    .use-choice-btn.correct { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
+    .use-choice-btn.wrong { background: var(--error-soft); border-color: var(--error); color: var(--error); }
+
+    /* Six-round Echo Challenge */
+    .echo-train {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .echo-car-btn {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-en);
+      font-weight: 800;
+      direction: ltr;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short);
+    }
+    .echo-car-btn:hover { transform: var(--pop-scale); background: var(--sky-soft); }
+    .echo-car-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Quiz & Hurrah-Boo */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-lg);
+      position: relative;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-opt-btn {
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-md);
+      min-height: 108px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-weight: 800;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short);
+    }
+    .quiz-opt-btn:hover:not(:disabled) { transform: var(--lift); box-shadow: var(--shadow-sky); }
+    .quiz-opt-btn.correct { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
+    .quiz-opt-btn.wrong { background: var(--error-soft); border-color: var(--error); color: var(--error); }
+
+    /* Celebratory Star Burst */
+    .confetti-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      font-size: 1.75rem;
+      animation: popRise 950ms var(--ease-out) forwards;
+    }
+    @keyframes popRise {
+      0% { opacity: 0; transform: translateY(20px) scale(0.5); }
+      25% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-110px) scale(0.9); }
+    }
+
+    /* Teacher Portal Styles */
+    .teacher-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+    }
+    .kpi-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3) { box-shadow: var(--shadow-mint); }
+    .kpi-card:nth-child(4) { box-shadow: var(--shadow-sun); }
+    .kpi-figure {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input, .pill-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .pill-input:focus, .pill-select:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--primary-container);
+      outline-offset: 1px;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 600;
+    }
+    .checklist-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Clean Styled Table */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .styled-table th {
+      text-align: right;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .styled-table td {
+      padding: var(--space-sm) var(--space-md);
+      vertical-align: top;
+    }
+    .styled-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Printable Worksheet Card */
+    .worksheet-sheet {
+      background: var(--surface-container-low);
+      border: 3px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Inline Toast Feedback */
+    .toast-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--on-surface);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink-deep);
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+      z-index: 95;
+    }
+    .toast-banner.show { display: inline-flex; }
+
+    .hidden-portal { display: none; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 399px) {
+      .use-choices { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .hero-panel,
+      .ear-challenge-box,
+      .routine-workspace,
+      .lesson-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel, .quiz-panel, .worksheet-sheet {
+        padding: var(--space-md);
+      }
+      .pair-words-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: var(--surface-container-low); }
+      .no-print, .portal-switcher-wrap, .status-bar, .jump-nav, .toast-banner {
+        display: none !important;
+      }
+      .card, .worksheet-sheet {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+
+    /* =========================================================================
+       RESEARCH-MODE ADDITIONS (participant code gate, loading state,
+       listening module, researcher/data view, audio-failure banners)
+       ========================================================================= */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .app-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: color-mix(in srgb, var(--background) 92%, transparent);
+      backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center;
+      padding: var(--space-md);
+    }
+    .app-overlay[hidden] { display: none; }
+    .overlay-card {
+      max-width: 420px; width: 100%; text-align: center;
+      display: grid; gap: var(--space-md);
+    }
+    .audio-status-banner {
+      display: none; align-items: center; gap: var(--space-sm);
+      background: var(--error-soft); color: var(--error);
+      border-radius: var(--rounded); padding: var(--space-sm) var(--space-md);
+      font-weight: 700; margin-top: var(--space-sm);
+    }
+    .audio-status-banner.show { display: flex; }
+    .empty-state {
+      text-align: center; padding: var(--space-xl) var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .research-table { width: 100%; border-collapse: collapse; font-size: var(--body-size); }
+    .research-table th, .research-table td {
+      text-align: start; padding: var(--space-sm); border-bottom: 1px solid var(--outline-variant);
+    }
+    .research-table th { font-weight: 800; }
+    .passage-controls { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+  </style>
+</head>
+<body>
+  <!-- DATA MODE RIBBON — always visible so sample/dev data is never mistaken for real research data -->
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay" class="app-overlay no-print" role="status" aria-live="polite">
+    <div class="overlay-card card">
+      <div style="font-size: 2.5rem;" aria-hidden="true">⏳</div>
+      <p class="muted-copy" style="margin:0; font-weight:700;">جارِ تحضير التطبيق...</p>
+    </div>
+  </div>
+
+  <!-- PARTICIPANT CODE GATE — required before any activity is reachable -->
+  <div id="code-gate-overlay" class="app-overlay no-print" hidden>
+    <div class="overlay-card card">
+      <div style="font-size: 2.2rem;" aria-hidden="true">🔑</div>
+      <h2 class="section-title" style="margin:0;">أدخل كود المشارك</h2>
+      <p class="muted-copy" style="margin:0;">
+        يُدخله المعلم/الباحث فقط — بدون أسماء. مثال: <bdi dir="ltr">P01</bdi>
+      </p>
+      <label class="sr-only" for="code-gate-input">كود المشارك</label>
+      <input id="code-gate-input" class="pill-input" type="text" inputmode="text"
+             autocomplete="off" placeholder="P01" style="text-align:center; font-size:1.2rem;"
+             aria-describedby="code-gate-error"
+             onkeydown="if (event.key === 'Enter') submitParticipantCode();">
+      <p id="code-gate-error" class="muted-copy" style="margin:0; color: var(--error); min-height: 1.2em;"></p>
+      <button type="button" class="btn btn-primary" onclick="submitParticipantCode()">
+        <span>ابدأ الجلسة</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="page-grid">
+
+    <!-- FORMAL IDENTIFICATION BAR (research/academic header) -->
+    <div class="formal-header-bar">
+      <span class="formal-header-title">GradMind <bdi dir="ltr">— Technology-Enhanced Learning Environments</bdi></span>
+      <span class="formal-header-sub">أداة بحثية لمشروع تخرج أكاديمي — المرحلة الابتدائية — اكتساب المفردات وفهم المسموع</span>
+    </div>
+
+    <!-- HERO HEADER -->
+    <header class="hero-panel">
+      <div>
+        <div class="hero-badges">
+          <span class="badge-pill">⭐ المستوى التمهيدي <bdi dir="ltr">A1</bdi></span>
+          <span class="badge-pill mint">🎧 الاستماع والنطق التفاعلي</span>
+          <span class="badge-pill grape">🎓 أداة بحثية لمشروع التخرج</span>
+        </div>
+        <h1 class="display-title">مغامرة <em>الاستماع</em> والنطق الذكية</h1>
+        <p class="muted-copy">
+          أداة بحثية تفاعلية لتلاميذ المرحلة الابتدائية، مُصمَّمة لدعم اكتساب المفردات وفهم المسموع
+          في اللغة الإنجليزية — ضمن تجربة ميدانية لمشروع تخرج أكاديمي.
+        </p>
+      </div>
+      <div class="mascot-card">
+        <!-- Friendly Cartoon Mascot SVG (Labeeb the Listening Owl with Headphones) -->
+        <svg width="120" height="110" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Headphones band -->
+          <path d="M24 54C24 31 39 16 60 16C81 16 96 31 96 54" stroke="var(--secondary)" stroke-width="8" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="64" rx="34" ry="36" fill="var(--tertiary)"/>
+          <ellipse cx="60" cy="74" rx="22" ry="22" fill="var(--sunshine-soft)"/>
+          <!-- Eyes -->
+          <circle cx="47" cy="52" r="11" fill="var(--surface-container-low)"/>
+          <circle cx="73" cy="52" r="11" fill="var(--surface-container-low)"/>
+          <circle cx="48" cy="52" r="5" fill="var(--on-surface)"/>
+          <circle cx="72" cy="52" r="5" fill="var(--on-surface)"/>
+          <circle cx="50" cy="50" r="2" fill="var(--surface-container-low)"/>
+          <circle cx="74" cy="50" r="2" fill="var(--surface-container-low)"/>
+          <!-- Beak -->
+          <path d="M55 60L60 68L65 60Z" fill="var(--sunshine)"/>
+          <!-- Cheeks -->
+          <circle cx="37" cy="62" r="5" fill="var(--primary-container)"/>
+          <circle cx="83" cy="62" r="5" fill="var(--primary-container)"/>
+          <!-- Ear Cups -->
+          <rect x="14" y="45" width="13" height="24" rx="6.5" fill="var(--primary)"/>
+          <rect x="93" y="45" width="13" height="24" rx="6.5" fill="var(--primary)"/>
+        </svg>
+        <div class="mascot-bubble" id="mascot-greeting">
+          أهلاً يا بطل! اضغط على أي كلمة لتسمع صوتها وتكسب النجوم 🌟
+        </div>
+      </div>
+    </header>
+
+    <!-- LIVE STATUS & SPEECH CONTROLS BAR -->
+    <section class="status-bar no-print" aria-label="لوحة التقدم وإعدادات الصوت">
+      <div class="kpi-strip">
+        <div class="kpi-pill stars">
+          <span>⭐ النجوم:</span>
+          <span id="total-stars">0</span>
+        </div>
+        <div class="kpi-pill sounds">
+          <span>🔊 أصوات متقنة:</span>
+          <span id="mastered-count">0 / 8</span>
+        </div>
+        <div class="kpi-pill level">
+          <span>🏆 اللقب:</span>
+          <span id="learner-badge">مستكشف مبتدئ</span>
+        </div>
+      </div>
+      <div class="controls-cluster">
+        <button type="button" class="btn btn-sun" id="speed-toggle-btn" onclick="toggleSpeechSpeed()">
+          <span>🐇 السرعة: طبيعي</span>
+        </button>
+        <button type="button" class="btn btn-soft" id="reset-progress-btn" onclick="armResetProgress(this)">
+          <span>🔄 تصفير التقدم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DUAL PORTAL SWITCHER -->
+    <nav class="portal-switcher-wrap no-print" aria-label="تبديل البوابات">
+      <div class="portal-switcher" role="tablist">
+        <button type="button" role="tab" aria-selected="true" id="tab-pupil" class="portal-btn active-pupil" onclick="switchPortal('pupil')">
+          <span>🎒 بوابة التلميذ التفاعلية</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tab-research" class="portal-btn" onclick="switchPortal('research')">
+          <span>📊 بوابة بيانات الباحث</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         PORTAL 1: PRIMARY PUPIL INTERACTIVE ZONE
+         ========================================================= -->
+    <main id="portal-pupil" class="section-block">
+
+      <!-- Quick Jump Navigation -->
+      <div class="jump-nav no-print">
+        <a href="#sec-phonics" class="jump-link">🔤 مستكشف الصوتيات</a>
+        <a href="#sec-routine" class="jump-link">🗣️ استمع وكرّر واستخدم</a>
+        <a href="#sec-quiz" class="jump-link">🎮 ساحة الألعاب والاختبار</a>
+        <a href="#sec-listening" class="jump-link">📖 فهم المسموع</a>
+      </div>
+
+      <!-- SECTION 1: INTERACTIVE PHONICS EXPLORER (MINIMAL PAIRS) -->
+      <section id="sec-phonics" class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">1. مستكشف الصوتيات <em>والأزواج الصغرى</em> 🔤</h2>
+            <p class="muted-copy">
+              في اللغة الإنجليزية لا يكفي النظر إلى الحروف لمعرفة النطق! استمع وقارن بين الكلمات المتشابهة في الشكل والمختلفة في الصوت والمعنى.
+            </p>
+          </div>
+          <div class="controls-cluster">
+            <button type="button" class="btn btn-soft active" data-pfilter="all" onclick="filterPhonics('all')">الكل (8)</button>
+            <button type="button" class="btn btn-soft" data-pfilter="short-long" onclick="filterPhonics('short-long')">قصير مقابل طويل</button>
+            <button type="button" class="btn btn-soft" data-pfilter="vowel-shift" onclick="filterPhonics('vowel-shift')">اختلاف حركة العلة</button>
+          </div>
+        </div>
+
+        <div id="phonics-grid" class="card-grid"></div>
+
+        <!-- Mini Ear Discrimination Challenge -->
+        <div class="ear-challenge-box">
+          <div>
+            <span class="badge-pill grape">🎧 تحدي التمييز السمعي السريع</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">أيّ الكلمتين سمعتَ الآن؟</h3>
+            <p class="muted-copy" id="ear-prompt-desc">
+              اضغط على زر «شغّل الصوت السري»، استمع بتركيز، ثم اختر الكلمة الصحيحة لتربح نجمة!
+            </p>
+            <div class="controls-cluster" style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="startEarChallenge()">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>شغّل الصوت السري</span>
+              </button>
+            </div>
+          </div>
+          <div id="ear-choices-area" class="card tint-sky" style="text-align: center;">
+            <p class="muted-copy" id="ear-status-text">اضغط «شغّل الصوت السري» للبدء في التحدي!</p>
+            <div id="ear-buttons-wrap" class="pair-words-row" style="margin-top: var(--space-md); display: none;">
+              <button type="button" class="btn btn-coral" id="ear-opt-a" onclick="checkEarAnswer('a')"></button>
+              <button type="button" class="btn btn-sky" id="ear-opt-b" onclick="checkEarAnswer('b')"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 3-STEP LISTEN, REPEAT & USE ROUTINE -->
+      <section id="sec-routine" class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">2. وحدة <em>«استمع، كرّر، واستخدم»</em> الثلاثية 🗣️</h2>
+            <p class="muted-copy">
+              اختر بطاقة من المفردات اليومية، ثم طبّق الخطوات الثلاث: استمع للنموذج الطبيعي، كرّره بوضوح، ثم استخدمه في موقف حقيقي!
+            </p>
+          </div>
+          <div class="controls-cluster">
+            <button type="button" class="btn btn-soft active" data-rfilter="all" onclick="filterRoutine('all')">الكل (8)</button>
+            <button type="button" class="btn btn-soft" data-rfilter="greetings" onclick="filterRoutine('greetings')">التحيات</button>
+            <button type="button" class="btn btn-soft" data-rfilter="colors" onclick="filterRoutine('colors')">الألوان</button>
+            <button type="button" class="btn btn-soft" data-rfilter="animals" onclick="filterRoutine('animals')">الحيوانات</button>
+            <button type="button" class="btn btn-soft" data-rfilter="classroom" onclick="filterRoutine('classroom')">أوامر الفصل</button>
+          </div>
+        </div>
+
+        <div class="routine-workspace">
+          <!-- Left: Visual Vocabulary Cards Grid -->
+          <div class="card tint-sky">
+            <h3 class="subhead">اختر بطاقة للتدريب:</h3>
+            <div id="vocab-pick-grid" class="vocab-pick-grid"></div>
+          </div>
+
+          <!-- Right: 3-Step Interactive Panel -->
+          <div class="card tint-pink" style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <span id="active-vocab-emoji" class="emoji-lg">👋</span>
+                <div>
+                  <div id="active-vocab-word" class="en-word" style="font-size: 1.45rem;">Hello!</div>
+                  <div id="active-vocab-phrase" class="muted-copy" style="font-weight: 700;">
+                    <bdi dir="ltr">Hello, Mum!</bdi> — مرحباً يا أمي!
+                  </div>
+                </div>
+              </div>
+              <span id="active-vocab-status" class="badge-pill">قيد التدريب</span>
+            </div>
+
+            <!-- Step 1: Listen -->
+            <div class="step-card">
+              <span class="step-badge s1">الخطوة 1: استمع <bdi dir="ltr">(Listen)</bdi> 👂</span>
+              <p class="muted-copy">استمع للكلمة ثم للجملة الكاملة بنطق طبيعي وواضح.</p>
+              <div class="controls-cluster">
+                <button type="button" class="btn btn-sky" onclick="playRoutineAudio(false)">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  <span>استمع بسرعة طبيعية</span>
+                </button>
+                <button type="button" class="btn btn-soft" onclick="playRoutineAudio(true)">
+                  <span>🐢 استمع ببطء</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Repeat -->
+            <div class="step-card">
+              <span class="step-badge s2">الخطوة 2: كرّر بصوتك <bdi dir="ltr">(Repeat)</bdi> 🗣️</span>
+              <p class="muted-copy">توقف لحظة بعد السماع، ثم كرّر الجملة بصوت واضح ومسموع دون استعجال.</p>
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+                <button type="button" class="btn btn-coral" onclick="startRepeatPractice()">🎤 ابدأ نافذة التكرار (3 ثوانٍ)</button>
+                <div class="echo-wave" id="echo-wave" aria-hidden="true">
+                  <div class="echo-bar"></div>
+                  <div class="echo-bar"></div>
+                  <div class="echo-bar"></div>
+                  <div class="echo-bar"></div>
+                  <div class="echo-bar"></div>
+                </div>
+                <button type="button" class="btn btn-mint" id="confirm-repeat-btn" onclick="confirmRepeatDone()">✅ كرّرتها بنجاح!</button>
+              </div>
+              <span id="repeat-feedback" class="muted-copy" style="font-weight: 700;"></span>
+            </div>
+
+            <!-- Step 3: Use -->
+            <div class="step-card">
+              <span class="step-badge s3">الخطوة 3: استخدم بالمعنى <bdi dir="ltr">(Use)</bdi> 🎯</span>
+              <p id="use-question-text" style="margin: 0; font-weight: 700;">اختر الصورة التي تعبّر عن الجملة:</p>
+              <div class="card-wrapper">
+                <div id="use-choices-wrap" class="use-choices"></div>
+              </div>
+              <span id="use-feedback" class="muted-copy" style="font-weight: 700;"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Six-Round Echo Challenge -->
+        <div class="card tint-grape">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="badge-pill grape">🚂 تحدي الصدى ذو الجولات الست <bdi dir="ltr">(Six-Round Echo)</bdi></span>
+              <h3 class="subhead" style="margin-top: var(--space-xs);">كيف نُطيل الجملة خطوة بخطوة؟</h3>
+            </div>
+            <span id="echo-round-counter" class="badge-pill">الجولة 1 / 6</span>
+          </div>
+          <div class="echo-train" id="echo-train"></div>
+          <p id="echo-round-ar" class="muted-copy" style="margin-top: var(--space-md); font-weight: 700;">
+            قطة — اضغط على كل عربة بالترتيب لتسمع كيف تتوسع الجملة!
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: GAMIFIED LISTENING QUIZ & HURRAH-BOO -->
+      <section id="sec-quiz" class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">3. ساحة الألعاب <em>والاختبار التفاعلي</em> 🎮</h2>
+            <p class="muted-copy">
+              اختبر مهارة استماعك عبر لعبتين ممتعتين واجمع النجوم اللامعة!
+            </p>
+          </div>
+          <div class="controls-cluster">
+            <button type="button" class="btn btn-primary" id="qmode-quiz" onclick="switchQuizMode('quiz')">⭐ اختبار الاستماع الشامل (8 أسئلة)</button>
+            <button type="button" class="btn btn-soft" id="qmode-hurrah" onclick="switchQuizMode('hurrah')">🎉 لعبة هتاف أم خطأ! <bdi dir="ltr">(Hurrah-Boo)</bdi></button>
+          </div>
+        </div>
+
+        <!-- Mode A: 8-Question Star Listening Quiz -->
+        <div id="quiz-mode-panel" class="quiz-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="badge-pill pink" id="quiz-progress-label">السؤال 1 من 8</span>
+            <span class="badge-pill mint" id="quiz-score-label">النتيجة: 0 ⭐</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="quiz-progress-bar"></div>
+          </div>
+
+          <div id="quiz-active-view" style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+              <div>
+                <span class="badge-pill sky" id="quiz-type-badge">نوع التحدي: استمع واختر</span>
+                <h3 class="subhead" id="quiz-question-ar" style="margin-top: var(--space-xs);">استمع للجملة الصوتية ثم اختر البطاقة الصحيحة:</h3>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="playQuizPrompt()">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>اسمع السؤال 🔊</span>
+              </button>
+            </div>
+
+            <div id="quiz-options" class="quiz-options-grid"></div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+              <p id="quiz-feedback" style="margin: 0; font-weight: 800;"></p>
+              <button type="button" class="btn btn-secondary" id="quiz-next-btn" style="display: none;" onclick="nextQuizQuestion()">
+                <span>السؤال التالي ⬅️</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="quiz-finish-view" style="display: none; text-align: center; padding: var(--space-lg) 0;">
+            <div style="font-size: 3.5rem;">🏆🌟🎉</div>
+            <h3 class="section-title" id="quiz-final-title">أحسنت يا بطل الاستماع!</h3>
+            <p class="muted-copy" id="quiz-final-summary" style="margin: 0 auto var(--space-lg);"></p>
+            <button type="button" class="btn btn-primary" onclick="restartQuiz()">🔄 العب الاختبار مرة أخرى</button>
+          </div>
+        </div>
+
+        <!-- Mode B: Hurrah-Boo! Quick Sound Game -->
+        <div id="hurrah-mode-panel" class="quiz-panel" style="display: none; text-align: center;">
+          <div>
+            <span class="badge-pill">⚡ لعبة صفية سريعة للتركيز</span>
+            <h3 class="section-title" style="margin-top: var(--space-xs);">هل يطابق الصوت الصورة؟</h3>
+            <p class="muted-copy" style="margin: 0 auto;">انظر إلى الصورة، ثم اضغط «استمع للصوت»، وقرر فوراً: هل نطقنا اسم الصورة الصحيح أم كلمة مختلفة؟</p>
+          </div>
+
+          <div class="card tint-sun" style="max-width: 420px; margin: 0 auto; width: 100%;">
+            <div id="hurrah-emoji" style="font-size: 4rem;">🐱</div>
+            <div id="hurrah-target-label" class="word-title" style="margin-bottom: var(--space-md);">?</div>
+            <button type="button" class="btn btn-sky" onclick="playHurrahPrompt()">🔊 استمع للصوت الآن</button>
+          </div>
+
+          <div class="controls-cluster" style="justify-content: center;">
+            <button type="button" class="btn btn-mint" onclick="answerHurrah(true)">🎉 صحيح! هُتاف <bdi dir="ltr">(Hurrah!)</bdi></button>
+            <button type="button" class="btn btn-coral" onclick="answerHurrah(false)">🙅 خطأ! صوت مختلف <bdi dir="ltr">(Boo!)</bdi></button>
+          </div>
+          <p id="hurrah-feedback" style="margin: 0; font-weight: 800; min-height: 28px;"></p>
+        </div>
+      </section>
+
+      <!-- SECTION 5: LISTENING COMPREHENSION (PASSAGE-LEVEL) — research module -->
+      <section id="sec-listening" class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">4. وحدة <em>فهم المسموع</em> 📖</h2>
+            <p class="muted-copy">
+              استمع لمقطع قصير، ثم أجب عن أسئلة الفهم. هذا نشاط تدريبي فقط — <strong>ليس</strong> اختبار ما قبل/بعد البحث
+              (ذلك الاختبار يُدار ورقياً أو بشكل منفصل حسب Listening_Test_PrePost.md).
+            </p>
+          </div>
+          <div class="controls-cluster">
+            <span class="badge-pill" id="passage-progress-label">المقطع 1 / 1</span>
+          </div>
+        </div>
+
+        <div id="listening-empty-state" class="empty-state card" hidden>
+          <div style="font-size: 2.2rem;">📭</div>
+          <p class="muted-copy">لا توجد مقاطع استماع مُجهّزة بعد لهذا المستوى — أضِف محتوى في LISTENING_PASSAGES.</p>
+        </div>
+
+        <div id="listening-passage-card" class="card tint-sky">
+          <div class="passage-controls">
+            <button type="button" class="btn btn-primary" id="passage-play-btn" onclick="playListeningPassage()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>شغّل المقطع الصوتي</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="replayListeningPassage()">🔁 إعادة الاستماع</button>
+            <span id="passage-status-text" class="badge-pill" aria-live="polite">جاهز</span>
+          </div>
+          <div id="passage-audio-banner" class="audio-status-banner" role="alert">
+            <span>⚠️</span>
+            <span>تعذّر تشغيل الصوت على هذا الجهاز/المتصفح. جرّب جهازاً آخر أو أبلغ الباحث.</span>
+          </div>
+
+          <div id="listening-questions-wrap" style="margin-top: var(--space-md); display: grid; gap: var(--space-md);"></div>
+
+          <div class="controls-cluster" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-mint" id="passage-submit-btn" onclick="submitListeningAnswers()">
+              <span>✅ تحقّق من إجاباتي</span>
+            </button>
+          </div>
+          <p id="listening-feedback" class="muted-copy" style="margin-top: var(--space-sm); font-weight: 700;"></p>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- =========================================================
+         PORTAL 3: RESEARCHER / TEACHER DATA VIEW
+         ========================================================= -->
+    <section id="portal-research" class="section-block hidden-portal" aria-label="بوابة بيانات الباحث">
+
+      <!-- Passcode lock — this data holds no personal info, but is kept out of the pupil's accidental reach -->
+      <div id="research-lock-card" class="card tint-grape" style="max-width: 420px;">
+        <h2 class="section-title" style="margin-top:0;">🔒 دخول الباحث/المعلم</h2>
+        <p class="muted-copy">أدخل رمز الدخول المحلي (ليس بيانات حساسة — فقط لمنع الدخول العرضي من التلاميذ).</p>
+        <label class="sr-only" for="research-passcode-input">رمز الدخول</label>
+        <input id="research-passcode-input" class="pill-input" type="password" autocomplete="off" placeholder="••••"
+               onkeydown="if (event.key === 'Enter') unlockResearchView();">
+        <button type="button" class="btn btn-primary" style="margin-top: var(--space-sm);" onclick="unlockResearchView()">دخول</button>
+        <p id="research-lock-error" class="muted-copy" style="color: var(--error); min-height:1.2em;"></p>
+      </div>
+
+      <div id="research-content" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">بيانات الجلسات <em>(الحد الأدنى فقط)</em> 📊</h2>
+            <p class="muted-copy">
+              لا تحتوي هذه البيانات على اسم أو صورة أو موقع — فقط كود المشارك والأحداث المرتبطة به.
+            </p>
+          </div>
+          <div class="controls-cluster no-print">
+            <button type="button" class="btn btn-mint" onclick="exportResearchData('csv')">⬇️ تصدير CSV</button>
+            <button type="button" class="btn btn-sky" onclick="exportResearchData('json')">⬇️ تصدير JSON</button>
+          </div>
+        </div>
+
+        <div id="research-empty-state" class="empty-state card" hidden>
+          <div style="font-size: 2.2rem;">📭</div>
+          <p class="muted-copy">لا توجد بيانات مسجَّلة بعد. ابدأ جلسة من بوابة التلميذ بكود مشارك لرؤية البيانات هنا.</p>
+        </div>
+
+        <div id="research-table-wrap" style="overflow-x:auto;">
+          <table class="research-table" id="research-table" hidden>
+            <thead>
+              <tr>
+                <th>كود المشارك</th>
+                <th>عدد الجلسات</th>
+                <th>أنشطة مكتملة</th>
+                <th>أعطال صوت</th>
+                <th>آخر نشاط</th>
+              </tr>
+            </thead>
+            <tbody id="research-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & SOURCES -->
+    <footer class="site-footer">
+      <div>
+        <strong>المصادر التربوية والبحثية المعتمدة:</strong>
+        <span>
+          نموذج التكرار الثلاثي (LearnLink) · تدريبات الإملاء والنطق للمبتدئين <bdi dir="ltr">A1</bdi> (English4real) ·
+          أنشطة الاستماع المبكر (Playful Classroom) · مصادر <bdi dir="ltr">LearnEnglish Kids</bdi> (British Council).
+        </span>
+      </div>
+      <div class="no-print">
+        <span>أداة بحثية — مستوى <bdi dir="ltr">A1</bdi> — المرحلة الابتدائية — بيانات مجهولة المصدر بالكامل</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Celebratory Burst & Toast -->
+  <div id="confetti-burst" class="confetti-burst" aria-hidden="true"></div>
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" class="btn btn-quiet" style="color: var(--sunshine);" onclick="dismissToast()">حسناً</button>
+  </div>
+
+  <api-shim></api-shim>
+
+  <!-- Pure, DOM-free research logic (participant codes, event records, CSV export, scoring).
+       Kept as a separate file so it can be unit-tested with Node directly (see 04_Prototype/tests/). -->
+  <script src="research-logic.js"></script>
+
+  <script>
+    // =========================================================================
+    // DATA MODELS (Using backtick template literals for apostrophe safety)
+    // =========================================================================
+
+    // -------------------------------------------------------------------
+    // RESEARCH CONTENT CONFIG — adjust once grade/level is confirmed.
+    // These are SAMPLE/PLACEHOLDER passages for development only, deliberately
+    // different from the pre/post test items in 03_Instruments/Listening_Test_PrePost.md
+    // so practicing on them cannot "teach to the test".
+    // -------------------------------------------------------------------
+    const LISTENING_PASSAGES = [
+      {
+        id: `passage-weekend`,
+        title_ar: `مقطع تدريبي 1: صباح السبت`,
+        audio_text: `On Saturday morning, Lina woke up early and fed her cat. Then she had breakfast with her little brother. After breakfast, they walked to the park near their house and played on the swings for an hour.`,
+        transcript_ar: `صباح السبت، استيقظت لينا مبكراً وأطعمت قطتها. ثم تناولت الإفطار مع أخيها الصغير. بعد الإفطار، مشيا إلى الحديقة القريبة من منزلهما ولعبا على الأرجوحة لمدة ساعة.`,
+        questions: [
+          {
+            prompt_ar: `ماذا فعلت لينا أولاً بعد الاستيقاظ؟`,
+            choices_ar: [`أطعمت قطتها`, `ذهبت إلى الحديقة`, `تناولت الإفطار`, `نامت مرة أخرى`],
+            correct_index: 0
+          },
+          {
+            prompt_ar: `مع من تناولت لينا الإفطار؟`,
+            choices_ar: [`جارتها`, `أخيها الصغير`, `معلمتها`, `جدتها`],
+            correct_index: 1
+          },
+          {
+            prompt_ar: `أين لعبا بعد الإفطار؟`,
+            choices_ar: [`في المدرسة`, `في المطبخ`, `في الحديقة على الأرجوحة`, `في السيارة`],
+            correct_index: 2
+          }
+        ]
+      }
+    ];
+
+    const MINIMAL_PAIRS = [
+      {
+        id: `cat-car`,
+        cat: `vowel-shift`,
+        a: { word: `cat`, ipa: `/kæt/`, emoji: `🐱`, ar: `قط` },
+        b: { word: `car`, ipa: `/kɑːr/`, emoji: `🚗`, ar: `سيارة` },
+        tip: `في cat افتح فمك للجانبين بصوت قصير، وفي car افتح فمك للأسفل ومُدّ الصوت.`
+      },
+      {
+        id: `sit-seat`,
+        cat: `short-long`,
+        a: { word: `sit`, ipa: `/sɪt/`, emoji: `🪑`, ar: `يجلس` },
+        b: { word: `seat`, ipa: `/siːt/`, emoji: `💺`, ar: `مقعد` },
+        tip: `في sit الكسرة خاطفة وسريعة جداً، بينما في seat نمدّ صوت (ي) طويلاً بابتسامة خفيفة.`
+      },
+      {
+        id: `cool-foot`,
+        cat: `short-long`,
+        a: { word: `cool`, ipa: `/kuːl/`, emoji: `😎`, ar: `رائع / لطيف` },
+        b: { word: `foot`, ipa: `/fʊt/`, emoji: `🦶`, ar: `قدم` },
+        tip: `كلاهما يُكتب بـ (oo)، لكن cool يمدّ الضمة طويلاً، بينما foot يضمّ الشفتين باختصار.`
+      },
+      {
+        id: `eat-it`,
+        cat: `short-long`,
+        a: { word: `eat`, ipa: `/iːt/`, emoji: `🍎`, ar: `يأكل` },
+        b: { word: `it`, ipa: `/ɪt/`, emoji: `👉`, ar: `هو / هي لغير العاقل` },
+        tip: `eat تبدأ بمدّ طويل واضح، أما it فتبدأ بكسرة قصيرة خفيفة.`
+      },
+      {
+        id: `let-late`,
+        cat: `vowel-shift`,
+        a: { word: `let`, ipa: `/let/`, emoji: `🚪`, ar: `يسمح` },
+        b: { word: `late`, ipa: `/leɪt/`, emoji: `⏰`, ar: `متأخر` },
+        tip: `في let الصوت ثابت وقصير، وفي late ينزلق الصوت إلى حركة مزدوجة (إي).`
+      },
+      {
+        id: `and-end`,
+        cat: `vowel-shift`,
+        a: { word: `and`, ipa: `/ænd/`, emoji: `➕`, ar: `و` },
+        b: { word: `end`, ipa: `/end/`, emoji: `🏁`, ar: `نهاية` },
+        tip: `and تبدأ بفتح واسع للفم، بينما end تبدأ بصوت مائل للكسر.`
+      },
+      {
+        id: `park-pack`,
+        cat: `short-long`,
+        a: { word: `park`, ipa: `/pɑːrk/`, emoji: `🌳`, ar: `حديقة` },
+        b: { word: `pack`, ipa: `/pæk/`, emoji: `🎒`, ar: `يحزم الحقيبة` },
+        tip: `park فيها مدّ مفتوح عميق، أما pack فصوتها قصير وسريع.`
+      },
+      {
+        id: `match-much`,
+        cat: `vowel-shift`,
+        a: { word: `match`, ipa: `/mætʃ/`, emoji: `⚽`, ar: `مباراة` },
+        b: { word: `much`, ipa: `/mʌtʃ/`, emoji: `💰`, ar: `كثير` },
+        tip: `في match نفتح الفم للأمام، وفي much يخرج الصوت قصيراً من وسط الفم.`
+      }
+    ];
+
+    const ROUTINE_ITEMS = [
+      {
+        id: `hello`,
+        cat: `greetings`,
+        emoji: `👋`,
+        word: `Hello!`,
+        phrase: `Hello, Mum!`,
+        ar: `مرحباً يا أمي!`,
+        question: `أي صورة تناسب عبارة التحية: Hello, Mum!؟`,
+        choices: [
+          { emoji: `👋👩`, label: `تحية الأم`, correct: true },
+          { emoji: `🛌🌙`, label: `وقت النوم`, correct: false },
+          { emoji: `📚✏️`, label: `كتابة الواجب`, correct: false }
+        ]
+      },
+      {
+        id: `morning`,
+        cat: `greetings`,
+        emoji: `☀️`,
+        word: `Good morning.`,
+        phrase: `Good morning, everyone.`,
+        ar: `صباح الخير للجميع.`,
+        question: `اختر المشهد المناسب لعبارة: Good morning, everyone.`,
+        choices: [
+          { emoji: `🌌🦉`, label: `منتصف الليل`, correct: false },
+          { emoji: `☀️🏫`, label: `الصباح في الفصل`, correct: true },
+          { emoji: `🌧️☔`, label: `يوم ممطر`, correct: false }
+        ]
+      },
+      {
+        id: `red-ball`,
+        cat: `colors`,
+        emoji: `🔴`,
+        word: `Red`,
+        phrase: `A red ball`,
+        ar: `كرة حمراء`,
+        question: `اضغط على الشيء الذي يطابق: A red ball`,
+        choices: [
+          { emoji: `🔵`, label: `كرة زرقاء`, correct: false },
+          { emoji: `🍏`, label: `تفاحة خضراء`, correct: false },
+          { emoji: `🔴`, label: `كرة حمراء`, correct: true }
+        ]
+      },
+      {
+        id: `blue-pencil`,
+        cat: `colors`,
+        emoji: `✏️`,
+        word: `Blue`,
+        phrase: `A blue pencil`,
+        ar: `قلم رصاص أزرق`,
+        question: `اختر الصورة المطابقة لعبارة: A blue pencil`,
+        choices: [
+          { emoji: `🖌️💙`, label: `قلم أزرق`, correct: true },
+          { emoji: `📕`, label: `كتاب أحمر`, correct: false },
+          { emoji: `🍌`, label: `موزة صفراء`, correct: false }
+        ]
+      },
+      {
+        id: `big-dog`,
+        cat: `animals`,
+        emoji: `🐕`,
+        word: `Big`,
+        phrase: `A big dog`,
+        ar: `كلب كبير`,
+        question: `أي صورة تعبّر عن: A big dog؟`,
+        choices: [
+          { emoji: `🐭`, label: `فأر صغير`, correct: false },
+          { emoji: `🐕`, label: `كلب كبير`, correct: true },
+          { emoji: `🐤`, label: `كتكوت`, correct: false }
+        ]
+      },
+      {
+        id: `small-cat`,
+        cat: `animals`,
+        emoji: `🐱`,
+        word: `Small`,
+        phrase: `A small cat`,
+        ar: `قطة صغيرة`,
+        question: `اختر الحيوان المذكور في: A small cat`,
+        choices: [
+          { emoji: `🐘`, label: `فيل ضخم`, correct: false },
+          { emoji: `🦁`, label: `أسد`, correct: false },
+          { emoji: `🐱`, label: `قطة صغيرة`, correct: true }
+        ]
+      },
+      {
+        id: `on-table`,
+        cat: `classroom`,
+        emoji: `📖`,
+        word: `It is on the table.`,
+        phrase: `My book is on the table.`,
+        ar: `كتابي فوق الطاولة.`,
+        question: `أين يوجد الكتاب حسب الجملة: My book is on the table.؟`,
+        choices: [
+          { emoji: `📖⬆️🪑`, label: `فوق الطاولة`, correct: true },
+          { emoji: `🎒`, label: `داخل الحقيبة`, correct: false },
+          { emoji: `🚗`, label: `في السيارة`, correct: false }
+        ]
+      },
+      {
+        id: `help-me`,
+        cat: `classroom`,
+        emoji: `🙋`,
+        word: `Can you help me?`,
+        phrase: `Can you help me, please?`,
+        ar: `هل يمكنك مساعدتي من فضلك؟`,
+        question: `متى نقول: Can you help me, please?؟`,
+        choices: [
+          { emoji: `🙋🤝`, label: `عند طلب المساعدة بأدب`, correct: true },
+          { emoji: `😴`, label: `عند النعاس`, correct: false },
+          { emoji: `🏃`, label: `أثناء الجري`, correct: false }
+        ]
+      }
+    ];
+
+    const ECHO_ROUNDS = [
+      { en: `cat`, ar: `قطة` },
+      { en: `a cat`, ar: `قطة (نكرة)` },
+      { en: `a small cat`, ar: `قطة صغيرة` },
+      { en: `I see a small cat`, ar: `أنا أرى قطة صغيرة` },
+      { en: `I see a small cat outside`, ar: `أنا أرى قطة صغيرة في الخارج` },
+      { en: `Do you see the small cat outside?`, ar: `هل ترى القطة الصغيرة في الخارج؟` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        type: `تمييز زوج أصغر`,
+        promptSpeech: `seat`,
+        questionAr: `استمع للكلمة بدقة، أيّ كلمة سمعتَ؟`,
+        options: [
+          { emoji: `💺`, label: `seat (مقعد)`, correct: true },
+          { emoji: `🪑`, label: `sit (يجلس)`, correct: false },
+          { emoji: `🐱`, label: `cat (قط)`, correct: false }
+        ]
+      },
+      {
+        type: `استمع ولوّن`,
+        promptSpeech: `A red ball`,
+        questionAr: `استمع للعبارة واختر اللون والشكل الصحيح:`,
+        options: [
+          { emoji: `🔵`, label: `blue ball`, correct: false },
+          { emoji: `🔴`, label: `red ball`, correct: true },
+          { emoji: `🟢`, label: `green ball`, correct: false }
+        ]
+      },
+      {
+        type: `أوامر الصف`,
+        promptSpeech: `My book is on the table.`,
+        questionAr: `استمع للجملة: ماذا فهمتَ عن الكتاب؟`,
+        options: [
+          { emoji: `📖🪑`, label: `الكتاب فوق الطاولة`, correct: true },
+          { emoji: `🍎🍽️`, label: `التفاحة على الطبق`, correct: false },
+          { emoji: `✏️🎒`, label: `القلم في الحقيبة`, correct: false }
+        ]
+      },
+      {
+        type: `الكلمة المختلفة في الصوت`,
+        promptSpeech: `book, soon, cook, wood`,
+        questionAr: `أي كلمة يختلف صوت حرف (oo) فيها عن الباقي؟`,
+        options: [
+          { emoji: `📖`, label: `book`, correct: false },
+          { emoji: `🚀`, label: `soon (مد طويل)`, correct: true },
+          { emoji: `👨‍🍳`, label: `cook`, correct: false }
+        ]
+      },
+      {
+        type: `تمييز زوج أصغر`,
+        promptSpeech: `car`,
+        questionAr: `استمع جيداً: هل الكلمة قط أم سيارة؟`,
+        options: [
+          { emoji: `🐱`, label: `cat`, correct: false },
+          { emoji: `🚗`, label: `car`, correct: true },
+          { emoji: `🎒`, label: `pack`, correct: false }
+        ]
+      },
+      {
+        type: `العبارات اليومية`,
+        promptSpeech: `I am drawing a picture.`,
+        questionAr: `استمع وحدّد النشاط الذي يقوم به المتحدث:`,
+        options: [
+          { emoji: `🎨`, label: `يرسم صورة`, correct: true },
+          { emoji: `🍳`, label: `يطبخ العشاء`, correct: false },
+          { emoji: `🛌`, label: `يرتب السرير`, correct: false }
+        ]
+      },
+      {
+        type: `تمييز حروف العلة`,
+        promptSpeech: `foot`,
+        questionAr: `استمع للكلمة واختر معناها الصحيح:`,
+        options: [
+          { emoji: `😎`, label: `cool`, correct: false },
+          { emoji: `🦶`, label: `foot`, correct: true },
+          { emoji: `🍎`, label: `eat`, correct: false }
+        ]
+      },
+      {
+        type: `الأدب في الصف`,
+        promptSpeech: `Can you say it again, please?`,
+        questionAr: `متى يقول التلميذ هذه الجملة لمعلمه؟`,
+        options: [
+          { emoji: `👂🔄`, label: `عندما يطلب إعادة السماع`, correct: true },
+          { emoji: `👋🏠`, label: `عند الذهاب للمنزل`, correct: false },
+          { emoji: `🍞🍎`, label: `عند طلب الطعام`, correct: false }
+        ]
+      }
+    ];
+
+    const HURRAH_ITEMS = [
+      { emoji: `🐱`, shownWord: `cat`, spokenWord: `cat`, isMatch: true },
+      { emoji: `🚗`, shownWord: `car`, spokenWord: `cat`, isMatch: false },
+      { emoji: `💺`, shownWord: `seat`, spokenWord: `seat`, isMatch: true },
+      { emoji: `🦶`, shownWord: `foot`, spokenWord: `cool`, isMatch: false },
+      { emoji: `🍎`, shownWord: `eat`, spokenWord: `eat`, isMatch: true },
+      { emoji: `⏰`, shownWord: `late`, spokenWord: `let`, isMatch: false }
+    ];
+
+    // =========================================================================
+    // STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activePortal: `pupil`,
+      speechSpeed: 0.85, // slower, clearer default narration for primary-grade learners
+      stars: 0,
+      masteredPairs: [],
+      completedVocab: [],
+      activePairFilter: `all`,
+      activeRoutineFilter: `all`,
+      selectedVocabId: `hello`,
+      activeEchoRound: 0,
+      quizIndex: 0,
+      quizScore: 0,
+      quizFinished: false,
+      hurrahIndex: 0,
+      passageIndex: 0,
+      passageAnswers: []
+    };
+
+    let currentEarChallenge = null;
+    let audioCtx = null;
+
+    // =========================================================================
+    // RESEARCH DATA: participant code, local event storage
+    // =========================================================================
+    // One single environment — every session recorded here is treated as
+    // real research data. `data_mode` is still stamped on each record (kept
+    // for the export format), but there is no separate "test" mode to
+    // switch or confuse it with.
+    const DATA_MODE = `research`;
+    const RESEARCH_STORAGE_KEY = `gradmind_events`;
+    const RESEARCH_PASSCODE = `gradmind2026`; // local-only precaution, not a security boundary (see PRD Section 6)
+
+    let currentParticipantCode = null;
+    let currentSessionId = null;
+    let researchUnlocked = false;
+    let inMemoryEventFallback = []; // used only if localStorage is unavailable (e.g. private browsing)
+    let localStorageAvailable = true;
+    let activityStartTimes = {}; // activityId -> Date.now() at its "activity_started" event, for duration tracking
+
+    function checkLocalStorageAvailable() {
+      try {
+        const testKey = `__gradmind_test__`;
+        window.localStorage.setItem(testKey, `1`);
+        window.localStorage.removeItem(testKey);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getResearchEvents() {
+      if (!localStorageAvailable) return inMemoryEventFallback.slice();
+      try {
+        const raw = window.localStorage.getItem(RESEARCH_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistResearchEvents(events) {
+      if (!localStorageAvailable) {
+        inMemoryEventFallback = events;
+        return;
+      }
+      try {
+        window.localStorage.setItem(RESEARCH_STORAGE_KEY, JSON.stringify(events));
+      } catch (e) {
+        showToast(`⚠️ تعذّر حفظ بيانات البحث بشكل دائم على هذا الجهاز.`);
+      }
+    }
+
+    /**
+     * Records one minimal research event. Fails loudly in the console (not
+     * silently) if ResearchLogic validation rejects the input, so a bug here
+     * is noticed during development rather than quietly dropping data.
+     */
+    function logResearchEvent(fields) {
+      if (!currentParticipantCode) return; // never log before a code is set
+      try {
+        // Auto-track time-on-task between an activity's start and completion,
+        // so each session's results carry enough structure to be analyzed
+        // later (duration per activity), without the caller computing it.
+        if (fields.eventType === `activity_started` && fields.activityId) {
+          activityStartTimes[fields.activityId] = Date.now();
+        } else if (fields.eventType === `activity_completed` && fields.activityId
+          && activityStartTimes[fields.activityId] && fields.timeOnTaskSeconds == null) {
+          const elapsed = (Date.now() - activityStartTimes[fields.activityId]) / 1000;
+          fields = Object.assign({}, fields, { timeOnTaskSeconds: Math.round(elapsed * 10) / 10 });
+          delete activityStartTimes[fields.activityId];
+        }
+
+        const record = ResearchLogic.createEventRecord(Object.assign(
+          { participantCode: currentParticipantCode, sessionId: currentSessionId, dataMode: DATA_MODE },
+          fields
+        ));
+        const events = getResearchEvents();
+        events.push(record);
+        persistResearchEvents(events);
+      } catch (e) {
+        console.error(`logResearchEvent failed:`, e, fields);
+      }
+    }
+
+    function submitParticipantCode() {
+      const input = document.getElementById(`code-gate-input`);
+      const errorEl = document.getElementById(`code-gate-error`);
+      const code = input ? input.value : ``;
+      if (!ResearchLogic.isValidParticipantCode(code)) {
+        if (errorEl) errorEl.textContent = `كود غير صالح. استخدم الصيغة: P01, P02 ... (بدون أسماء)`;
+        return;
+      }
+      currentParticipantCode = ResearchLogic.normalizeParticipantCode(code);
+      currentSessionId = new Date().toISOString().slice(0, 10); // one session id per calendar day, per device
+      if (errorEl) errorEl.textContent = ``;
+      const gate = document.getElementById(`code-gate-overlay`);
+      if (gate) gate.hidden = true;
+      logResearchEvent({ eventType: `session_started`, activityType: `session` });
+      showToast(`بدأت الجلسة للمشارك ` + currentParticipantCode);
+    }
+
+    // =========================================================================
+    // AUDIO SYNTHESIS & SPEECH ENGINE (Zero External Audio URLs)
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, durationSec, type, delaySec) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const start = ctx.currentTime + (delaySec || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + durationSec);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + durationSec + 0.02);
+    }
+
+    function playCelebrationChime() {
+      playTone(523.25, 0.14, `triangle`, 0);
+      playTone(659.25, 0.14, `triangle`, 0.09);
+      playTone(783.99, 0.22, `triangle`, 0.18);
+      playTone(1046.5, 0.32, `sine`, 0.27);
+    }
+
+    function playGentleErrorTone() {
+      playTone(260, 0.16, `sawtooth`, 0);
+      playTone(210, 0.22, `sawtooth`, 0.14);
+    }
+
+    /**
+     * Shows/hides a visible "audio failed" banner and (when a participant
+     * session is active) logs an audio_failed research event. Audio problems
+     * must stay visible to the research, not be silently swallowed — see
+     * Methodology_Chapter_Structure.md Section 8 and the PRD's Flow 7.
+     */
+    function setAudioBanner(show, bannerId) {
+      const banner = document.getElementById(bannerId || `passage-audio-banner`);
+      if (banner) banner.classList.toggle(`show`, !!show);
+      if (show) {
+        logResearchEvent({ eventType: `audio_failed`, activityType: `audio` });
+      }
+    }
+
+    function speakEnglish(text, overrideRate, onDone, onFail) {
+      const rate = overrideRate || appState.speechSpeed || 1.0;
+      if (`speechSynthesis` in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = `en-US`;
+          utter.rate = rate;
+          utter.pitch = 1.05;
+          utter.onend = function () { if (typeof onDone === `function`) onDone(); };
+          utter.onerror = function () {
+            if (typeof onFail === `function`) onFail();
+            if (typeof onDone === `function`) onDone();
+          };
+          window.speechSynthesis.speak(utter);
+          // Fallback gentle cue tone so users always hear immediate click feedback
+          playTone(587.33, 0.08, `sine`, 0);
+          return;
+        } catch (e) {
+          // Fallback to Web Audio chime below
+        }
+      }
+      // No speechSynthesis support at all on this device/browser.
+      if (typeof onFail === `function`) onFail();
+      playTone(587.33, 0.15, `triangle`, 0);
+      if (typeof onDone === `function`) setTimeout(onDone, 400);
+    }
+
+    function triggerBurst() {
+      const wrap = document.getElementById(`confetti-burst`);
+      if (!wrap) return;
+      wrap.innerHTML = ``;
+      const symbols = [`⭐`, `🌟`, `✨`, `🎉`, `🎵`];
+      for (let i = 0; i < 12; i++) {
+        const span = document.createElement(`span`);
+        span.className = `confetti-piece`;
+        span.textContent = symbols[i % symbols.length];
+        span.style.left = (12 + (i * 7)) + `%`;
+        span.style.top = (42 + ((i % 3) * 12)) + `%`;
+        span.style.animationDelay = ((i % 4) * 70) + `ms`;
+        wrap.appendChild(span);
+      }
+      setTimeout(function () {
+        if (wrap) wrap.innerHTML = ``;
+      }, 1250);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById(`toast-banner`);
+      const text = document.getElementById(`toast-text`);
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.add(`show`);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        banner.classList.remove(`show`);
+      }, 3400);
+    }
+
+    function dismissToast() {
+      const banner = document.getElementById(`toast-banner`);
+      if (banner) banner.classList.remove(`show`);
+    }
+
+    // =========================================================================
+    // PERSISTENCE HELPERS
+    // =========================================================================
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence failure safely
+        }
+      }
+    }
+
+    function updateStatusRibbon() {
+      const starsEl = document.getElementById(`total-stars`);
+      const masteredEl = document.getElementById(`mastered-count`);
+      const badgeEl = document.getElementById(`learner-badge`);
+      const speedBtn = document.getElementById(`speed-toggle-btn`);
+
+      if (starsEl) starsEl.textContent = String(appState.stars);
+      if (masteredEl) masteredEl.textContent = appState.masteredPairs.length + ` / ` + MINIMAL_PAIRS.length;
+      if (badgeEl) {
+        if (appState.stars >= 12) badgeEl.textContent = `نجم الاستماع الذهبي 🌟`;
+        else if (appState.stars >= 5) badgeEl.textContent = `بطل النطق المتقدم 🚀`;
+        else badgeEl.textContent = `مستكشف مبتدئ 🌱`;
+      }
+      if (speedBtn) {
+        speedBtn.innerHTML = appState.speechSpeed < 0.75
+          ? `<span>🐢 السرعة: بطيء جداً (0.65x)</span>`
+          : `<span>🐇 السرعة: واضح وبطيء (0.85x)</span>`;
+      }
+    }
+
+    function awardStar(amount, reasonText) {
+      appState.stars += amount;
+      updateStatusRibbon();
+      playCelebrationChime();
+      triggerBurst();
+      const mascot = document.getElementById(`mascot-greeting`);
+      if (mascot && reasonText) {
+        mascot.textContent = reasonText + ` (+` + amount + ` ⭐)`;
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // PORTAL SWITCHING & TOP CONTROLS
+    // =========================================================================
+    function switchPortal(portalName) {
+      appState.activePortal = portalName;
+      const portals = { pupil: `portal-pupil`, research: `portal-research` };
+      const tabs = { pupil: `tab-pupil`, research: `tab-research` };
+
+      Object.keys(portals).forEach(function (key) {
+        const el = document.getElementById(portals[key]);
+        const tab = document.getElementById(tabs[key]);
+        const isActive = key === portalName;
+        if (el) el.classList.toggle(`hidden-portal`, !isActive);
+        if (tab) {
+          tab.classList.toggle(`active-` + key, isActive);
+          tab.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        }
+      });
+
+      if (portalName === `research`) {
+        renderResearchView();
+      }
+      saveAppState();
+    }
+
+    function toggleSpeechSpeed() {
+      appState.speechSpeed = appState.speechSpeed < 0.75 ? 0.85 : 0.65;
+      updateStatusRibbon();
+      showToast(appState.speechSpeed < 0.75 ? `تم تفعيل النطق الواضح والبطيء 🐇` : `تم تفعيل النطق البطيء جداً للتدريب 🐢`);
+      saveAppState();
+    }
+
+    function armResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span>⚠️ اضغط مرة أخرى للتأكيد</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<span>🔄 تصفير التقدم</span>`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<span>🔄 تصفير التقدم</span>`;
+      appState.stars = 0;
+      appState.masteredPairs = [];
+      appState.completedVocab = [];
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizFinished = false;
+      renderPhonicsGrid();
+      renderVocabPickGrid();
+      renderRoutinePanel();
+      renderQuizQuestion();
+      updateStatusRibbon();
+      saveAppState();
+      showToast(`تم تصفير التقدم والبدء من جديد ✨`);
+    }
+
+    // =========================================================================
+    // SECTION 1: PHONICS EXPLORER & EAR CHALLENGE
+    // =========================================================================
+    function filterPhonics(category) {
+      appState.activePairFilter = category;
+      const btns = document.querySelectorAll(`[data-pfilter]`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-pfilter`) === category);
+      });
+      renderPhonicsGrid();
+      saveAppState();
+    }
+
+    function renderPhonicsGrid() {
+      const grid = document.getElementById(`phonics-grid`);
+      if (!grid) return;
+      const list = MINIMAL_PAIRS.filter(function (item) {
+        return appState.activePairFilter === `all` || item.cat === appState.activePairFilter;
+      });
+      grid.innerHTML = ``;
+
+      list.forEach(function (pair) {
+        const isMastered = appState.masteredPairs.indexOf(pair.id) !== -1;
+        const card = document.createElement(`article`);
+        card.className = `pair-card` + (isMastered ? ` mastered` : ``);
+
+        card.innerHTML =
+          `<div style="display:flex; justify-content:space-between; align-items:center;">` +
+            `<span class="badge-pill ` + (isMastered ? `mint` : `sky`) + `">` + (isMastered ? `✅ متقَن` : `🎧 استمع وقارن`) + `</span>` +
+            `<button type="button" class="btn btn-quiet" onclick="comparePair('` + pair.id + `')">🔊 قارن بينهما</button>` +
+          `</div>` +
+          `<div class="pair-words-row">` +
+            `<button type="button" class="sound-word-btn word-a" onclick="speakWord('` + pair.a.word + `', this, 'short')">` +
+              `<span class="emoji-lg">` + pair.a.emoji + `</span>` +
+              `<span class="word-title">` + pair.a.word + `</span>` +
+              `<span class="ipa-tag">` + pair.a.ipa + `</span>` +
+              `<span class="word-ar">` + pair.a.ar + `</span>` +
+            `</button>` +
+            `<button type="button" class="sound-word-btn word-b" onclick="speakWord('` + pair.b.word + `', this, 'long')">` +
+              `<span class="emoji-lg">` + pair.b.emoji + `</span>` +
+              `<span class="word-title">` + pair.b.word + `</span>` +
+              `<span class="ipa-tag">` + pair.b.ipa + `</span>` +
+              `<span class="word-ar">` + pair.b.ar + `</span>` +
+            `</button>` +
+          `</div>` +
+          `<div class="tip-strip">💡 <strong>سر النطق:</strong> ` + pair.tip + `</div>`;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function speakWord(word, btnEl) {
+      if (btnEl) {
+        btnEl.classList.add(`speaking`);
+        setTimeout(function () {
+          btnEl.classList.remove(`speaking`);
+        }, 700);
+      }
+      speakEnglish(word);
+    }
+
+    function comparePair(pairId) {
+      const pair = MINIMAL_PAIRS.find(function (p) { return p.id === pairId; });
+      if (!pair) return;
+      speakEnglish(pair.a.word, appState.speechSpeed, function () {
+        setTimeout(function () {
+          speakEnglish(pair.b.word, appState.speechSpeed);
+        }, 420);
+      });
+      if (appState.masteredPairs.indexOf(pair.id) === -1) {
+        appState.masteredPairs.push(pair.id);
+        renderPhonicsGrid();
+        awardStar(1, `رائع! قارنت بين ` + pair.a.word + ` و ` + pair.b.word);
+      }
+    }
+
+    function startEarChallenge() {
+      const pair = MINIMAL_PAIRS[Math.floor(Math.random() * MINIMAL_PAIRS.length)];
+      const pickB = Math.random() >= 0.5;
+      currentEarChallenge = {
+        pair: pair,
+        answerKey: pickB ? `b` : `a`,
+        spokenWord: pickB ? pair.b.word : pair.a.word
+      };
+      const wrap = document.getElementById(`ear-buttons-wrap`);
+      const optA = document.getElementById(`ear-opt-a`);
+      const optB = document.getElementById(`ear-opt-b`);
+      const status = document.getElementById(`ear-status-text`);
+
+      if (optA) optA.innerHTML = `<span>` + pair.a.emoji + ` <bdi dir="ltr">` + pair.a.word + `</bdi></span>`;
+      if (optB) optB.innerHTML = `<span>` + pair.b.emoji + ` <bdi dir="ltr">` + pair.b.word + `</bdi></span>`;
+      if (wrap) wrap.style.display = `grid`;
+      if (status) status.textContent = `استمع جيداً... أي كلمة سمعتَ؟`;
+
+      speakEnglish(currentEarChallenge.spokenWord);
+    }
+
+    function checkEarAnswer(chosenKey) {
+      if (!currentEarChallenge) return;
+      const status = document.getElementById(`ear-status-text`);
+      if (chosenKey === currentEarChallenge.answerKey) {
+        if (status) status.textContent = `🎉 أحسنت! الكلمة كانت ` + currentEarChallenge.spokenWord + `!`;
+        if (appState.masteredPairs.indexOf(currentEarChallenge.pair.id) === -1) {
+          appState.masteredPairs.push(currentEarChallenge.pair.id);
+          renderPhonicsGrid();
+        }
+        awardStar(1, `أذن ذكية! ميّزت كلمة ` + currentEarChallenge.spokenWord);
+        currentEarChallenge = null;
+      } else {
+        playGentleErrorTone();
+        if (status) status.textContent = `قريب جداً! حاول الاستماع مرة أخرى واضغط على الكلمة الصحيحة.`;
+        speakEnglish(currentEarChallenge.spokenWord, 0.72);
+      }
+    }
+
+    // =========================================================================
+    // SECTION 3: 3-STEP LISTEN, REPEAT & USE ROUTINE + ECHO TRAIN
+    // =========================================================================
+    function filterRoutine(cat) {
+      appState.activeRoutineFilter = cat;
+      const btns = document.querySelectorAll(`[data-rfilter]`);
+      btns.forEach(function (b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-rfilter`) === cat);
+      });
+      renderVocabPickGrid();
+      saveAppState();
+    }
+
+    function renderVocabPickGrid() {
+      const grid = document.getElementById(`vocab-pick-grid`);
+      if (!grid) return;
+      const list = ROUTINE_ITEMS.filter(function (v) {
+        return appState.activeRoutineFilter === `all` || v.cat === appState.activeRoutineFilter;
+      });
+      grid.innerHTML = ``;
+
+      list.forEach(function (item) {
+        const isSelected = item.id === appState.selectedVocabId;
+        const isDone = appState.completedVocab.indexOf(item.id) !== -1;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `vocab-tile` + (isSelected ? ` selected` : ``) + (isDone ? ` done` : ``);
+        btn.onclick = function () { selectRoutineItem(item.id); };
+        btn.innerHTML =
+          `<span style="font-size:1.75rem;">` + item.emoji + `</span>` +
+          `<span class="en-word" style="font-size:0.95rem;">` + item.word + `</span>` +
+          `<span class="word-ar">` + (isDone ? `✅ ` : ``) + item.ar + `</span>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectRoutineItem(itemId) {
+      appState.selectedVocabId = itemId;
+      renderVocabPickGrid();
+      renderRoutinePanel();
+      saveAppState();
+    }
+
+    function getActiveVocabItem() {
+      return ROUTINE_ITEMS.find(function (v) { return v.id === appState.selectedVocabId; }) || ROUTINE_ITEMS[0];
+    }
+
+    function renderRoutinePanel() {
+      const item = getActiveVocabItem();
+      const emojiEl = document.getElementById(`active-vocab-emoji`);
+      const wordEl = document.getElementById(`active-vocab-word`);
+      const phraseEl = document.getElementById(`active-vocab-phrase`);
+      const statusEl = document.getElementById(`active-vocab-status`);
+      const qEl = document.getElementById(`use-question-text`);
+      const wrap = document.getElementById(`use-choices-wrap`);
+      const repeatFb = document.getElementById(`repeat-feedback`);
+      const useFb = document.getElementById(`use-feedback`);
+
+      if (emojiEl) emojiEl.textContent = item.emoji;
+      if (wordEl) wordEl.textContent = item.word;
+      if (phraseEl) phraseEl.innerHTML = `<bdi dir="ltr">` + item.phrase + `</bdi> — ` + item.ar;
+      const isDone = appState.completedVocab.indexOf(item.id) !== -1;
+      if (statusEl) {
+        statusEl.textContent = isDone ? `✅ مكتمل ومتقن` : `قيد التدريب`;
+        statusEl.className = `badge-pill ` + (isDone ? `mint` : `sun`);
+      }
+      if (repeatFb) repeatFb.textContent = ``;
+      if (useFb) useFb.textContent = ``;
+      if (qEl) qEl.textContent = item.question;
+
+      if (wrap) {
+        wrap.innerHTML = ``;
+        item.choices.forEach(function (ch, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `use-choice-btn`;
+          btn.onclick = function () { answerUseStep(idx); };
+          btn.innerHTML = `<span style="font-size:1.5rem;">` + ch.emoji + `</span><span>` + ch.label + `</span>`;
+          wrap.appendChild(btn);
+        });
+      }
+    }
+
+    function playRoutineAudio(slow) {
+      const item = getActiveVocabItem();
+      const rate = slow ? 0.68 : 1.0;
+      speakEnglish(item.word, rate, function () {
+        setTimeout(function () {
+          speakEnglish(item.phrase, rate);
+        }, 350);
+      });
+    }
+
+    function startRepeatPractice() {
+      const wave = document.getElementById(`echo-wave`);
+      const fb = document.getElementById(`repeat-feedback`);
+      if (wave) wave.classList.add(`active`);
+      if (fb) fb.textContent = `🎤 دورك الآن! كرّر الجملة بصوت واضح...`;
+      playTone(660, 0.12, `sine`, 0);
+      setTimeout(function () {
+        if (wave) wave.classList.remove(`active`);
+        if (fb) fb.textContent = `أحسنت! إذا نطقتها بوضوح اضغط «كرّرتها بنجاح».`;
+      }, 2800);
+    }
+
+    function confirmRepeatDone() {
+      const fb = document.getElementById(`repeat-feedback`);
+      if (fb) fb.textContent = `🌟 ممتاز! الآن أثبت الفهم في الخطوة 3 بالأسفل.`;
+      playTone(784, 0.15, `triangle`, 0);
+    }
+
+    function answerUseStep(choiceIndex) {
+      const item = getActiveVocabItem();
+      const choice = item.choices[choiceIndex];
+      const wrap = document.getElementById(`use-choices-wrap`);
+      const fb = document.getElementById(`use-feedback`);
+      if (!choice || !wrap) return;
+
+      const btns = wrap.querySelectorAll(`.use-choice-btn`);
+      const isCorrect = ResearchLogic.scoreVocabularyAnswer(choice);
+      logResearchEvent({
+        eventType: `answer_submitted`,
+        activityId: item.id,
+        activityType: `vocabulary`,
+        isCorrect: isCorrect
+      });
+      if (isCorrect) {
+        if (btns[choiceIndex]) btns[choiceIndex].classList.add(`correct`);
+        if (fb) fb.textContent = `🎉 رائع! استخدمت العبارة بالمعنى الصحيح!`;
+        if (appState.completedVocab.indexOf(item.id) === -1) {
+          appState.completedVocab.push(item.id);
+          renderVocabPickGrid();
+          renderRoutinePanel();
+          awardStar(1, `أتقنت عبارة ` + item.phrase);
+          logResearchEvent({ eventType: `activity_completed`, activityId: item.id, activityType: `vocabulary`, isCorrect: true });
+        } else {
+          playCelebrationChime();
+        }
+      } else {
+        if (btns[choiceIndex]) btns[choiceIndex].classList.add(`wrong`);
+        if (fb) fb.textContent = `فكّر في المعنى وحاول اختيار الصورة المطابقة!`;
+        playGentleErrorTone();
+      }
+    }
+
+    // =========================================================================
+    // LISTENING COMPREHENSION MODULE (passage-level) — research module
+    // =========================================================================
+    function getActivePassage() {
+      if (!LISTENING_PASSAGES.length) return null;
+      return LISTENING_PASSAGES[appState.passageIndex % LISTENING_PASSAGES.length];
+    }
+
+    function renderListeningModule() {
+      const emptyEl = document.getElementById(`listening-empty-state`);
+      const cardEl = document.getElementById(`listening-passage-card`);
+      const progressLabel = document.getElementById(`passage-progress-label`);
+      const passage = getActivePassage();
+
+      if (!passage) {
+        if (emptyEl) emptyEl.hidden = false;
+        if (cardEl) cardEl.hidden = true;
+        return;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+      if (cardEl) cardEl.hidden = false;
+      if (progressLabel) progressLabel.textContent = `المقطع ` + (appState.passageIndex + 1) + ` / ` + LISTENING_PASSAGES.length;
+
+      if (appState.passageAnswers.length !== passage.questions.length) {
+        appState.passageAnswers = passage.questions.map(function () { return null; });
+      }
+
+      const wrap = document.getElementById(`listening-questions-wrap`);
+      if (!wrap) return;
+      wrap.innerHTML = ``;
+      passage.questions.forEach(function (q, qIdx) {
+        const qCard = document.createElement(`div`);
+        qCard.className = `card tint-pink`;
+        const title = document.createElement(`p`);
+        title.style.fontWeight = `800`;
+        title.style.margin = `0 0 var(--space-sm) 0`;
+        title.textContent = (qIdx + 1) + `) ` + q.prompt_ar;
+        qCard.appendChild(title);
+
+        const choicesWrap = document.createElement(`div`);
+        choicesWrap.className = `controls-cluster`;
+        q.choices_ar.forEach(function (choiceText, cIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          const isSelected = appState.passageAnswers[qIdx] === cIdx;
+          btn.className = `btn ` + (isSelected ? `btn-primary` : `btn-soft`);
+          btn.setAttribute(`aria-pressed`, isSelected ? `true` : `false`);
+          btn.textContent = choiceText;
+          btn.onclick = function () {
+            appState.passageAnswers[qIdx] = cIdx;
+            renderListeningModule();
+          };
+          choicesWrap.appendChild(btn);
+        });
+        qCard.appendChild(choicesWrap);
+        wrap.appendChild(qCard);
+      });
+    }
+
+    function playListeningPassage() {
+      const passage = getActivePassage();
+      if (!passage) return;
+      const statusEl = document.getElementById(`passage-status-text`);
+      if (statusEl) statusEl.textContent = `قيد التشغيل...`;
+      setAudioBanner(false);
+      logResearchEvent({ eventType: `activity_started`, activityId: passage.id, activityType: `listening` });
+      speakEnglish(
+        passage.audio_text,
+        appState.speechSpeed,
+        function () { if (statusEl) statusEl.textContent = `انتهى التشغيل`; },
+        function () { setAudioBanner(true); if (statusEl) statusEl.textContent = `تعذّر التشغيل`; }
+      );
+    }
+
+    function replayListeningPassage() {
+      playListeningPassage();
+    }
+
+    function submitListeningAnswers() {
+      const passage = getActivePassage();
+      const fb = document.getElementById(`listening-feedback`);
+      if (!passage) return;
+      if (appState.passageAnswers.some(function (a) { return a === null; })) {
+        if (fb) fb.textContent = `أجب عن كل الأسئلة أولاً من فضلك.`;
+        return;
+      }
+      const result = ResearchLogic.scorePassageAnswers(passage.questions, appState.passageAnswers);
+      logResearchEvent({
+        eventType: `activity_completed`,
+        activityId: passage.id,
+        activityType: `listening`,
+        isCorrect: result.correct === result.total
+      });
+      if (fb) {
+        fb.textContent = `النتيجة: ` + result.correct + ` / ` + result.total + ` — هذا نشاط تدريبي، وليس درجة الاختبار الرسمي.`;
+      }
+      if (result.correct === result.total) {
+        awardStar(1, `أحسنت في فهم المسموع!`);
+      } else {
+        playGentleErrorTone();
+      }
+    }
+
+    // =========================================================================
+    // RESEARCHER / TEACHER DATA VIEW
+    // =========================================================================
+    function unlockResearchView() {
+      const input = document.getElementById(`research-passcode-input`);
+      const errorEl = document.getElementById(`research-lock-error`);
+      if (input && input.value === RESEARCH_PASSCODE) {
+        researchUnlocked = true;
+        const lockCard = document.getElementById(`research-lock-card`);
+        const content = document.getElementById(`research-content`);
+        if (lockCard) lockCard.hidden = true;
+        if (content) content.hidden = false;
+        renderResearchView();
+      } else if (errorEl) {
+        errorEl.textContent = `رمز غير صحيح.`;
+      }
+    }
+
+    function renderResearchView() {
+      if (!researchUnlocked) return;
+      const events = getResearchEvents();
+      const emptyEl = document.getElementById(`research-empty-state`);
+      const table = document.getElementById(`research-table`);
+      const tbody = document.getElementById(`research-table-body`);
+      if (!events.length) {
+        if (emptyEl) emptyEl.hidden = false;
+        if (table) table.hidden = true;
+        return;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+      if (table) table.hidden = false;
+      if (!tbody) return;
+
+      const summary = ResearchLogic.summarizeByParticipant(events);
+      tbody.innerHTML = ``;
+      Object.keys(summary).sort().forEach(function (code) {
+        const row = summary[code];
+        const tr = document.createElement(`tr`);
+        tr.innerHTML =
+          `<td><bdi dir="ltr">` + code + `</bdi></td>` +
+          `<td>` + row.sessionIds.length + `</td>` +
+          `<td>` + row.activitiesCompleted + `</td>` +
+          `<td>` + row.audioFailures + `</td>` +
+          `<td>` + (row.lastEventAt ? new Date(row.lastEventAt).toLocaleString(`ar-EG`) : `—`) + `</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportResearchData(format) {
+      const events = getResearchEvents();
+      if (!events.length) {
+        showToast(`لا توجد بيانات لتصديرها بعد.`);
+        return;
+      }
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      if (format === `json`) {
+        const json = ResearchLogic.toJSON(events);
+        downloadTextFile(json, `application/json`, `gradmind-events-` + dateStamp + `.json`);
+      } else {
+        const csv = ResearchLogic.toCSV(events);
+        downloadTextFile(csv, `text/csv`, `gradmind-events-` + dateStamp + `.csv`);
+      }
+      showToast(`تم تصدير ` + events.length + ` سجلّاً 📄`);
+    }
+
+    /**
+     * Download helper that works both inside the claude.ai "notebook" host
+     * (via window.notebookAppApi, as the original pupil-portal app used)
+     * and as a plain standalone file opened in an
+     * ordinary browser on a school computer, where notebookAppApi does not
+     * exist — the Blob+<a> fallback is what makes export actually usable
+     * outside the authoring environment.
+     */
+    function downloadTextFile(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: contentType,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: contentType + `;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function renderEchoTrain() {
+      const train = document.getElementById(`echo-train`);
+      const counter = document.getElementById(`echo-round-counter`);
+      const arEl = document.getElementById(`echo-round-ar`);
+      if (!train) return;
+      train.innerHTML = ``;
+      ECHO_ROUNDS.forEach(function (r, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `echo-car-btn` + (idx === appState.activeEchoRound ? ` active` : ``);
+        btn.textContent = (idx + 1) + `. ` + r.en;
+        btn.onclick = function () { stepEchoChallenge(idx); };
+        train.appendChild(btn);
+      });
+      if (counter) counter.textContent = `الجولة ` + (appState.activeEchoRound + 1) + ` / ` + ECHO_ROUNDS.length;
+      if (arEl) arEl.textContent = `المعنى بالعربية: «` + ECHO_ROUNDS[appState.activeEchoRound].ar + `»`;
+    }
+
+    function stepEchoChallenge(stepIndex) {
+      appState.activeEchoRound = stepIndex;
+      renderEchoTrain();
+      speakEnglish(ECHO_ROUNDS[stepIndex].en);
+      saveAppState();
+    }
+
+    // =========================================================================
+    // SECTION 4: GAMIFIED QUIZ & HURRAH-BOO
+    // =========================================================================
+    function switchQuizMode(mode) {
+      const qPanel = document.getElementById(`quiz-mode-panel`);
+      const hPanel = document.getElementById(`hurrah-mode-panel`);
+      const btnQ = document.getElementById(`qmode-quiz`);
+      const btnH = document.getElementById(`qmode-hurrah`);
+
+      if (mode === `hurrah`) {
+        if (qPanel) qPanel.style.display = `none`;
+        if (hPanel) hPanel.style.display = `grid`;
+        if (btnQ) btnQ.className = `btn btn-soft`;
+        if (btnH) btnH.className = `btn btn-primary`;
+        renderHurrahCard();
+      } else {
+        if (hPanel) hPanel.style.display = `none`;
+        if (qPanel) qPanel.style.display = `grid`;
+        if (btnH) btnH.className = `btn btn-soft`;
+        if (btnQ) btnQ.className = `btn btn-primary`;
+      }
+    }
+
+    function renderQuizQuestion() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const finishView = document.getElementById(`quiz-finish-view`);
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      const progBar = document.getElementById(`quiz-progress-bar`);
+
+      if (scoreLabel) scoreLabel.textContent = `النتيجة: ` + appState.quizScore + ` ⭐`;
+
+      if (appState.quizFinished || appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        if (activeView) activeView.style.display = `none`;
+        if (finishView) finishView.style.display = `block`;
+        if (progBar) progBar.style.width = `100%`;
+        if (progLabel) progLabel.textContent = `مكتمل 8 من 8`;
+        const sum = document.getElementById(`quiz-final-summary`);
+        if (sum) sum.textContent = `لقد حصلت على ` + appState.quizScore + ` من أصل ` + QUIZ_QUESTIONS.length + ` في اختبار الاستماع!`;
+        return;
+      }
+
+      if (activeView) activeView.style.display = `grid`;
+      if (finishView) finishView.style.display = `none`;
+
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      if (progLabel) progLabel.textContent = `السؤال ` + (appState.quizIndex + 1) + ` من ` + QUIZ_QUESTIONS.length;
+      if (progBar) progBar.style.width = ((appState.quizIndex / QUIZ_QUESTIONS.length) * 100) + `%`;
+
+      const typeBadge = document.getElementById(`quiz-type-badge`);
+      const qAr = document.getElementById(`quiz-question-ar`);
+      const optsWrap = document.getElementById(`quiz-options`);
+      const fb = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (typeBadge) typeBadge.textContent = `نوع التحدي: ` + q.type;
+      if (qAr) qAr.textContent = q.questionAr;
+      if (fb) fb.textContent = ``;
+      if (nextBtn) nextBtn.style.display = `none`;
+
+      if (optsWrap) {
+        optsWrap.innerHTML = ``;
+        q.options.forEach(function (opt, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt-btn`;
+          btn.onclick = function () { answerQuiz(idx); };
+          btn.innerHTML = `<span style="font-size:2.1rem;">` + opt.emoji + `</span><span class="en-word" style="font-size:1.05rem;">` + opt.label + `</span>`;
+          optsWrap.appendChild(btn);
+        });
+      }
+    }
+
+    function playQuizPrompt() {
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) return;
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      speakEnglish(q.promptSpeech);
+    }
+
+    function answerQuiz(optIdx) {
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      if (!q) return;
+      const opt = q.options[optIdx];
+      const optsWrap = document.getElementById(`quiz-options`);
+      const fb = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (!optsWrap || !opt) return;
+
+      const btns = optsWrap.querySelectorAll(`.quiz-opt-btn`);
+      btns.forEach(function (b) { b.disabled = true; });
+
+      if (opt.correct) {
+        if (btns[optIdx]) btns[optIdx].classList.add(`correct`);
+        appState.quizScore += 1;
+        if (fb) fb.textContent = `🌟 إجابة ممتازة! أذنك حادة جداً!`;
+        awardStar(1, `إجابة صحيحة في الاختبار!`);
+      } else {
+        if (btns[optIdx]) btns[optIdx].classList.add(`wrong`);
+        q.options.forEach(function (o, i) {
+          if (o.correct && btns[i]) btns[i].classList.add(`correct`);
+        });
+        if (fb) fb.textContent = `لا بأس! لاحظ الكلمة الصحيحة المظللة بالأخضر.`;
+        playGentleErrorTone();
+      }
+      if (nextBtn) nextBtn.style.display = `inline-flex`;
+      saveAppState();
+    }
+
+    function nextQuizQuestion() {
+      appState.quizIndex += 1;
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        appState.quizFinished = true;
+        playCelebrationChime();
+        triggerBurst();
+      }
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizFinished = false;
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    function renderHurrahCard() {
+      const item = HURRAH_ITEMS[appState.hurrahIndex % HURRAH_ITEMS.length];
+      const emojiEl = document.getElementById(`hurrah-emoji`);
+      const lblEl = document.getElementById(`hurrah-target-label`);
+      const fb = document.getElementById(`hurrah-feedback`);
+      if (emojiEl) emojiEl.textContent = item.emoji;
+      if (lblEl) lblEl.textContent = item.shownWord;
+      if (fb) fb.textContent = ``;
+    }
+
+    function playHurrahPrompt() {
+      const item = HURRAH_ITEMS[appState.hurrahIndex % HURRAH_ITEMS.length];
+      speakEnglish(item.spokenWord);
+    }
+
+    function answerHurrah(userSaidHurrah) {
+      const item = HURRAH_ITEMS[appState.hurrahIndex % HURRAH_ITEMS.length];
+      const fb = document.getElementById(`hurrah-feedback`);
+      if (userSaidHurrah === item.isMatch) {
+        if (fb) fb.textContent = `🎉 هُتاف! إجابة صحيحة! سننتقل للصورة التالية...`;
+        awardStar(1, `أحسنت في لعبة هتاف أم خطأ!`);
+        appState.hurrahIndex = (appState.hurrahIndex + 1) % HURRAH_ITEMS.length;
+        setTimeout(renderHurrahCard, 1200);
+        saveAppState();
+      } else {
+        playGentleErrorTone();
+        if (fb) fb.textContent = `انتبه! الكلمة المسموعة كانت (` + item.spokenWord + `) والصورة (` + item.shownWord + `).`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION & LIFECYCLE
+    // =========================================================================
+    async function initApp() {
+      localStorageAvailable = checkLocalStorageAvailable();
+      if (!localStorageAvailable) {
+        showToast(`⚠️ التخزين المحلي غير متاح على هذا الجهاز الآن (مثل وضع التصفح الخاص) — ستُحفظ بيانات هذه الجلسة مؤقتاً فقط وتُفقد عند إغلاق الصفحة. جرّب متصفحاً عادياً (غير خاص) لحفظ البيانات بشكل دائم.`);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          // Proceed with default state
+        }
+      }
+
+      // Render all components
+      updateStatusRibbon();
+      switchPortal(appState.activePortal);
+      filterPhonics(appState.activePairFilter);
+      filterRoutine(appState.activeRoutineFilter);
+      renderRoutinePanel();
+      renderEchoTrain();
+      renderQuizQuestion();
+      renderHurrahCard();
+      renderListeningModule();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      // Loading finished; now require a participant code before anything else is usable.
+      const loadingEl = document.getElementById(`loading-overlay`);
+      if (loadingEl) loadingEl.hidden = true;
+      const gateEl = document.getElementById(`code-gate-overlay`);
+      if (gateEl) gateEl.hidden = false;
+      const codeInput = document.getElementById(`code-gate-input`);
+      if (codeInput) codeInput.focus();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
