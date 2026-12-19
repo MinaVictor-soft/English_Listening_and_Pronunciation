@@ -54,6 +54,9 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] App moved into `04_Prototype/app/` (2026-12-19) so the prototype deliverable is self-contained in its own folder
 - [x] Local git repository initialized, one commit so far — **not pushed, no remote added** (student has no repo link yet)
 - [x] Arabic Word guide for the discussion committee drafted (`04_Prototype/Dalil_Al_Tatbiq_Arabic_Guide.docx`) — structure/content verified, **visual layout not verified** (no LibreOffice/Python available in this environment)
+- [x] Standalone home/entrance page added (2026-12-19): faculty, department and team identity shown on their own page, with a prominent GradMind logo and an official-site link (gradmind.net), before the "ابدأ استخدام التطبيق" button leads into the app; the formal header bar (logo/title/nav) only appears inside the app itself, not on this entrance page
+- [x] Header GradMind logo made clickable (2026-12-19), returning to the home page from anywhere in the app; participant-code ("start session") prompt moved to appear only when leaving the home page for the app, not on initial page load
+- [x] Session score added to the Excel/CSV data export (2026-12-19): the existing per-event export (same column template researchers already use for the main research spreadsheet) now carries one added column, `session_score_percent`, giving that row's session's overall score; a separate fuller per-session summary export (score/time/activities breakdown) also remains available
 - [ ] Prototype tested for classroom use (real devices, real school network, real pupils) — not done
 
 ## Stage 5 — Ethics

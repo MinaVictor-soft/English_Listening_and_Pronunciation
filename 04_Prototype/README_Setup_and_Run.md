@@ -83,24 +83,36 @@ first-load should be tested on the actual network it will run on.
 
 ## 5. Running a session (teacher / researcher steps)
 
-1. Open the app URL on the pupil's device.
-2. The **participant code gate** appears before anything else is
-   usable. Enter the pre-assigned anonymous code (format `P01`,
+1. Open the app URL on the pupil's device. A standalone **home page**
+   appears first (faculty/department identity, the project team, the
+   GradMind logo, and a link to the official site) — no popup, no
+   header bar, and no participant-code prompt yet.
+2. The pupil presses **"🚀 ابدأ استخدام التطبيق"**. The
+   **participant-code gate** then appears, before anything else in the
+   app is usable. Enter the pre-assigned anonymous code (format `P01`,
    `P02`, …) and press Enter or the button. No names are ever
-   entered.
+   entered. Only after a valid code is submitted does the app itself
+   open (hero/activities/quizzes/researcher portal), now with its
+   header bar visible; clicking the header's GradMind logo at any time
+   returns to the home page.
 3. The pupil works through the activities as normal — vocabulary
    routine, the two scored games, and the listening module. Each
    quiz/game shows its own live score and a final "X / Y" result.
 4. To view or export collected data: click the second tab,
    **"📊 بوابة بيانات الباحث"**, enter the researcher passcode (default
    `gradmind2026`), then:
-   - **تصدير CSV** downloads all currently stored events as a CSV
-     file (only the minimal fields in `MINIMAL_EXPORT_FIELDS` —
-     participant code, session id, activity id/type, event type,
-     correctness, time-on-task, timestamp, data mode). No names, no
+   - **تصدير الأحداث CSV/JSON** downloads every recorded event (only
+     the minimal fields in `MINIMAL_EXPORT_FIELDS` — participant code,
+     session id, activity id/type, event type, correctness,
+     time-on-task, timestamp, data mode — plus one added column,
+     `session_score_percent`, giving that row's session's overall
+     score, so this file is still the same template researchers
+     already paste into the main research spreadsheet). No names, no
      device identifiers, no free text.
-   - **تصدير JSON** downloads the same minimal fields as a
-     pretty-printed JSON file, for scripted/programmatic analysis.
+   - **تصدير نتائج الجلسات CSV/JSON** downloads a separate, one-row-
+     per-session rollup (`SESSION_SUMMARY_FIELDS`) with the full
+     score/time/activities-completed breakdown, for a quicker
+     per-session overview.
 5. Data lives in the browser's `localStorage`, scoped to that
    device/browser, under one single key (`gradmind_events`) — there is
    no "test mode" vs "real mode" switch to confuse. **Export after
@@ -112,11 +124,12 @@ first-load should be tested on the actual network it will run on.
 ## 6. Testing performed
 
 - **Automated:** `node --test 04_Prototype/tests/research-logic.test.js`
-  — 12/12 unit tests pass, covering participant-code validation,
+  — 15/15 unit tests pass, covering participant-code validation,
   event-record creation (including rejecting a missing/invalid
   `data_mode` or event type), CSV and JSON export (field allow-list
-  enforced, comma/quote escaping), per-participant summarization, and
-  both scoring functions.
+  enforced, comma/quote escaping, the added `session_score_percent`
+  column), per-participant and per-session summarization, and both
+  scoring functions.
 - **Manual, in the built-in browser pane**, served over real HTTP, not
   a file snapshot:
   - Participant code gate blocks all interaction until a valid code
