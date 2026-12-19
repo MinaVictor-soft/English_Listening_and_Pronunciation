@@ -58,6 +58,7 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Header GradMind logo made clickable (2026-12-19), returning to the home page from anywhere in the app; participant-code ("start session") prompt moved to appear only when leaving the home page for the app, not on initial page load
 - [x] Session score added to the Excel/CSV data export (2026-12-19): the existing per-event export (same column template researchers already use for the main research spreadsheet) now carries one added column, `session_score_percent`, giving that row's session's overall score; a separate fuller per-session summary export (score/time/activities breakdown) also remains available
 - [ ] Prototype tested for classroom use (real devices, real school network, real pupils) — not done
+- [x] School-ready pilot/implementation pack drafted (2026-12-19, `Pilot_and_Implementation_Pack/`): master readiness checklist (approvals, consent, instruments, content, devices, connectivity, audio, room, roles), pilot protocol (incl. how pilot data will/won't count toward the final dataset — pending supervisor confirmation), session-by-session implementation guide (duration/session-count placeholders), attendance/fidelity log, troubleshooting guide, neutral unexpected-difficulties log, and a data-handling plan (naming, access, backup, de-identification, retention) — **all drafts, no pilot or real data collection has occurred**
 
 ## Stage 5 — Ethics
 - [ ] Institutional/school ethics or approval process identified

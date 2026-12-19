@@ -1,0 +1,62 @@
+# Pilot and Implementation Pack — DRAFT, PENDING APPROVAL
+
+This folder is the operational "school-ready pack" for moving from a
+desk-based prototype to (1) a small controlled pilot and (2) the eventual
+full school intervention. **Every document in this folder is a draft.** None
+of it is evidence that any approval has been granted, that a pilot has run,
+or that real student data exists anywhere in this project.
+
+**No real student data may be collected using any document in this folder
+until all of the following are true:**
+1. University/supervisor ethics approval is granted (see
+   `../05_Ethics/Ethics_and_Safeguarding_Checklist.md`).
+2. The school's own permission is granted (headteacher/principal, and any
+   local education authority requirement).
+3. Parent/guardian consent and, where applicable, child assent are obtained
+   in writing for every participating student.
+4. The instruments, lesson content, and this pack's own protocols have been
+   reviewed and signed off by the supervisor.
+
+Until then, this pack may only be used for **planning, pilot design with
+non-student test users (e.g., peers, the researcher, consenting adults), and
+rehearsal** — never for collecting data from actual school pupils.
+
+## Contents
+
+| File | Purpose |
+|---|---|
+| `Readiness_Checklist.md` | Single master go/no-go checklist spanning approvals, consent, instruments, content, devices, connectivity, audio, room setup, and roles — the gate before any pilot or intervention session. |
+| `Pilot_Protocol.md` | How a small controlled pilot will check clarity, timing, technical reliability, content suitability, and instrument instructions **before** the real intervention — and how pilot data will (or will not) count toward the final dataset. |
+| `Session_Implementation_Guide.md` | Session-by-session operational guide for the actual intervention, with explicit placeholders for duration and number of sessions until the supervisor/school confirm them. |
+| `Attendance_and_Fidelity_Log.md` | Per-session attendance and implementation-fidelity log templates, using anonymous participant codes only. |
+| `Troubleshooting_Guide.md` | Step-by-step fixes for device, browser, audio, connectivity, and login/session-code problems during a live session. |
+| `Unexpected_Difficulties_Log.md` | A neutral, low-pressure process and template for recording anything that went wrong or surprised the researcher, without putting students on the spot. |
+| `Data_Handling_Plan.md` | File naming, access restriction, backup, de-identification, and retention/deletion rules for everything this pack produces. |
+
+## How this pack relates to existing documents
+
+This pack does not replace the project's existing design/ethics work — it
+operationalizes it:
+- `../05_Ethics/Ethics_and_Safeguarding_Checklist.md` — the approval/consent
+  gate this pack assumes is satisfied before real use.
+- `../02_Research_Design/School_Fieldwork_Protocol.md` — the research-design
+  level procedure (what each research phase is for); `Session_Implementation_Guide.md`
+  here is the day-to-day operational checklist a researcher/teacher actually
+  runs session by session.
+- `../03_Instruments/Researcher_Session_Log.md` and
+  `../03_Instruments/Classroom_Observation_Checklist.md` — the existing
+  research-construct logs; `Attendance_and_Fidelity_Log.md` and
+  `Unexpected_Difficulties_Log.md` here are narrower, operational companions
+  (attendance/fidelity bookkeeping and incident capture) kept separate so
+  the research-construct logs are not cluttered with IT-support entries.
+- `../04_Prototype/README_Setup_and_Run.md` — the technical reference for
+  the app itself (participant-code gate, researcher passcode `gradmind2026`,
+  CSV/JSON export); `Troubleshooting_Guide.md` here is the field-use
+  companion to that document.
+
+## Status
+
+Drafted 2026-12-19, not yet reviewed by the supervisor. All placeholders
+(session duration, number of sessions, pilot sample size, attrition
+threshold, etc.) are marked **[TBC]** and must be filled in only once
+confirmed — never assumed or invented.

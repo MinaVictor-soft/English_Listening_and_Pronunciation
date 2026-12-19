@@ -18,3 +18,8 @@ gradmind-events-*.csv
 gradmind-events-*.json
 gradmind-session-scores-*.csv
 gradmind-session-scores-*.json
+
+# The name-to-code mapping must never be committed (see
+# Pilot_and_Implementation_Pack/Data_Handling_Plan.md).
+code-mapping-CONFIDENTIAL.*
+*code-mapping-CONFIDENTIAL*
