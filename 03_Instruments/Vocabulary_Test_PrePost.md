@@ -7,7 +7,7 @@ Vocabulary acquisition, defined per Research_Framework.md Section 5 as recogniti
 
 ## Design notes
 - Two equivalent forms (Form A = pretest, Form B = posttest) testing the **same target-word categories and item types** but with **different specific items**, to reduce the practice-effect risk flagged in Methodology_Chapter_Structure.md Section 8.
-- The example items below use a placeholder A2/B1-level general-English word set (common, everyday vocabulary) purely to demonstrate the format. **They must be replaced with items matched to (a) the confirmed grade/proficiency level and (b) the actual vocabulary taught inside the web app**, once both are known.
+- **Level flag (2026-12-20): the target level band is now confirmed as primary (A1) — see `Decision_Log.md`.** The example items below (*enormous, exhausted, reluctant, postpone…*) are placeholder **A2/B1-level** words, which are too advanced for a confirmed A1/primary audience. They must be rewritten at A1 difficulty, and matched to the actual vocabulary taught inside the web app, before any piloting — this replacement is scheduled for the instruments-review phase, not done here to avoid inventing word choices ahead of checking the app's actual current word list.
 - Item types are deliberately mixed (recognition + matching + simple productive) so the test does not rely on one skill alone.
 - 10 items per form in this draft; the final item count should be set with the supervisor (and should match what the web app actually teaches, not an arbitrary round number).
 

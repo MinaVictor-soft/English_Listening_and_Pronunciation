@@ -63,7 +63,9 @@
 
 ## 2. Contradictions and inconsistencies identified
 
-### 2.1 Primary-level vs. secondary/tertiary learner — the project's single biggest unresolved contradiction
+### 2.1 Primary-level vs. secondary/tertiary learner — RESOLVED 2026-12-20
+
+**Student confirmed: the target level band is primary (A1).** `Assumptions_and_Open_Questions.md` and `Decision_Log.md` have been updated accordingly, and the two instrument files whose placeholder items were pitched at A2/B1 (too advanced for A1) have been flagged for re-leveling in the instruments-review phase. The exact grade within primary, the specific school, and the sample size remain open — only the level **band** is now settled. Original audit text, kept below for traceability:
 Three places disagree about who the participants actually are:
 - The app itself is named and was originally built for **A1/primary-level** pedagogy (`Decision_Log.md`, 2026-12-19).
 - The committed **Abstract** (`08_Final_Writing/Abstract_Limitations_References_Draft.md`) already states the study is "among **primary-level** English language learners" — a specific claim, not a placeholder.
@@ -112,12 +114,12 @@ Already tracked in `Assumptions_and_Open_Questions.md` and `Research_Progress_Ch
 
 ## 5. Decisions requiring supervisor (or student, where it is the student's own project call) confirmation before Phase 2
 
-1. **Participant level: primary, secondary, or tertiary?** — must be resolved first; it is currently stated three different ways across three files (Section 2.1).
-2. Target school, grade, sample size, duration, session schedule (all still TBC).
+1. ~~Participant level: primary, secondary, or tertiary?~~ — **RESOLVED 2026-12-20: primary (A1).**
+2. Target school, exact grade within primary, sample size, duration, session schedule (all still TBC).
 3. Whether a comparison class is genuinely available (Option A vs. B).
 4. Recorded human audio vs. continued browser-synthesized speech.
 5. Whether `Methodology_Decisions_for_Confirmation.md` should be merged into `Assumptions_and_Open_Questions.md` or kept separate.
 6. Whether the root-level prompt-pack file still contains unexecuted instructions that should be checked before Phase 2 literature work begins.
 
 ## Status
-Phase 1 only. No document has been rewritten. Awaiting direction on the six items above before Phase 2 begins.
+Phase 1 complete; item 1 of Section 5 resolved 2026-12-20 (level band = primary/A1). Awaiting direction on the remaining five items before Phase 2 (literature expansion) begins.

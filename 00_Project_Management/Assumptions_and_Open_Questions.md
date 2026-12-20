@@ -8,7 +8,7 @@ Nothing here is confirmed unless moved to the "Confirmed" column with a date and
 |---|----------|-----------------|--------|--------------------------|
 | 1 | Is the vocabulary + listening operational focus acceptable for the practical experiment? | Determines what the app and instruments must measure | Open | — |
 | 2 | Which school(s) will grant access? | No experiment can run without this | Open | — |
-| 3 | What grade/level will participate? | Affects instrument difficulty and consent requirements (minors vs. adults) | Open | — |
+| 3 | What grade/level will participate? | Affects instrument difficulty and consent requirements (minors vs. adults) | **Partially confirmed** | 2026-12-20, student: level band is **primary (A1)** — consistent with the app's own identity (`Primary_English_Listening_and_Pronunciation_Pedagogy.html`) and the abstract's "primary-level" statement. The **exact grade within primary, specific school, and sample size remain Open** and still need the school/supervisor. |
 | 4 | How many participants / what sample size? | Affects statistical power and feasible analysis methods | Open | — |
 | 5 | What is the experiment duration (weeks) and session schedule (frequency/length)? | Affects app feature scope and data volume | Open | — |
 | 6 | Will there be a control/comparison group? | Affects what claims the analysis can support | Open | — |
@@ -25,7 +25,7 @@ Nothing here is confirmed unless moved to the "Confirmed" column with a date and
 
 | # | Assumption | Risk if wrong |
 |---|------------|---------------|
-| A1 | Participants are likely secondary or tertiary English Language learners, not young children | Would change consent process and instrument design |
+| ~~A1~~ | ~~Participants are likely secondary or tertiary English Language learners, not young children~~ — **RESOLVED 2026-12-20, see Open Question #3: level band confirmed as primary (A1) by the student.** This assumption was wrong and is struck through rather than deleted, for traceability (it had briefly created a real inconsistency: the abstract already said "primary-level" while this row said the opposite — see `Phase1_Audit_Report.md` Section 2.1). | N/A — resolved |
 | A2 | The web app can be used on school-available devices (desktop/tablet browsers) | App scope would need adjustment for mobile-only or low-bandwidth settings |
 | A3 | One academic term or shorter is the realistic experiment window | Longer-term designs would need separate approval |
 

@@ -49,6 +49,8 @@ Record every decision that shapes the project's scope, design, or methodology. D
 
 | 2026-12-20 | Created a single, final, ready-to-print "Pilot Session Sheet" (`Pilot_and_Implementation_Pack/Pilot_Session_Sheet.md` + Word version) consolidating attendance, the five pilot-protocol observation dimensions, fidelity checks, and incident logging onto one page | Student asked for one final sheet the team can actually fill by hand during the pilot, instead of several separate reference documents | Student | No — it is an operational consolidation of already-approved-pending content, not a new design decision; it still requires the same readiness approvals as any pilot use before real students fill anything in |
 
+| 2026-12-20 | **Confirmed by student:** target participant level band is **primary (A1)**, resolving a contradiction the Phase 1 audit found between the committed abstract (already said "primary-level"), the app's own identity (built for A1/primary pedagogy), and a stale working assumption in `Assumptions_and_Open_Questions.md` that guessed secondary/tertiary | The abstract, app, and planning assumption disagreed; left unresolved it would have let age-inappropriate instrument items (A2/B1 vocabulary) and age-inappropriate literature-search targeting proceed unnoticed | Student | Partial — the level **band** is the student's own project decision; the exact grade within primary, specific school, and sample size still need supervisor/school confirmation (unchanged open items) |
+
 ## Pending decisions (not yet made)
 - Target school, grade/level, and participant recruitment method.
 - Sample size and whether a control/comparison group will be used.
