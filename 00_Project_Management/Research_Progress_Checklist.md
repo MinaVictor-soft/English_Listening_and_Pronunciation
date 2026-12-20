@@ -84,7 +84,8 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [ ] Data anonymized
 
 ## Stage 7 — Analysis
-- [ ] Analysis plan matched to collected data and RQ
+- [x] Analysis plan drafted (2026-12-20, Phase 6) — see `07_Analysis/Analysis_Plan.md`: pre/post test analysis (test choice deferred to actual sample size), baseline-question and engagement data treated as exploratory only, feedback questionnaire frequency/thematic reporting, explicit no-causal-language and small-N reporting rules; **written before any data exists, pending supervisor confirmation**
+- [ ] Analysis plan matched to the actual collected data and RQ once real data exists
 - [ ] Analysis performed on genuine data only
 - [ ] Findings related back to the RQ (alleviation vs. complication)
 
