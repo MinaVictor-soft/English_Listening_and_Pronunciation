@@ -77,6 +77,8 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [ ] Findings related back to the RQ (alleviation vs. complication)
 
 ## Stage 8 — Final Writing
+- [x] Abstract (Arabic + English), consolidated limitations section, thesis-ready APA reference list, and a sample-size/duration justification drafted (2026-12-20) — see `08_Final_Writing/Abstract_Limitations_References_Draft.md`; abstract explicitly states no data has been collected yet and must be rewritten once real findings exist
+- [ ] Plagiarism/originality check run before final submission (not something this assistant can run — needs the institution's own tool, e.g. Turnitin)
 - [ ] Full draft assembled from literature review, design, data, and analysis
 - [ ] All claims traced through the evidence matrix
 - [ ] Reference list finalized and checked against Reference Ledger
