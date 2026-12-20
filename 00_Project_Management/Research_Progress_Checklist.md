@@ -12,10 +12,12 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Search strategy defined (databases, keywords, inclusion/exclusion criteria) — 2026-12-19, see Search_Protocol.md
 - [x] First-pass searches run and logged (2026-12-19) — see Screening_Log.md
 - [x] 6 sources verified and screened (3 fully verified, 2 partially verified, 1 flagged) — see Screening_Log.md
-- [ ] Additional searches to cover remaining unverified candidates and fill gaps (e.g. listening systematic review full text, K-12-specific studies)
-- [x] Verified sources logged in Reference_Ledger.md (S1–S6)
+- [x] Second search pass (2026-12-20): 4 more sources verified (S11–S14) and Zhang et al. (2023) upgraded to abstract-level-confirmed — see Screening_Log.md and Literature_Evidence_Matrix.md
+- [ ] Additional searches to cover remaining unverified candidates and fill gaps still open after the second pass: audio quality, learner anxiety, teacher readiness, time constraints (no verified source for any); Zhang et al.'s full text (still blocked by a Cloudflare bot-check); an unverified Egyptian primary-listening study (fetch kept failing, author attribution ambiguous)
+- [x] Verified sources logged in Reference_Ledger.md (S1–S6, S11–S14)
 - [x] First 8 claims mapped in Claim_to_Source_Evidence_Matrix.md (2026-12-19) — more to follow as more sources are verified
-- [x] Literature review draft written (thematic, 5 themes, 6 sources) — 2026-12-19, see Literature_Review_Draft.md; Theme 2 (listening) and 6 named complications still have no verified-source content
+- [x] Literature review draft written (thematic, 5 themes, now 10 sources after the 2026-12-20 update) — see Literature_Review_Draft.md; audio quality, learner anxiety, teacher readiness, and time constraints still have no verified-source content
+- [x] Literature_Evidence_Matrix.md built (2026-12-20) — consolidated claim-by-claim view of what is and isn't supported, per the Comprehensive Research Review's Phase 2 request
 - [x] Research gap and rationale drafted — see Research_Gap_and_Rationale.md
 - [x] Theoretical framework supplement added (2026-12-20) — four established SLA/learning-science theories (Krashen's Input Hypothesis, Cognitive Load Theory, Mayer's Multimedia Learning, Nation's word-knowledge framework) grounding existing design choices and named complications — see Theoretical_Framework_SLA_Theories.md; not yet reviewed by supervisor
 - [ ] Literature review reviewed by supervisor
