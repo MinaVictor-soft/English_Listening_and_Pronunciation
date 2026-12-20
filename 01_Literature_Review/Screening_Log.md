@@ -58,4 +58,7 @@ These appeared in the initial search results but have not been fetched/confirmed
 ## Rules applied in this pass
 - No source above is cited in the Research Framework or any other document until its row here shows a verification status better than "unverified."
 - S4 and S6 carry explicit flags and must not be used as unqualified evidence (see their rows).
+
+### Removed 2026-12-20 — S4 and S16
+The student decided to remove both S4 (Kaiser & Ivancheva, 2022 — low-credibility, zero-citation venue) and S16 (Krishna Radi & Md Zabit, 2025 — unresolved DOI, page never opened, lowest-confidence source in the review) from the project entirely, rather than keep them with caveats. Their screening rows above are left in place as the historical record of what was found and why it was initially included; `Reference_Ledger.md` no longer carries either as a live, citable source. The complication themes they had been the sole support for (socio-economic/access barriers for S4; teacher readiness for S16) revert to having no verified source — see `Literature_Evidence_Matrix.md`.
 - Unverified sub-statistics within S1 and S5 are called out individually and must not be quoted until independently confirmed.

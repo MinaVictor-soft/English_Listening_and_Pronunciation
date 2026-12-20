@@ -2,6 +2,8 @@
 
 Built 2026-12-20 in response to the "focused quality-improvement pass" request. Audits every source currently cited in the literature review for its actual verification level, and audits citation/reference consistency. This file does not add new findings — it is a check on how confidently the existing findings can be stated, and it is the basis for the wording changes made in `Literature_Review_Draft_V2.md`.
 
+**Addendum, later the same day:** the student subsequently decided to remove S4 and S16 from the project entirely (see Decision_Log.md) — the tables below are left as the historical audit record of how they were verified before that removal, not as a statement that they are still cited sources. `Literature_Review_Draft_V2.md` and `Reference_Ledger.md` reflect the removal; this file does not.
+
 ## 1. Verification-level audit — every cited source
 
 Four tiers, defined precisely so "abstract-level" is never mistaken for "full study reviewed":

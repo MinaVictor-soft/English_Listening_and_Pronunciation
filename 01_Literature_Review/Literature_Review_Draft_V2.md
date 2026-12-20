@@ -1,6 +1,6 @@
 # Literature Review (Draft V2) — Technology-Enhanced Learning Environments
 
-**Status: quality-improvement pass over `Literature_Review_Draft.md`, 2026-12-20.** This is a revision, not a rewrite from scratch: the underlying findings and sources are unchanged (no new search was run for this pass — see `Literature_Evidence_Matrix.md` and `Reference_Ledger.md` for the full source list, now S1–S6 and S11–S18). What changed here is (a) every finding now carries an explicit verification-tier note so abstract-level evidence is never read as a full-study review (see `Literature_Review_Quality_Audit.md` for the full audit), (b) a dedicated section ties the literature explicitly to the approved research question, (c) the study comparisons argue similarities/differences/implications instead of listing results side by side, and (d) the research gap section is restructured around what is established, what is uncertain, and what this specific study can realistically add. The original `Literature_Review_Draft.md` is preserved unchanged.
+**Status: quality-improvement pass over `Literature_Review_Draft.md`, 2026-12-20; updated again the same day after S4 and S16 were removed from the project entirely by the student's own decision (see Decision_Log.md) — both are retired IDs, not reused.** The surviving source list is S1–S3, S5–S6, S11–S15, S17–S18 (see `Literature_Evidence_Matrix.md` and `Reference_Ledger.md`). What changed in this pass's original quality-improvement edit was (a) every finding now carries an explicit verification-tier note so abstract-level evidence is never read as a full-study review (see `Literature_Review_Quality_Audit.md` for the full audit), (b) a dedicated section ties the literature explicitly to the approved research question, (c) the study comparisons argue similarities/differences/implications instead of listing results side by side, and (d) the research gap section is restructured around what is established, what is uncertain, and what this specific study can realistically add. The original `Literature_Review_Draft.md` is preserved unchanged.
 
 The target participant level is confirmed as primary (A1) (Decision_Log.md, 2026-12-20); every source below is flagged for whether its population matches that level.
 
@@ -13,7 +13,7 @@ This review exists to inform one fixed question: **"In what ways do technology-e
 Framed against that question, the sources below split cleanly into two columns, which Section 5 and the comparison in Section 6 keep deliberately separate rather than blending into one "technology is good/bad" conclusion:
 
 - **Alleviation evidence** (technology helping): S1 (vocabulary, pooled, K–12 smaller effect than college), S11/S17/S18 (vocabulary, primary-level, three different technologies — flashcards, AI tools, AR), S2 (listening, abstract-level, mixed populations), S15 (anxiety reduced under CALL/MALL vs. face-to-face).
-- **Complication evidence** (technology hindering or constraining): S3/S4 (access/digital-divide, conceptual and caveated), S13 (cognitive load specific to listening), S12 (gamification's role, not clearly positive or negative), S16 (teacher readiness, population-matched but low verification tier).
+- **Complication evidence** (technology hindering or constraining): S3 (access/digital-divide, conceptual), S13 (cognitive load specific to listening), S12 (gamification's role, not clearly positive or negative). (S4 and S16 — access/equity and teacher readiness, respectively — were removed from this review on 2026-12-20; see Section 5.)
 
 **No source answers the question for this project's exact combination** (primary-level, Egyptian/Arab EFL context, vocabulary *and* listening, web-app delivery) — this is the gap Section 7 addresses directly, not a weakness to paper over.
 
@@ -47,7 +47,7 @@ Rahimi and Sayyadi (2019, *abstract-only, indirect*) adds a mechanism rather tha
 
 Egbert and Yang (2004, *abstract-only, direct* — a pre-2010 foundational source, retained under the Search Protocol's exception) argue that the CALL "digital divide" is as much about *how* available technology is used in task design as about hardware access itself. This is a conceptual claim, not an empirical finding, and is used here only as a framing device for distinguishing access from usage in this project's own conceptual framework (Research_Framework.md, Section 6) — it says nothing evidence-based about this project's specific barriers.
 
-Kaiser and Ivancheva (2022, *abstract-only, direct, but explicitly caveated*) report, from seven practitioner interviews and an accompanying review, that socio-economic and intersectional inequality shapes learner autonomy and engagement in technology-enhanced language learning. The caveat is substantive, not a formality: this paper is published in a journal whose stated scope is biomedical and environmental science, not education, and it has zero recorded citations since 2022. Its argument is reported here as one practitioner-informed perspective that happens to align with wider CALL-equity literature, not as field-vetted evidence equal in standing to the other sources in this review.
+This theme previously carried a second source (Kaiser & Ivancheva, 2022), removed from the project on 2026-12-20 because of its non-education, zero-citation publication venue. No replacement for its specific claim (that socio-economic and intersectional inequality shapes learner autonomy and engagement in technology-enhanced language learning) has been found, and that claim is not made anywhere in this review as a result — this theme is now weaker, not better-caveated, than before.
 
 **What is not yet established:** no source, at any verification tier, reports direct quantitative evidence of device/internet access gaps, audio-quality problems, or classroom time constraints specific to a vocabulary/listening web-app intervention. Section 5 below lists these as explicit, unresolved gaps rather than inferring them from the general CALL-equity literature above.
 
@@ -65,36 +65,35 @@ The research brief asks this review to address distraction, unequal device/inter
 
 | Theme | Status | Source(s) | Caveat |
 |---|---|---|---|
-| Unequal device/internet access | Conceptual only | S3, S4 (caveated) | No quantitative evidence for this project's intervention type |
-| Usability problems | Conceptual only | S3, S4 (caveated) | Same |
+| Unequal device/internet access | Conceptual only, **weaker than the first Phase 2 pass** | S3 | No quantitative evidence; this theme's second source (S4) was removed 2026-12-20 |
+| Usability problems | Conceptual only, **weaker than the first Phase 2 pass** | S3 | Same removal |
 | Cognitive/attentional load (adjacent to distraction) | Supported | S13 | Mechanism for listening specifically, not a direct "distraction" claim |
 | On-screen/device distraction specifically | **Unsupported** | — | No verified source |
 | Over-reliance on technology / gamification | Partially supported | S12 | Describes how gamification is used, not a claim about over-reliance |
 | Learner anxiety | Supported | S15 | First source measuring anxiety as a CALL/MALL outcome; population not confirmed primary-level |
-| Teacher readiness | Supported, **lowest-confidence source in this review** | S16 | Population-matched (primary English teachers) but DOI unresolved and the article page itself was never opened — see Quality_Audit |
+| Teacher readiness | **Unsupported — reverted** | — | S16 was removed 2026-12-20 (unresolved DOI, page never opened); no replacement found |
 | Audio quality | **Unsupported** | — | No verified source |
 | Time constraints | **Unsupported** | — | No verified source |
 
-This project does **not** claim that no research exists on the unsupported themes — the Search Protocol's own expected-gaps section anticipated several of them — only that no source addressing them has been verified and logged. A structural note, not a content gap: multiple directly relevant Egyptian studies on these themes exist but could not be read because every attempt to open a `journals.ekb.eg`-hosted page failed at the network level (confirmed independently via both an automated fetch tool and the built-in browser pane, even after site-access approval was granted) — two of these studies (S17, S18) were eventually verified only because the student opened them personally and supplied screenshots. This is worth naming explicitly so "no verified source" is never misread as "no research exists."
+This project does **not** claim that no research exists on the unsupported themes — the Search Protocol's own expected-gaps section anticipated several of them — only that no source addressing them has been verified and logged. A structural note, not a content gap: multiple directly relevant Egyptian studies on these themes exist but could not be read because every attempt to open a `journals.ekb.eg`-hosted page failed at the network level (confirmed independently via both an automated fetch tool and the built-in browser pane, even after site-access approval was granted) — two of these studies (S17, S18) were eventually verified only because the student opened them personally and supplied screenshots. This is worth naming explicitly so "no verified source" is never misread as "no research exists." **A separate note on S4 and S16 specifically**: both were removed outright at the student's instruction (2026-12-20) rather than kept with a caveat, which is why "unequal access/usability" and "teacher readiness" now look weaker in this table than in earlier versions of this review — the removal is a real narrowing of the evidence base, not an editing error.
 
 ## 6. Comparison across verified sources — similarities, differences, and what they imply
 
 Rather than listing studies side by side, the comparisons below are organized around what distinguishes them in ways that matter for this project's own design choices.
 
-**Age/level match is the single most important axis for this project**, and it splits the evidence cleanly: S11, S17, and S18 match the confirmed primary/A1 level (vocabulary only); S16 matches on teacher population only, at a lower verification tier; everything else — S1 (pooled, mixed), S2 (mixed), S4 (adult practitioners), S5 (adult users), S12/S14 (not age-specific), S15 (not confirmed primary) — does not match and must be used, if at all, with an explicit population-mismatch caveat. S6 matches on age but not on language (L1, not L2).
+**Age/level match is the single most important axis for this project**, and it splits the evidence cleanly: S11, S17, and S18 match the confirmed primary/A1 level (vocabulary only); everything else — S1 (pooled, mixed), S2 (mixed), S5 (adult users), S12/S14 (not age-specific), S15 (not confirmed primary) — does not match and must be used, if at all, with an explicit population-mismatch caveat. S6 matches on age but not on language (L1, not L2). (S4 and S16, previously the only sources for the access/equity and teacher-readiness themes, were removed from this review on 2026-12-20 and no longer appear in this comparison.)
 
 **Design rigor varies in ways that affect how much weight each finding can bear.** S1 and S2 are the strongest designs in principle (meta-analysis, systematic review) but are also the least age-specific and, for S2, the least independently verified. Among the primary-level vocabulary studies, S11 and S18 use experimental/control designs (stronger) while S17 uses a one-group pre/post design with no control (weaker — vulnerable to maturation and practice effects). This means S17's "significant improvement" finding, while genuinely reported by its authors, carries less inferential weight than S11's or S18's control-group findings, even though all three point the same direction.
 
 **Context (country/curriculum) is the axis where this project's own contribution is clearest.** S11 is Thai; S17 and S18 are Egyptian but neither uses a web app nor integrates listening; no verified source anywhere in this review is both Egyptian/Arab *and* about listening *or* about a web-app delivery format specifically. The comparison does not show this project's design failing to match existing evidence — it shows existing evidence simply has not yet covered this exact combination, which is this project's actual contribution (Section 7).
 
-**Internal inconsistencies are reported, not resolved**, consistent with this project's standing rule against silently picking a side: S6's own abstract conflicts with its own reported results; S1's pooled K–12-weaker-effect finding sits in tension with S11/S17/S18's positive primary-level findings without either side being wrong (different grain of evidence, not a contradiction to adjudicate); S4's substantive argument is weakened by, but not disproven by, its publication venue.
+**Internal inconsistencies are reported, not resolved**, consistent with this project's standing rule against silently picking a side: S6's own abstract conflicts with its own reported results; S1's pooled K–12-weaker-effect finding sits in tension with S11/S17/S18's positive primary-level findings without either side being wrong (different grain of evidence, not a contradiction to adjudicate).
 
 | Source | Context | Age/population match | Verification tier | Design strength (relative) |
 |---|---|---|---|---|
 | S1 Yu & Trainin (2022) | Pooled, 34 studies | Mixed (K–12 + college, moderator) | Abstract, direct | Strong (meta-analysis) but not population-specific |
 | S2 Zhang et al. (2023) | Pooled, 46 studies | Mixed, unconfirmed | Abstract, **indirect** | Strong in principle, weakest verification in this review |
 | S3 Egbert & Yang (2004) | Conceptual | N/A | Abstract, direct | Framework paper, not empirical |
-| S4 Kaiser & Ivancheva (2022) | Europe, 7 interviews | Adult practitioners | Abstract, direct, **caveated venue** | Weak (qualitative, low-credibility venue) |
 | S5 Hwang et al. (2024) | Not specified | Adult (N=3,670) | Abstract, direct | Moderate (survey + usage logs) but population mismatch |
 | S6 Liu et al. (2023) | China | Primary, age ~7–8 (N=48) | **Full-text, substantial** | Moderate (quasi-experimental); L1 not L2 |
 | S11 Yowaboot & Sukying (2022) | Thailand | **Primary, grade 6 (N=120)** | Abstract, indirect | Strong (experimental/control) |
@@ -102,7 +101,6 @@ Rather than listing studies side by side, the comparisons below are organized ar
 | S13 Rahimi & Sayyadi (2019) | Not confirmed | Not confirmed | Abstract, indirect | Moderate (quasi-experimental) |
 | S14 Teymouri (2024) | Pooled (mini-review) | Not age-specific | Abstract, indirect | Review, not primary evidence |
 | S15 Dong et al. (2022) | Iran (N=90) | Not confirmed primary | Abstract, direct | Strong (3-group experimental) but population mismatch |
-| S16 Krishna Radi & Md Zabit (2025) | Malaysia (N=252) | **Primary teachers** | **Partially verified** | Moderate (correlational survey), lowest confidence source |
 | S17 El Tawab (2025) | **Egypt (Luxor)** | **Primary, grade 4 (N=50)** | Abstract, direct | Weak (one-group, no control) |
 | S18 Sharaf (2024) | **Egypt (Dakahlia)** | **Primary stage (N=60)** | Abstract, direct | Moderate (two-group, intact classes) |
 
@@ -110,7 +108,7 @@ No pooled or averaged claim is made across this table — it exists to make the 
 
 ## 7. Research gap: what this review establishes, what this study can add
 
-**What previous research has established:** technology-assisted vocabulary instruction shows a real, moderate, but age-moderated benefit in general (S1), and three individual studies now show the same direction of benefit specifically among primary-level EFL learners using three different technologies (S11 Thailand, S17/S18 Egypt). Technology-enhanced listening instruction is reported, at the review level, as generally effective for building listening skills and supporting learner emotion (S2), with a plausible cognitive-load mechanism for why listening specifically may be harder to support than vocabulary (S13). Several complication themes — access/equity (S3, S4), engagement/gamification (S5, S12), anxiety (S15), and teacher readiness (S16) — have at least one relevant source, several with explicit caveats about population mismatch or verification confidence.
+**What previous research has established:** technology-assisted vocabulary instruction shows a real, moderate, but age-moderated benefit in general (S1), and three individual studies now show the same direction of benefit specifically among primary-level EFL learners using three different technologies (S11 Thailand, S17/S18 Egypt). Technology-enhanced listening instruction is reported, at the review level, as generally effective for building listening skills and supporting learner emotion (S2), with a plausible cognitive-load mechanism for why listening specifically may be harder to support than vocabulary (S13). Several complication themes — access/equity (S3), engagement/gamification (S5, S12), and anxiety (S15) — have at least one relevant source, with explicit caveats about population mismatch or verification confidence. (Teacher readiness and a second access/equity source, S16 and S4, were removed from this review on 2026-12-20 and are no longer counted as established.)
 
 **What remains genuinely uncertain, not just unverified by this project:** whether these findings transfer to a *required*, classroom-assigned, web-app-delivered intervention rather than the voluntary/adult (S5), pooled/unspecified (S1, S2), or non-Egyptian primary (S11) contexts most of this evidence comes from; whether a *listening* intervention specifically will show the same benefit pattern as the vocabulary studies, given zero verified primary-level listening sources exist to compare against; and whether the complication themes with no evidence at all (audio quality, time constraints, on-screen distraction) will matter in practice or not — this review genuinely does not know, and says so rather than assuming either answer.
 
@@ -129,10 +127,6 @@ El Tawab, S. M. I. (2025). The effect of artificial intelligence (AI) approach t
 Hwang, H.-B., Coss, M. D., Loewen, S., & Tagarelli, K. M. (2024). Acceptance and engagement patterns of mobile-assisted language learning among non-conventional adult L2 learners: A survival analysis. *Studies in Second Language Acquisition, 46*(4), 969–995. https://doi.org/10.1017/S0272263124000354
 
 Ishaq, K., Mat Zin, N. A., Rosdi, F., Jehanghir, M., Ishaq, S., & Abid, A. (2021). Mobile-assisted and gamification-based language learning: A systematic literature review. *PeerJ Computer Science, 7*, e496. https://doi.org/10.7717/peerj-cs.496
-
-Kaiser, E. B., & Ivancheva, M. (2022). Transcending motivation barriers in technology enhanced language learning: A social inequalities perspective. *Journal of Biomedical Research & Environmental Sciences, 3*(3), 227–235. https://doi.org/10.37871/jbres1427
-
-Krishna Radi, T., & Md Zabit, M. N. (2025). Assessing primary educators' needs for effective technology integration in English Language Instruction. *Jurnal Pendidikan Bitara UPSI, 18*(1), 52–62. [DOI unresolved — see Reference_Ledger.md]
 
 Liu, X., Ni, C., & Liu, Y. (2023). Effects of mobile-assisted reading materials on children's L1 lexical development. *Frontiers in Psychology, 14*, Article 1144427. https://doi.org/10.3389/fpsyg.2023.1144427
 
