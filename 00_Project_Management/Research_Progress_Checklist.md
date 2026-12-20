@@ -12,16 +12,20 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Search strategy defined (databases, keywords, inclusion/exclusion criteria) — 2026-12-19, see Search_Protocol.md
 - [x] First-pass searches run and logged (2026-12-19) — see Screening_Log.md
 - [x] 6 sources verified and screened (3 fully verified, 2 partially verified, 1 flagged) — see Screening_Log.md
-- [x] Second search pass (2026-12-20): 4 more sources verified (S11–S14) and Zhang et al. (2023) upgraded to abstract-level-confirmed — see Screening_Log.md and Literature_Evidence_Matrix.md
-- [ ] Additional searches to cover remaining unverified candidates and fill gaps still open after the second pass: audio quality, learner anxiety, teacher readiness, time constraints (no verified source for any); Zhang et al.'s full text (still blocked by a Cloudflare bot-check); an unverified Egyptian primary-listening study (fetch kept failing, author attribution ambiguous)
-- [x] Verified sources logged in Reference_Ledger.md (S1–S6, S11–S14)
+- [x] Second Phase 2 pass (2026-12-20, part 1): 4 more sources verified (S11–S14) and Zhang et al. (2023) upgraded to abstract-level-confirmed — see Screening_Log.md and Literature_Evidence_Matrix.md
+- [x] Second Phase 2 pass (2026-12-20, part 2): 2 more sources verified — S15 (learner anxiety, fully verified) and S16 (teacher readiness, **partially verified only** — DOI unresolved); documented a structural access barrier blocking every `journals.ekb.eg`-hosted page attempted
+- [x] Second Phase 2 pass (2026-12-20, part 3): the 2 Egyptian sources blocked by that access barrier were verified after the student opened both pages in their own browser and supplied screenshots — now **S17** (El Tawab 2025, Luxor, AI-vocabulary) and **S18** (Sharaf 2024, Dakahlia, AR-vocabulary); **first Egyptian, primary-level sources in this review**
+- [x] Quality-improvement pass (2026-12-20): every cited source's verification level audited (full-text vs. abstract-only direct vs. abstract-only indirect vs. partially verified) — see Literature_Review_Quality_Audit.md; APA7 reference list re-alphabetized and S17/S18 inserted correctly
+- [ ] Still open after all three Phase 2 passes: audio quality and time constraints (zero verified sources for either); on-screen/device distraction specifically (zero verified sources); a listening-specific technology intervention with any primary-level EFL sample (zero verified sources, any country); Zhang et al.'s full text (still blocked by a Cloudflare bot-check); an Egyptian Grade-5 primary-listening study (fetch kept failing, author attribution still ambiguous); an Indonesian Grade-4 listening/pronunciation study (PDF unreadable, DOI format non-standard); S16's DOI (two conflicting strings, page still unopened)
+- [x] Verified sources logged in Reference_Ledger.md (S1–S6, S11–S18)
 - [x] First 8 claims mapped in Claim_to_Source_Evidence_Matrix.md (2026-12-19) — more to follow as more sources are verified
-- [x] Literature review draft written (thematic, 5 themes, now 10 sources after the 2026-12-20 update) — see Literature_Review_Draft.md; audio quality, learner anxiety, teacher readiness, and time constraints still have no verified-source content
-- [x] Literature_Evidence_Matrix.md built (2026-12-20) — consolidated claim-by-claim view of what is and isn't supported, per the Comprehensive Research Review's Phase 2 request
-- [x] Research gap and rationale drafted — see Research_Gap_and_Rationale.md
+- [x] Literature review draft written (thematic, 5 themes, 14 sources) — see Literature_Review_Draft.md; audio quality, time constraints, and on-screen distraction still have no verified-source content
+- [x] Literature_Review_Draft_V2.md built (2026-12-20) — quality-improvement revision: verification-tier labels on every finding, an explicit research-question-connection section, critical (not list-style) study comparisons, and a restructured research-gap section (established / uncertain / why worth doing / realistic contribution); original Literature_Review_Draft.md preserved unchanged
+- [x] Literature_Evidence_Matrix.md built (2026-12-20) and updated twice more the same day — consolidated claim-by-claim view of what is and isn't supported, per the Comprehensive Research Review's Phase 2 requests
+- [x] Research gap and rationale drafted — see Research_Gap_and_Rationale.md (now also restructured in Literature_Review_Draft_V2.md, Section 7)
 - [x] Theoretical framework supplement added (2026-12-20) — four established SLA/learning-science theories (Krashen's Input Hypothesis, Cognitive Load Theory, Mayer's Multimedia Learning, Nation's word-knowledge framework) grounding existing design choices and named complications — see Theoretical_Framework_SLA_Theories.md; not yet reviewed by supervisor
 - [ ] Literature review reviewed by supervisor
-- [ ] Additional searches run to fill Theme 2 and the 6 unsupported complication themes (see Claims_Needing_Stronger_Evidence.md)
+- [ ] Additional searches run to fill the still-open items listed above, if the supervisor wants them pursued before Phase 3
 
 ## Stage 2 — Research Design
 - [x] Research framework drafted (objectives, sub-questions, definitions, conceptual framework) — 2026-12-19
