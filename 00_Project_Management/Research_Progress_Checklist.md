@@ -48,7 +48,9 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Learner feedback questionnaire, classroom observation checklist, researcher session log, and optional teacher feedback form drafted — see 03_Instruments/
 - [x] Instrument-to-RQ alignment table created — see Instrument_to_RQ_Alignment_Table.md
 - [x] Consent/assent/school-approval drafts written — see 05_Ethics/Consent_Assent_Drafts.md; **drafts only, not approved or distributed**
+- [x] Phase 4 applied the simplified-design decisions to the actual instruments (2026-12-20): dropped the open-ended productive-use part from the vocabulary test, added a one-question baseline item, excluded the teacher feedback form from scope, added the 25%-absence incomplete-case rule, filled in a 2-year data-retention default — all student working decisions, **pending supervisor sign-off**, see Decision_Log.md
 - [ ] Instruments reviewed/approved by supervisor
+- [ ] Vocabulary/listening item content re-leveled to A1 against the app's actual word/content list (still not done — needs the app's real list, not invented words)
 - [ ] Audio recorded/produced for Listening_Test_PrePost.md
 - [ ] Instruments piloted with non-sample students
 

@@ -18,8 +18,8 @@
 - [ ] No participant's name, photo, or other directly identifying information is stored together with their test scores, usage logs, or feedback responses.
 - [ ] Anonymous participant codes (e.g., `P01`, `P02`, …) are assigned at the point of consent and used on every data record from that point forward.
 - [ ] The name-to-code mapping is stored separately from all research data, access-restricted, and retained only as long as required (e.g., to allow a withdrawal request to be honored), then securely deleted.
-- [ ] No audio or video recording of students is collected unless specifically justified, separately consented to, and approved — the current design assumes written/typed responses and app-logged interaction data only, not recordings of children's voices or faces (flag as a decision if this assumption changes).
-- [ ] Any app-side data (usage logs) is checked for what it stores by default (e.g., does the app log any account email, IP address, or device identifier that could be identifying) before use with student participants — a decision point for the Prototype build (04_Prototype).
+- [ ] **Decided 2026-12-20 (final, not just an assumption): no audio or video recording of students will be collected** — written/typed responses and app-logged interaction data only, never recordings of children's voices or faces.
+- [ ] **Decided 2026-12-20: the app must not log or export any directly identifying field** (name, email, IP, device identifier) — anonymized participant codes only. This is a rule for the app/data plan to follow; whether the app as actually built meets it is still a check for Phase 5 (application audit), not confirmed here.
 
 ## 4. Safeguarding
 - [ ] Researcher follows the school's own safeguarding policy for any adult working with minors (e.g., required checks/clearances, never being alone with a single student outside normal visibility, reporting lines for any concern raised by a student).
@@ -28,7 +28,7 @@
 
 ## 5. Data storage and security
 - [ ] Digital data stored in an access-restricted location (not a shared, open drive); physical data (if any) stored in a locked/access-limited location.
-- [ ] A data retention and deletion plan is agreed before collection starts (how long data is kept, in what form, and when/how it will be deleted).
+- [ ] A data retention and deletion plan is agreed before collection starts (how long data is kept, in what form, and when/how it will be deleted) — **default working figure: anonymized data retained up to 2 years after the thesis defense, then deleted** (see item 4 below; not yet confirmed against the institution's actual policy).
 - [ ] Data leaving the school (e.g., transferred to the researcher's own device/storage) is done securely and only to the extent the approval permits.
 
 ## 6. Right to withdraw
@@ -38,11 +38,11 @@
 - [ ] The final document reports only aggregate or anonymized findings — no individual student is identifiable in any write-up, presentation, or shared file, even indirectly (e.g., via a unique combination of grade + rare device + specific score).
 
 ## Decisions this checklist raises for supervisor confirmation
-1. Exact age/grade of participants, which determines whether child-assent procedures apply (Assumptions_and_Open_Questions.md, item 3).
-2. Which institutional ethics process applies (university-level, school-level, or both) and in what order they must be completed.
-3. Whether the chosen web app, as built, logs any identifying metadata by default, and if so, how that will be stripped or avoided.
-4. The exact data retention period and deletion method.
-5. Who at the school is the designated safeguarding contact for this project.
+1. ~~Exact age/grade of participants...~~ **Resolved 2026-12-20**: child-assent procedures apply, confirmed independent of exact grade — the level is now primary (A1) (Decision_Log.md). The exact grade itself is still open.
+2. **Simplified note (2026-12-20):** get the university's ethics approval and the school's/parents' consent, in whatever order the actual institution requires — not decided in detail on paper (see Methodology_Decisions_for_Confirmation.md, item 8).
+3. **Working rule decided**: the app must not log identifying metadata by default (see item 3 above); whether the app as actually built complies is a Phase 5 check, not yet done.
+4. **Default decided (2026-12-20, pending the institution's actual policy): anonymized data retained for up to 2 years after the thesis defense, then securely deleted.** The "2 years" figure is this project's own reasonable default, not a confirmed institutional requirement.
+5. **Simplified note (2026-12-20):** name a safeguarding contact once the school is known — still required before fieldwork starts, just not decided on paper now (see Methodology_Decisions_for_Confirmation.md, item 12).
 
 ## Status
 This is a checklist to be completed, not a record of completed approvals. No item above should be treated as done without documented confirmation (a signed approval letter, a signed consent form, etc.) kept on file in this folder.

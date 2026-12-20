@@ -7,9 +7,9 @@ Vocabulary acquisition, defined per Research_Framework.md Section 5 as recogniti
 
 ## Design notes
 - Two equivalent forms (Form A = pretest, Form B = posttest) testing the **same target-word categories and item types** but with **different specific items**, to reduce the practice-effect risk flagged in Methodology_Chapter_Structure.md Section 8.
-- **Level flag (2026-12-20): the target level band is now confirmed as primary (A1) — see `Decision_Log.md`.** The example items below (*enormous, exhausted, reluctant, postpone…*) are placeholder **A2/B1-level** words, which are too advanced for a confirmed A1/primary audience. They must be rewritten at A1 difficulty, and matched to the actual vocabulary taught inside the web app, before any piloting — this replacement is scheduled for the instruments-review phase, not done here to avoid inventing word choices ahead of checking the app's actual current word list.
-- Item types are deliberately mixed (recognition + matching + simple productive) so the test does not rely on one skill alone.
-- 10 items per form in this draft; the final item count should be set with the supervisor (and should match what the web app actually teaches, not an arbitrary round number).
+- **Level flag (2026-12-20): the target level band is now confirmed as primary (A1) — see `Decision_Log.md`.** The example items below (*enormous, exhausted, reluctant, postpone…*) are placeholder **A2/B1-level** words, which are too advanced for a confirmed A1/primary audience. They must be rewritten at A1 difficulty, and matched to the actual vocabulary taught inside the web app, before any piloting — **this word replacement is still not done here**, because this project's files do not contain the web app's actual current word list to match against, and inventing A1 words without that check would risk testing vocabulary the app never actually teaches.
+- **Format decided 2026-12-20 (Methodology_Decisions_for_Confirmation.md, item 3, per the student's request to keep the design simple): multiple-choice and matching only.** Part 3 (open-ended "write a sentence") is **removed** — for an A1/primary audience, an open-ended written-production item risks testing handwriting/spelling ability rather than vocabulary knowledge, and it is harder to score consistently than the project's scale supports.
+- 8 items per form in this draft (5 multiple-choice + 3 matching, see below); the final item count should still be set with the supervisor, and should match what the web app actually teaches, not an arbitrary round number.
 
 ## Form A (Pretest) — DRAFT, placeholder items
 
@@ -28,9 +28,8 @@ Match each word (6–8) to its definition (A–D). *(Draft: fewer words than def
 7. Generous — B) giving willingly
 8. Cautious — C) careful to avoid danger
 
-### Part 3 — Simple productive use
-9. Write one sentence using the word "enormous."
-10. Write one sentence using the word "exhausted."
+### Baseline question (pretest form only — decided 2026-12-20)
+A single additional question, asked only at pretest, not scored as part of the vocabulary total: *"Have you used an English learning app or website before? (yes / no)"* — a simple, low-burden stand-in for a prior-exposure/baseline control variable (Research_Framework.md Section 11, item 4; Methodology_Decisions_for_Confirmation.md, item 4), rather than a separate validated proficiency instrument. Recorded against the participant code, analyzed as a possible moderator, not part of the pre/post score.
 
 ## Form B (Posttest) — DRAFT, placeholder items (different words, same structure)
 
@@ -48,10 +47,6 @@ Match each word (6–8) to its definition (A–D). *(Draft: fewer words than def
 7. Charitable — B) giving willingly
 8. Wary — C) careful to avoid danger
 
-### Part 3 — Simple productive use
-9. Write one sentence using the word "tremendous."
-10. Write one sentence using the word "drained."
-
 ## Answer key
 | Item | Form A | Form B |
 |---|---|---|
@@ -63,14 +58,12 @@ Match each word (6–8) to its definition (A–D). *(Draft: fewer words than def
 | 6 | A | A |
 | 7 | B | B |
 | 8 | C | C |
-| 9 | Any grammatically correct sentence using the word with correct meaning | same |
-| 10 | Any grammatically correct sentence using the word with correct meaning | same |
 
 ## Scoring rubric
 - Part 1 (items 1–5): 1 point per correct answer = 5 points.
 - Part 2 (items 6–8): 1 point per correct match = 3 points.
-- Part 3 (items 9–10): 2 points each — 2 = correct meaning + correct grammar, 1 = correct meaning, incorrect/unclear grammar, 0 = incorrect meaning or left blank = 4 points.
-- **Total: 12 points per form.** (Weighting is a draft choice — adjust with supervisor if a different balance between recognition and productive use is preferred.)
+- **Total: 8 points per form.** Fully machine-scorable (multiple-choice/matching only), consistent with the 2026-12-20 decision to drop open-ended productive items.
+- The baseline question is recorded but not scored into this total.
 - Score the pretest and posttest using the same rubric; report both the raw score and the pre→post change per participant code.
 
 ## Administration instructions (draft)
@@ -84,4 +77,4 @@ Match each word (6–8) to its definition (A–D). *(Draft: fewer words than def
 - **This instrument is not validated.** No reliability or validity statistics exist for it yet.
 - Content validity should be checked by: (a) comparing items against the actual word list taught in the web app, and (b) a supervisor or subject-expert read-through for clarity, level-appropriateness, and absence of cultural/regional bias.
 - A small pilot (a handful of students *not* in the main study sample, if available) is recommended before main administration, to check timing, clarity of wording, and whether any item is confusing or ambiguous — not to produce psychometric statistics, which this project's scale cannot support.
-- **Items marked for supervisor/teacher review: ALL** — word difficulty, item count, scoring weights, and whether Part 3 (productive use) is appropriate for the confirmed grade level.
+- **Items marked for supervisor/teacher review: ALL** — word difficulty (still needs re-leveling to A1 against the app's actual word list), item count, and scoring weights.

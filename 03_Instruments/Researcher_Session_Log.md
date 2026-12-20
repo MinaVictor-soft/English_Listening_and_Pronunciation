@@ -27,6 +27,8 @@ A running, chronological record kept by the researcher across the whole interven
 |---|---|---|---|
 | | | | |
 
+**Incomplete-case rule (decided 2026-12-20, Methodology_Decisions_for_Confirmation.md item 7):** a participant who misses either the pretest or the posttest, or misses more than 25% of the total intervention sessions, is flagged as an incomplete case and excluded from the primary analysis — but their data is still logged here, not discarded.
+
 ### Consent/withdrawal events
 | Date | Participant code | Event (consent given / assent given / withdrawal requested) | Action taken |
 |---|---|---|---|

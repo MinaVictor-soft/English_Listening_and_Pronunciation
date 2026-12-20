@@ -2,6 +2,8 @@
 
 **Status: draft, optional. Use only if the supervisor and school agree it adds value beyond the Researcher_Session_Log.md and Classroom_Observation_Checklist.md, and only with the teacher's own informed consent to participate as a data source.**
 
+**Excluded from current scope (2026-12-20):** the student decided, to keep the design simple, not to use this instrument in the main study (see Methodology_Decisions_for_Confirmation.md, item 5). Reason: it adds a second data-collection channel for a construct ("teacher readiness") that no longer has a verified literature source after S16 was removed from the review. The draft below is kept, not deleted, in case the supervisor later asks for it to be reinstated.
+
 ## Construct measured
 The classroom teacher's own perspective on implementation — feasibility, time burden, and perceived barriers — as a complement to the researcher's observations, not a replacement for them. This captures a different vantage point (someone embedded in the class long-term) from the researcher's session-by-session view.
 

@@ -76,17 +76,19 @@ in a filename.
   code + rare score + rare device/session detail could indirectly identify
   an individual student in a small sample, per the Ethics checklist §7.
 
-## Retention and deletion — placeholder, confirm with institution
+## Retention and deletion — student's working default (2026-12-20), not yet institutionally confirmed
 
-| Item | Placeholder | Confirmed? |
+| Item | Working default | Confirmed? |
 |---|---|---|
-| How long de-identified research data (exports, logs) is retained after the study concludes | **[TBC — follow institutional policy, e.g., a fixed number of years for academic records]** | No |
-| How long the name-to-code mapping is retained | **[TBC — likely the shortest defensible period: only as long as needed to honor a withdrawal request, then securely deleted, per Ethics checklist §3]** | No |
-| Deletion method | **[TBC — secure deletion, not just moving to a recycle bin, especially for the name-to-code mapping]** | No |
+| How long de-identified research data (exports, logs) is retained after the study concludes | **Up to 2 years after the thesis defense, then securely deleted** — this is the student's own reasonable default (Decision_Log.md, 2026-12-20), not a confirmed institutional requirement | No |
+| How long the name-to-code mapping is retained | Only as long as needed to honor a withdrawal request, then securely deleted, per Ethics checklist §3 (unchanged) | No |
+| Deletion method | Secure deletion, not just moving to a recycle bin, especially for the name-to-code mapping (unchanged) | No |
 | Who is responsible for executing deletion at the end of the retention period | **[TBC — researcher, supervisor, or institutional records office]** | No |
 
-Do not fill these in from assumption; record the institution's actual
-requirement and the date it was confirmed once available.
+The "2 years" figure replaces the earlier open placeholder as this
+project's working assumption; it must still be checked against
+Tanta University's/the school's actual records-retention policy
+before being treated as final.
 
 ## Status
 No real data exists yet under this plan. This document describes the rules
