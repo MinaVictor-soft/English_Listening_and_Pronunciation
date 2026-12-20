@@ -1,6 +1,6 @@
 # Literature Evidence Matrix — GradMind Project
 
-Built 2026-12-20 as the Phase 2 deliverable requested in the Comprehensive Research Review. Consolidates every verified source (S1–S6, S11–S14 — see `Reference_Ledger.md` for full citation and verification detail) against the project's own claims, complication themes, and the now-confirmed primary/A1 target level. Nothing below is invented: a blank "Evidence" cell means no verified source yet supports that row.
+Built 2026-12-20 as the Phase 2 deliverable requested in the Comprehensive Research Review; updated the same day after a follow-up request to strengthen age-matched, listening, and complication-theme evidence. Consolidates every verified source (S1–S6, S11–S16 — see `Reference_Ledger.md` for full citation and verification detail) against the project's own claims, complication themes, and the now-confirmed primary/A1 target level. Nothing below is invented: a blank "Evidence" cell means no verified source yet supports that row.
 
 ## A. Alleviation claims (technology helping vocabulary/listening)
 
@@ -17,17 +17,19 @@ Built 2026-12-20 as the Phase 2 deliverable requested in the Comprehensive Resea
 |---|---|---|
 | Unequal device/internet access | S3 (Egbert & Yang, 2004), S4 (Kaiser & Ivancheva, 2022, caveated) | Conceptual only, not quantitative |
 | Usability problems | S3, S4 (caveated) | Conceptual only |
-| Cognitive/attentional load (adjacent to "distraction") | S13 (Rahimi & Sayyadi, 2019) | **Newly supported** — links L2 listening to cognitive load/working memory |
+| Cognitive/attentional load (adjacent to "distraction") | S13 (Rahimi & Sayyadi, 2019) | Supported — links L2 listening to cognitive load/working memory |
 | Over-reliance on technology / gamification | S12 (Ishaq et al., 2021) | Partially supported — describes how gamification is used, not a claim of over-reliance |
 | Audio quality | — | **No verified source** |
-| Learner anxiety | — | **No verified source** |
-| Teacher readiness | — | **No verified source** |
+| Learner anxiety | S15 (Dong et al., 2022) | **Newly supported** — first source directly measuring anxiety as a CALL/MALL outcome; population is general EFL learners, not confirmed primary-level |
+| Teacher readiness | S16 (Krishna Radi & Md Zabit, 2025) | **Newly supported, lower verification tier** — population-matched (primary English teachers) but the source itself is only partially verified (DOI unresolved, page not opened — see Reference_Ledger.md) |
 | Time constraints | — | **No verified source** |
 | On-screen/device distraction specifically | — | **No verified source** (cognitive load, above, is related but not the same claim) |
 
 ## C. Age/level-matched evidence (the project's single biggest literature gap)
 
-Only one verified source — S11 (Yowaboot & Sukying, 2022) — has a population that actually matches the confirmed primary/A1 target level, and it is a vocabulary study, not listening. **No verified source yet matches both the confirmed age level AND the listening skill**, nor any source set in Egypt or a comparable Arabic-speaking EFL context. This is the literature review's most consequential remaining gap, more specific than the general "6 sources is too few" feedback that started this phase.
+Only two verified sources have a population that actually matches the confirmed primary/A1 target level: S11 (Yowaboot & Sukying, 2022, vocabulary) and S16 (Krishna Radi & Md Zabit, 2025, teacher readiness — primary teachers, not pupils, and only partially verified). **No verified source yet matches both the confirmed age level AND the listening skill**, nor any source set in Egypt or a comparable Arabic-speaking EFL context. This is the literature review's most consequential remaining gap, more specific than the general "6 sources is too few" feedback that started this phase.
+
+**This gap was actively searched for, not just assumed.** Multiple directly on-topic Egyptian studies were found during this pass — a 2025 AI-based vocabulary study with grade-4 pupils in Luxor, and a mobile-AR vocabulary study with primary pupils in Dakahlia — but every attempt to open an Egyptian `journals.ekb.eg`-hosted article page or PDF failed with a dropped connection (ECONNRESET), across three different articles and two attempts each. This looks like a platform-level access barrier specific to that hosting platform, not an absence of relevant Egyptian research. It should be resolved by opening these pages in an ordinary browser (outside this project's automated search tools) rather than concluded to be unavailable.
 
 ## D. Source credibility notes carried into this matrix
 
@@ -35,6 +37,8 @@ Only one verified source — S11 (Yowaboot & Sukying, 2022) — has a population
 - S6 (Liu et al., 2023): L1, not L2 — usable only as a design analogue, never as L2 evidence.
 - S2 (Zhang et al., 2023): abstract-level content now confirmed; full text still blocked by a Cloudflare bot-check on every access route tried (ScholarSpace landing page and PDF bitstream, both attempted twice on 2026-12-20).
 - An Egyptian primary-school EFL listening study (digital stories, Grade 5, Sharqia governorate) was found and is directly on-topic for Section C above, but could not be verified: both its article page and PDF failed to load (ECONNRESET) on two attempts each, and its author attribution is ambiguous between two names seen in search snippets. Not included anywhere in this matrix or the literature review until resolved — see `Screening_Log.md`.
+- S16 (Krishna Radi & Md Zabit, 2025) is included above despite a lower verification tier (DOI unresolved, page not opened) because it is the only candidate found for the "teacher readiness" theme with a population match to primary-level teachers; it is explicitly flagged, not presented as equivalent to the other sources.
+- Two further Egyptian studies (a 2025 Luxor AI-vocabulary study and a 2024 Dakahlia mobile-AR vocabulary study) and one Indonesian listening/pronunciation study (Budianto et al., 2024) were found but not verified — see `Screening_Log.md`'s third pass for exactly why each failed.
 
 ## E. What this matrix changes from the pre-Phase-2 draft
 
