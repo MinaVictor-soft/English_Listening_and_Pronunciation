@@ -50,7 +50,7 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Consent/assent/school-approval drafts written — see 05_Ethics/Consent_Assent_Drafts.md; **drafts only, not approved or distributed**
 - [x] Phase 4 applied the simplified-design decisions to the actual instruments (2026-12-20): dropped the open-ended productive-use part from the vocabulary test, added a one-question baseline item, excluded the teacher feedback form from scope, added the 25%-absence incomplete-case rule, filled in a 2-year data-retention default — all student working decisions, **pending supervisor sign-off**, see Decision_Log.md
 - [ ] Instruments reviewed/approved by supervisor
-- [ ] Vocabulary/listening item content re-leveled to A1 against the app's actual word/content list (still not done — needs the app's real list, not invented words)
+- [x] Vocabulary/listening item content re-leveled to A1 against the app's actual word/content list (2026-12-20, Phase 5) — vocabulary test now uses the app's real 8-item word list (one form, not two, since only 8 items exist); listening passages shortened/simplified to match the app's own placeholder-passage difficulty — see Phase5_Application_Audit.md
 - [ ] Audio recorded/produced for Listening_Test_PrePost.md
 - [ ] Instruments piloted with non-sample students
 
