@@ -1,5 +1,7 @@
 # Literature Review Plan
 
+**Historical note (2026-12-20, Phase 8 final audit): this is the original first-pass plan (2026-12-19).** The Reference Ledger has since grown to 12 sources (S11–S15, S17–S18 added; S4 and S16 removed entirely by the student's decision — see Decision_Log.md). This plan is kept as-is to show the review's starting point; `Literature_Review_Draft_V2.md` and `Literature_Evidence_Matrix.md` reflect the current state.
+
 ## Honesty constraint (read first)
 As of 2026-12-19 the Reference Ledger holds **6 verified or partially-verified sources (S1–S6)**, found in one first-pass search (see Search_Protocol.md, Screening_Log.md). This is nowhere near a completed body of evidence. The plan below is organized so that every theme states explicitly what *is* and *is not* supported by a verified source — several complication themes the brief asks for (distraction, audio quality, learner anxiety, teacher readiness, time constraints, over-reliance) currently have **no verified source** in the ledger. They are kept as named themes with "no verified evidence yet" rather than dropped or filled with unverified claims.
 

@@ -3,7 +3,7 @@
 A skeleton for the eventual methodology chapter. Sections marked **TBC** cannot be written until the supervisor/school confirm the relevant logistics (Assumptions_and_Open_Questions.md). Nothing here claims data has been collected or that approval has been granted.
 
 ## 3.1 Research design
-- States the recommended design (Option A, upgraded to Option C if feasible) and why Option B is not assumed — references Methodology_Options_and_Recommendation.md.
+- States the decided design (Option A, one-group pretest/posttest only — the Option C mid-point-measure upgrade was dropped 2026-12-20 to keep the design simple) and why Option B is not assumed — references Methodology_Options_and_Recommendation.md.
 - Explicit statement: this is a bounded, exploratory, non-causal design, consistent with Research_Framework.md Section 10 and the scope-mismatch already flagged in Section 9.
 
 ## 3.2 Context and participants — **TBC**

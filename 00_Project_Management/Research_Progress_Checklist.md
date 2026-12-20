@@ -89,6 +89,9 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [ ] Analysis performed on genuine data only
 - [ ] Findings related back to the RQ (alleviation vs. complication)
 
+## Phase 8 — Final Audit (closes the 8-phase Comprehensive Review)
+- [x] Repo-wide consistency check completed (2026-12-20) — found and fixed 6 files still describing a superseded state (stale S4 mentions, stale Option C mention, stale parallel-form vocabulary description); see `Phase8_Final_Audit.md` for the full chronology and consolidated supervisor-confirmation list
+
 ## Stage 8 — Final Writing
 - [x] Abstract (Arabic + English), consolidated limitations section, thesis-ready APA reference list, and a sample-size/duration justification drafted (2026-12-20) — see `08_Final_Writing/Abstract_Limitations_References_Draft.md`; abstract explicitly states no data has been collected yet and must be rewritten once real findings exist
 - [x] Phase 7 (2026-12-20): re-synced that document's limitations/references sections with everything decided in Phases 2–6 (12 verified sources, not the stale 6; S4 removed from references; single-form vocabulary test and deferred statistical-test choice added as limitations)

@@ -2,6 +2,8 @@
 
 Based on the 6 sources verified as of 2026-12-19 (Literature_Review_Draft.md). This gap statement will need revision as more sources are verified — it describes the current evidence base, not the full state of the field (the Screening Log's unverified-candidates list suggests more relevant work exists but has not yet been confirmed).
 
+**Historical note (2026-12-20, Phase 8 final audit): this document is from the first-pass review and is now out of date.** The ledger has since grown to 12 sources, and S4 (mentioned below) was removed entirely on 2026-12-20 by the student's own decision (Decision_Log.md) — the "barriers" evidence described below now rests on S3 alone. `Literature_Review_Draft_V2.md` Section 7 is the current, up-to-date research-gap statement; this file is kept for traceability of how the gap was first framed, not as the current one.
+
 ## What the verified literature currently shows
 - Technology-assisted L2 vocabulary learning has a moderate average benefit across many pooled studies (S1), but with population moderators (college > K–12) that argue against assuming the same benefit size for school-age learners.
 - The listening-comprehension side of the research question has a confirmed, on-topic systematic review (S2) whose actual content is not yet verified — effectively an evidence gap in this project's own literature base, not necessarily in the field.

@@ -27,14 +27,13 @@ A step-by-step procedure for the teacher/researcher to follow consistently once 
 5. At the end of the session, confirm the app's own usage log has captured that session's activity (spot-check, do not just assume).
 
 ### Post-intervention session
-1. Confirm attendance; note any student who missed enough sessions to be flagged as a potential incomplete case (threshold **TBC** with supervisor).
-2. Administer the vocabulary posttest, then the listening posttest, using the equivalent (not identical) form to the pretest where one exists.
+1. Confirm attendance; note any student who missed enough sessions to be flagged as a potential incomplete case (**decided 2026-12-20: more than 25% of sessions, or a missed pretest/posttest** — Methodology_Decisions_for_Confirmation.md item 7).
+2. Administer the vocabulary posttest, then the listening posttest. **Decided 2026-12-20**: the vocabulary test now uses the same single form at pre and post (the app only has 8 real vocabulary items — Vocabulary_Test_PrePost.md); the listening test still uses an equivalent, not identical, form.
 3. Administer the learner feedback survey/interview **after** the posttest, not before, so feedback does not prime test performance.
 4. Collect all post-intervention materials using only the participant code.
 
-### Optional delayed follow-up (if confirmed as part of the design)
-1. Repeat the post-assessment procedure at the agreed delayed interval, using the same equivalent-form logic.
-2. Note attrition explicitly (students present at post but not at follow-up) rather than silently dropping them from the total.
+### Delayed follow-up — dropped (decided 2026-12-20)
+No delayed/follow-up measurement is planned — the Option C upgrade this section referred to was dropped to keep the design simple (Methodology_Options_and_Recommendation.md). This subsection is kept, struck through in spirit, for traceability rather than deleted outright.
 
 ## Data handling during fieldwork
 - All paper or digital response sheets are labeled with the participant code only.

@@ -76,6 +76,8 @@ Record every decision that shapes the project's scope, design, or methodology. D
 
 | 2026-12-20 | **Phase 7 (document assembly) completed**: synced `08_Final_Writing/Abstract_Limitations_References_Draft.md` with every Phase 2–6 decision made this session — replaced the stale "6 verified sources" count with the current 12, removed S4 from the reference list entirely, added S11–S15/S17/S18, and added the single-form vocabulary test and deferred-statistical-test limitations | The thesis-support document had drifted out of sync with the literature/design work done across this session; left unsynced, it would have understated the evidence base and still cited a removed source | Student | The abstract and sample-size-justification sections needed no change; only the limitations and references sections were out of date |
 
+| 2026-12-20 | **Phase 8 (final audit) completed, closing the 8-phase review**: found and fixed 6 files that had drifted out of sync with Phases 2–6's decisions (stale S4 mentions in 3 literature-support files, a stale Option C mention in Methodology_Chapter_Structure.md, a stale parallel-form/delayed-follow-up description in School_Fieldwork_Protocol.md) | A final consistency pass is what Phase 8 exists for — these were accurate when written and only went stale as later phases changed the facts, not fabrications | Student | See Phase8_Final_Audit.md for the full chronology and the consolidated list of items still needing supervisor/real-world confirmation |
+
 ## Pending decisions (not yet made)
 - Target school, grade/level, and participant recruitment method.
 - Sample size and whether a control/comparison group will be used.

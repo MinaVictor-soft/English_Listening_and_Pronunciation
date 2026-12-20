@@ -2,6 +2,8 @@
 
 Populated 2026-12-19. Each row separates what the source's authors actually report from any interpretation added for this project. Page/location numbers are given where the verification fetch could identify them; most page-level citation was not possible because full texts were not fetched (abstract-level access only) — this is marked explicitly rather than invented.
 
+**Note added 2026-12-20 (Phase 8 final audit): the S4 row below is a historical record, not a currently citable source.** S4 (Kaiser & Ivancheva, 2022) was removed from this project entirely on 2026-12-20 by the student's own decision (see Decision_Log.md) — its ID is retired, not reused. The row is left as-is to show what was found and how it was verified before removal, matching how Screening_Log.md and Reference_Ledger.md record this same removal.
+
 | Claim (as it may appear in the paper, in this project's own words) | Supporting source ID(s) | Authors' own finding (not interpreted) | This project's interpretation (clearly separated) | Page/location (if known) | Strength of support | Notes / counter-evidence / caveats |
 |---|---|---|---|---|---|---|
 | Technology-assisted vocabulary learning shows a moderate overall benefit over non-technology methods across a range of studies. | S1 | Yu & Trainin (2022) report a pooled effect size of d = 0.64 across 34 studies (N = 2,511, 49 effect sizes) for technology-assisted L2 vocabulary learning (abstract). | This is a general, cross-context average — it does not establish that *this project's specific web app* will produce a similar effect; the project's own design must still be evaluated on its own data. | Not available (page range 235–252 only; location within article not confirmed) | Direct finding (meta-analytic) | Significant heterogeneity was reported (Q-statistic significant per abstract) — effect varies by moderator, so the single pooled number should not be quoted alone |
@@ -23,6 +25,6 @@ Populated 2026-12-19. Each row separates what the source's authors actually repo
 Every substantive factual claim in `Literature_Review_Draft.md` traces to a row above:
 - Theme 1 (vocabulary) → the S1 rows (pooled effect, incidental/intentional, mobile/computer, college/K–12 moderators) and the S6 row (explicitly L1-caveated, design-analogy only).
 - Theme 2 (listening) → the S2 row ("no claim supported yet") — the draft makes no substantive claim here, consistent with this matrix.
-- Theme 3 (barriers) → the S3 row and the S4 row (with its venue caveat carried through unchanged).
+- Theme 3 (barriers) → the S3 row; the S4 row below is historical only (S4 removed 2026-12-20 — see note above), so Theme 3 in the current `Literature_Review_Draft_V2.md` rests on S3 alone.
 - Theme 4 (engagement) → the S5 row (with its adult-population caveat carried through unchanged).
 - Theme 5 (named-but-unsupported complications) and the comparison table/conflicts section → no matrix row exists for distraction, audio quality, learner anxiety, teacher readiness, time constraints, or over-reliance, because no verified source supports a claim on any of them; the draft states this as an explicit gap rather than citing anything.
