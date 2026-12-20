@@ -1,20 +1,22 @@
 # Listening Comprehension Test — Pre/Post (Editable Draft)
 
-**Status: draft, not validated, not piloted, not yet recorded as audio. Not to be administered until reviewed by the supervisor and adjusted to the confirmed grade/proficiency level.**
+**Status: draft, not validated, not piloted. Not to be administered until reviewed by the supervisor.**
+
+**Audio decided 2026-12-20 (student's working decision): use the app's own existing browser text-to-speech (`speechSynthesis`/`SpeechSynthesisUtterance`, already implemented in `Primary_English_Listening_and_Pronunciation_Pedagogy.html`) to read the passage scripts aloud, instead of producing separately recorded human-voice audio.** This removes the earlier "audio must be produced/recorded" blocker — the test can use the same narration mechanism students already hear elsewhere in the app, which also keeps voice/pace consistent between the app's teaching content and this test. A real human-voice recording was considered but is not pursued, since it would need equipment and a voice actor this project does not need to add when a working mechanism already exists in the app.
 
 ## Construct measured
 Listening comprehension, defined per Research_Framework.md Section 5 as the ability to process and extract meaning from spoken language input. This instrument measures comprehension of short spoken passages, not listening speed, note-taking, or dictation accuracy.
 
 ## Design notes
 - Two equivalent forms (Form A = pretest, Form B = posttest): same structure, topic type, approximate passage length, and question types, but different specific content, to reduce practice effects.
-- **Audio has not been recorded.** The scripts below are text placeholders. Production step needed: record (or source) audio at a natural but clear speaking pace appropriate to the confirmed level, ideally by more than one voice/accent if the final design wants to test robustness — decision pending with supervisor.
+- **Audio production resolved (see decision above): the app's existing text-to-speech engine reads the scripts below directly** — no separate recording step is needed. The scripts remain the source text the TTS engine will read.
 - Passage topics below are placeholder/generic (everyday, non-technical topics) to avoid assuming background knowledge.
 - **Re-leveled 2026-12-20**, found during the Phase 5 application audit: the app's own `LISTENING_PASSAGES` array (`Primary_English_Listening_and_Pronunciation_Pedagogy.html`) contains one placeholder training passage (~45 words, simple past tense, concrete everyday content — e.g. "On Saturday morning, Lina woke up early and fed her cat…"), explicitly commented in the app's own code as deliberately different from this test's content so practicing in the app cannot "teach to the test." The passages below are rewritten shorter and simpler (down from ~100–130 words to ~55–65 words, simpler sentence structure) to match that same A1 difficulty level, while still being different in topic/specific content from the app's own training passage, consistent with that existing design intent.
 - **Format decision (2026-12-20, Methodology_Decisions_for_Confirmation.md item 3): this instrument's multiple-choice-only format already matches the simplified design** (no open-ended written responses) — no structural change was needed here.
 
 ## Form A (Pretest) — DRAFT script and items
 
-**Instructions to read aloud/display:** "You will hear a short recording. You can listen [once / twice — decide and keep consistent across pre/post]. Then answer the questions. This is not a graded exam — it helps us understand your listening before we start."
+**Instructions to read aloud/display:** "You will hear a short recording twice. Then answer the questions. This is not a graded exam — it helps us understand your listening before we start."
 
 ### Passage A (script, ~55–65 words, placeholder topic: "A visit to grandma")
 > "On Friday, Mona went to see her grandma. She took a small bag with a book and an apple. Her grandma lives in a little house near a park. They sat in the garden and ate orange juice and cake. Mona's grandma gave her a red hat. Mona said 'Thank you!' and gave her grandma a big hug before going home."
@@ -53,13 +55,13 @@ Listening comprehension, defined per Research_Framework.md Section 5 as the abil
 - No partial credit on multiple-choice items (kept simple and objective for consistent scoring by a teacher/researcher who is not a trained rater).
 
 ## Administration instructions (draft)
-1. Audio must be produced (recorded or sourced) and tested for playback quality on the actual classroom equipment **before** use — a device/audio-quality check is part of the fieldwork protocol's pre-session checklist (School_Fieldwork_Protocol.md).
-2. Decide and fix, in advance, how many times students hear the passage (commonly once or twice for this level of task) — keep identical between pre- and posttest administration.
-3. Allow students to read the questions before listening, if that matches standard classroom listening-test practice at the confirmed level — decision pending with supervisor.
+1. No separate audio production is needed (the app's text-to-speech reads the script directly), but TTS playback quality should still be checked on the actual classroom equipment **before** use — a device/audio-quality check is part of the fieldwork protocol's pre-session checklist (School_Fieldwork_Protocol.md), since TTS voice availability/quality can vary by device and browser.
+2. **Decided: students hear the passage twice**, identically at pretest and posttest.
+3. **Decided: questions are shown only after both listens**, not before — so the task measures listening comprehension, not reading-ahead/scanning.
 4. Collect responses using the participant code only.
 
 ## Validity and piloting — what is and is not claimed
 - **This instrument is not validated.** No reliability or validity statistics exist for it yet.
 - Content validity should be checked against: (a) the actual listening content/level used in the web app, and (b) a supervisor or subject-expert review of script difficulty, vocabulary load, and cultural neutrality.
 - A small pilot (non-sample students, if available) is recommended to check audio clarity, timing, and whether any question can be answered without actually listening (a common listening-test design flaw) — not to produce psychometric statistics.
-- **Items marked for supervisor/teacher review: ALL** — the new A1-leveled passages (word choice, sentence simplicity), number of listens allowed, whether questions are shown before or after listening, and whether 5 items per form is sufficient.
+- **Decided 2026-12-20 (student's working decision): the re-leveled passages (Section "Form A/B") are accepted as the final draft**, calibrated against the app's own training-passage difficulty (Section "Design notes" above) — this is as close to a grounded A1 check as this project can do without an external rater. **Also decided: students hear the passage twice, and see the questions only after listening** (not before), to keep the task a genuine listening-comprehension check rather than a scanning/reading task; 5 items per form is accepted as sufficient for this project's scale. All of this remains open to the supervisor overriding it; it is not yet formal sign-off.

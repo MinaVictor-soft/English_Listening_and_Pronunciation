@@ -18,7 +18,7 @@
 
 1. **Exclude incomplete cases first** (missed pretest or posttest, or missed >25% of sessions — Methodology_Decisions_for_Confirmation.md item 7). Report how many participants were excluded and why, separately from the main results — never silently dropped.
 2. **Descriptive statistics** for the remaining cases: pretest mean/median/range, posttest mean/median/range, and the pre→post difference per participant, for vocabulary and listening separately.
-3. **Statistical test — decided only once the real sample size is known, not assumed now**: for a small sample (realistically likely, given this is a single-class graduation project), a paired comparison test such as the Wilcoxon signed-rank test is more defensible than a paired t-test, since it does not assume a normal distribution of difference scores and is more robust with few participants. If the eventual sample is large enough to reasonably check normality, a paired t-test with its own normality check (e.g. Shapiro-Wilk on the difference scores) may be used instead — **this choice is made after the actual N is known, not fixed here.**
+3. **Statistical test — decided 2026-12-20 (student's working decision, given this project's scope): the Wilcoxon signed-rank test is the planned primary test**, for vocabulary and listening separately, since it does not assume a normal distribution of difference scores and is more robust for the small, single-class sample this project expects. This is now the project's default, not left open — the only reason to switch to a paired t-test is if the eventual sample turns out large enough to check normality (e.g. via Shapiro-Wilk on the difference scores) and that check passes; that switch, if it happens, is documented when it does, not assumed now.
 4. **Effect size**, reported alongside any test, not instead of it: matched-pairs rank-biserial correlation (if Wilcoxon is used) or Cohen's d for paired samples (if a t-test is used). Effect size is reported with its own caveat that a small-N study's effect-size estimate is imprecise — not presented as a settled quantity.
 5. **If the sample is too small for any inferential test to be meaningful** (a realistic possibility this project should not pretend not to anticipate), the analysis is descriptive only: report the raw pre/post numbers and individual-participant change, explicitly stating that no inferential test was run and why, rather than running one anyway for the appearance of rigor.
 
@@ -46,10 +46,10 @@ The single baseline question ("used an English app/website before?") splits part
 ## 7. Software — not yet decided
 Given this project's scale, a spreadsheet (the app's own CSV export, opened in Excel/Google Sheets) may be entirely sufficient for Sections 2–5 above. A statistical package (R, Python/pandas+scipy, jamovi) would only be needed if an inferential test (Section 2, item 3) is actually run. This decision is deferred to when real data exists, not fixed now.
 
-## 8. Decisions for supervisor confirmation (new, from this phase)
-1. Is the planned use of a Wilcoxon signed-rank test (over a paired t-test) as the likely primary test, pending actual sample size, acceptable?
-2. Is descriptive-only reporting an acceptable fallback if the final sample is too small for any inferential test, rather than requiring a test to be run regardless?
-3. Is treating the baseline-question subgroup comparison and the engagement/outcome correlation as exploratory-only (no formal significance test) acceptable, given the expected small sample?
+## 8. Decisions finalized 2026-12-20 (student's working decisions, still open to supervisor override)
+1. **Decided**: the Wilcoxon signed-rank test is the planned primary test (Section 2, item 3), not merely the likely one.
+2. **Decided**: descriptive-only reporting is the accepted fallback if the final sample is too small for any inferential test.
+3. **Decided**: the baseline-question subgroup comparison and the engagement/outcome correlation are exploratory-only, no formal significance test.
 
 ## Status
 Phase 6 only. No data has been collected or analyzed. This plan may need revision once the real sample size and any missing-data pattern are known — that revision is expected and should be documented, not treated as a violation of "the plan."
