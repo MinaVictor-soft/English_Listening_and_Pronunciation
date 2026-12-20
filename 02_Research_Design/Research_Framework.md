@@ -123,12 +123,14 @@ Nothing in this framework assumes or asserts a causal relationship between using
 
 ## 11. Questions requiring supervisor approval
 
-1. Are the five objectives (O1–O5) and seven sub-questions (SQ1–SQ7) an acceptable operationalization of the main RQ?
-2. Is the scope-mismatch framing in Section 9 sufficient, or does the supervisor want the main RQ's wording itself revisited at the institutional level (noting the student's brief says it must stay fixed)?
-3. Are the working definitions in Section 5 acceptable, or does the supervisor require alignment with a specific theoretical framework/source (e.g. a named CALL or engagement model)?
-4. Does the conceptual framework in Section 6 need a moderator/control variable (e.g. prior proficiency) added before design begins?
-5. Is it acceptable that learning outcomes, implementation factors, and learner perceptions all be collected, or should the practical scope be reduced further (e.g. outcomes only)?
-6. Should any variable in Section 8 be ruled in or out now, ahead of the full research design stage?
+Items 1, 2, 4, and 5 were given a working decision by the student on 2026-12-20, to keep the design simple — all still pending formal supervisor sign-off, not supervisor-approved.
+
+1. **Decided: yes, O1–O5 and SQ1–SQ7 stand as written**, no rewording — they were already age-neutral and needed no change for the confirmed primary/A1 level (see Phase3_Research_Design_Review.md).
+2. **Decided: the scope-mismatch framing in Section 9 is sufficient; the main RQ's wording is not revisited** — the student's brief fixes it, and this project treats that as final.
+3. Still open — whether the working definitions in Section 5 should be formally aligned with a named framework. (The project has since added `Theoretical_Framework_SLA_Theories.md`, covering Krashen, Cognitive Load Theory, Mayer, and Nation; the supervisor should confirm whether this satisfies the alignment this question asks about.)
+4. **Decided: yes, add a short baseline proficiency check**, folded into the pretest itself rather than a separate instrument (see Methodology_Decisions_for_Confirmation.md, item 4).
+5. **Decided: keep all three — outcomes, implementation factors, and learner perceptions.** The separate, optional Teacher Feedback Form is dropped from scope (see Methodology_Decisions_for_Confirmation.md, item 5), but the student-facing perception questionnaire stays.
+6. Still open — Section 8's variable list has not been revisited this pass.
 
 ## Status
 This is a framework, not a finalized research design. Methodology (design type, control/comparison, sample, instruments) remains open per the Assumptions & Open Questions Register and must be decided in Stage 2 of the Research Progress Checklist before any instrument is built or data collected.

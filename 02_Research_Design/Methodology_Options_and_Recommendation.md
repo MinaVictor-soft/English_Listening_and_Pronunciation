@@ -45,9 +45,9 @@ Multiple measurement points before, during, and after the intervention (e.g., ba
 
 ## 2. Recommendation
 
-**Recommended default: Option A (one-group pretest/posttest), upgraded to Option C (added mid-point measurement) if the eventual session count/duration comfortably allows it.**
+**Decided 2026-12-20 (student's own working decision, pending supervisor sign-off): Option A (one-group pretest/posttest) only — final, not an interim default.** The Option C upgrade (added mid-point/delayed measurement) is **dropped**, by the student's explicit request to keep the design as simple as possible for a single graduation project: it would add testing sessions, class-time burden, and practice-effect risk for a benefit (seeing whether a gain persists or fades) that this project does not need to demonstrate to answer its own research question.
 
-Rationale: as of 2026-12-19, no comparison class has been confirmed as available (Assumptions_and_Open_Questions.md, item 2–6), and this document does not assume one. Option B is **not recommended as the default** — it should only be adopted if, and only after, the school/supervisor confirms a genuinely comparable second class is both available and willing. If that confirmation happens, Option B should be revisited as the stronger alternative; this document explicitly leaves that door open rather than ruling it out.
+Rationale: as of 2026-12-19, no comparison class has been confirmed as available (Assumptions_and_Open_Questions.md, item 2–6), and this document does not assume one. Option B remains **not the default**, but is left as a conditional alternative, not a complication to plan around now: if the eventual school happens to offer a second, genuinely comparable class, and the student is asked to randomly assign pupils between the two conditions, that could be adopted later without reworking this document's reasoning — but nothing about this project's current design depends on it, and no extra planning is done for it until it is real.
 
 Whichever option is used, the design will be analyzed and reported **descriptively and cautiously** — no causal language ("the app caused/improved X") is used, consistent with Research_Framework.md Section 10. Findings are framed as "observed change associated with the intervention period," not as proof of the web app's effect.
 

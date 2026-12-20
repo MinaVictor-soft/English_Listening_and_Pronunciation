@@ -34,6 +34,7 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] Methodology options compared and a default design recommended (Option A, one-group pretest/posttest) — 2026-12-19, see Methodology_Options_and_Recommendation.md; **not yet approved**
 - [x] Draft methodology chapter structure, school fieldwork protocol, and ethics/safeguarding checklist written — see 02_Research_Design/ and 05_Ethics/Ethics_and_Safeguarding_Checklist.md
 - [x] Phase 3 research-design review completed (2026-12-20) — reconciled Methodology_Decisions_for_Confirmation.md against Assumptions_and_Open_Questions.md (no actual contradiction found), checked objectives/sub-questions against the confirmed primary/A1 level (none needed rewording), and resolved the child-assent timing question — see Phase3_Research_Design_Review.md
+- [x] Student made working decisions (2026-12-20) to simplify most open methodology items: Option A only, simple test formats, folded-in baseline check, teacher-feedback form dropped from scope, 25% incomplete-case rule, no recording, anonymized data only, 2-year retention default, 6-week contingency trigger — **pending formal supervisor sign-off**, see Decision_Log.md and Methodology_Decisions_for_Confirmation.md
 - [ ] Methodology approved by supervisor
 - [ ] School identified and access requested
 - [ ] Grade/level, participant count, sample size confirmed
