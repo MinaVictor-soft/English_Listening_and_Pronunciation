@@ -102,19 +102,40 @@ into one place for the thesis's own limitations section.
   piloted with a representative sample at the time of this writing — see
   `03_Instruments/Vocabulary_Test_PrePost.md` and
   `Listening_Test_PrePost.md`.
+- **Vocabulary test uses one form, not two (updated 2026-12-20, Phase 5).**
+  The app currently teaches only 8 vocabulary items in total, too few to
+  build two non-overlapping parallel forms — the same 8 items are used at
+  both pretest and posttest, a real practice-effect risk disclosed here,
+  not hidden. If the app's vocabulary content grows before fieldwork,
+  this could be revisited.
+- **Statistical test choice deferred to the real sample size (Phase 6,
+  `07_Analysis/Analysis_Plan.md`).** A Wilcoxon signed-rank test is
+  preferred over a paired t-test for the expected small, single-class
+  sample; if the eventual sample is too small for any inferential test
+  to be meaningful, results will be reported descriptively only — stated
+  as a planned possibility, not an after-the-fact excuse.
 
-### 2.2 Literature-review limitations
-- **Narrow evidence base.** Only 6 sources are independently verified as
-  of this draft (`01_Literature_Review/Reference_Ledger.md`); two named
-  themes (a full listening systematic review, and several complication
-  factors — distraction, audio quality, learner anxiety, teacher
-  readiness, time constraints, over-reliance) currently have **no
-  verified-source support** and are flagged, not fabricated, in
-  `Literature_Review_Draft.md`.
-- **One source used with an explicit caveat (S4)** — bibliographically
-  genuine but published in a venue outside its subject area with signs of
-  low editorial scrutiny; cited only with that caveat stated, never as
-  equivalent in authority to the other sources.
+### 2.2 Literature-review limitations (updated 2026-12-20, Phase 7)
+- **Evidence base: 12 independently verified sources** as of this draft
+  (`01_Literature_Review/Reference_Ledger.md`: S1–S3, S5–S6, S11–S15,
+  S17–S18 — S4 and S16 were removed by the student's own decision on
+  2026-12-20 and are retired IDs, not reused). Most of these are
+  **abstract-level verified**, not full-text read — see
+  `Literature_Review_Quality_Audit.md` for the per-source tier.
+- **Remaining gaps, after two further search passes**: listening
+  comprehension specifically for primary-level EFL learners (any
+  country) has **zero verified sources**; audio quality and time-
+  constraint complications have **zero verified sources**; teacher
+  readiness **reverted to zero verified sources** after S16's removal.
+  Learner anxiety (S15) and listening-specific cognitive load (S13) are
+  each supported by one source, but not for a primary/A1 population
+  specifically — do not over-extend them to this project's age band
+  without noting that mismatch.
+- **Strongest age/context match found**: S17 and S18 are both Egyptian,
+  primary-level, vocabulary-technology studies (abstract-level
+  verified directly from the publisher's page, not a search snippet) —
+  the project's best available evidence for its own setting, though
+  neither has had its full text read.
 - **One source (S6) is an L1, not L2, study**, usable only as a
   design-analogue, not as direct evidence for this project's language-
   acquisition claims.
@@ -148,12 +169,26 @@ into one place for the thesis's own limitations section.
 This is the thesis-ready reference list, formatted as it should appear in
 the final document (alphabetical, hanging-indent convention noted), drawn
 from the verified entries in `01_Literature_Review/Reference_Ledger.md`.
-**Only the 6 verified sources below may be cited anywhere in this project**
-— no other source has been independently checked.
+**Updated 2026-12-20 (Phase 7) to the current 12 verified sources — S4
+(Kaiser & Ivancheva) and S16 (Krishna Radi & Md Zabit) are removed, per
+the student's own decision; their IDs are retired, not reused. Only the
+sources below may be cited anywhere in this project** — no other source
+has been independently checked.
+
+Dong, L., Mohammed, S. J., Abdel-Al Ibrahim, K. A., & Rezai, A. (2022).
+Fostering EFL learners' motivation, anxiety, and self-efficacy through
+computer-assisted language learning- and mobile-assisted language
+learning-based instructions. *Frontiers in Psychology, 13*, Article
+899557. https://doi.org/10.3389/fpsyg.2022.899557
 
 Egbert, J., & Yang, Y.-F. (2004). Mediating the digital divide in CALL
 classrooms: Promoting effective language tasks in limited technology
 contexts. *ReCALL, 16*(2), 280–291. https://doi.org/10.1017/S0958344004000321
+
+El Tawab, S. M. I. (2025). The effect of artificial intelligence (AI)
+approach to develop EFL vocabulary among primary pupils. *العلوم
+التربوية [Educational Sciences], 33*(2), 55–73.
+https://doi.org/10.21608/SSJ.2025.443758 *(abstract-level verified only)*
 
 Hwang, H.-B., Coss, M. D., Loewen, S., & Tagarelli, K. M. (2024).
 Acceptance and engagement patterns of mobile-assisted language learning
@@ -161,16 +196,36 @@ among non-conventional adult L2 learners: A survival analysis. *Studies in
 Second Language Acquisition, 46*(4), 969–995.
 https://doi.org/10.1017/S0272263124000354
 
-Kaiser, E. B., & Ivancheva, M. (2022). Transcending motivation barriers in
-technology enhanced language learning: A social inequalities perspective.
-*Journal of Biomedical Research & Environmental Sciences, 3*(3), 227–235.
-https://doi.org/10.37871/jbres1427 *(cite only with the venue caveat in
-Reference_Ledger.md — not an education-subject journal)*
+Ishaq, K., Mat Zin, N. A., Rosdi, F., Jehanghir, M., Ishaq, S., & Abid, A.
+(2021). Mobile-assisted and gamification-based language learning: A
+systematic literature review. *PeerJ Computer Science, 7*, e496.
+https://doi.org/10.7717/peerj-cs.496 *(abstract-level verified only)*
 
 Liu, X., Ni, C., & Liu, Y. (2023). Effects of mobile-assisted reading
 materials on children's L1 lexical development. *Frontiers in Psychology,
 14*, Article 1144427. https://doi.org/10.3389/fpsyg.2023.1144427 *(L1
 study — design-analogue use only, not L2 evidence)*
+
+Rahimi, M., & Sayyadi, A. (2019). The effect of cognitive-based listening
+instruction on EFL learners' listening comprehension and cognitive load.
+*Indonesian Journal of Applied Linguistics, 9*(2), 382–394.
+https://doi.org/10.17509/ijal.v9i2.20236 *(abstract-level verified only)*
+
+Sharaf, S. A. I. (2024). Using mobile augmented reality applications to
+develop EFL vocabulary learning of primary stage pupils and their
+interest in learning it. *Journal of the Faculty of Education, Mansoura
+University, 127*(4), 203–221. https://doi.org/10.21608/MAED.2024.409537
+*(abstract-level verified only)*
+
+Teymouri, Z. (2024). Digital flashcards in mobile-assisted vocabulary
+learning: A mini review. *Frontiers in Education, 9*, 1496578.
+https://doi.org/10.3389/feduc.2024.1496578 *(abstract-level verified
+only; a review, not a primary study)*
+
+Yowaboot, C., & Sukying, A. (2022). Using digital flashcards to enhance
+Thai EFL primary school students' vocabulary knowledge. *English
+Language Teaching, 15*(7), 61–[end page not independently confirmed].
+https://doi.org/10.5539/elt.v15n7p61 *(abstract-level verified only)*
 
 Yu, A., & Trainin, G. (2022). A meta-analysis examining
 technology-assisted L2 vocabulary learning. *ReCALL, 34*(2), 235–252.
@@ -179,14 +234,15 @@ https://doi.org/10.1017/S0958344021000239
 Zhang, R., Zou, D., & Cheng, G. (2023). A systematic review of
 technology-enhanced L2 listening development since 2000. *Language
 Learning & Technology, 27*(3), 41–64. https://doi.org/10.64152/10125/73531
-*(bibliographic citation only — no finding from this source may be
-quoted/paraphrased until its full text is read and verified)*
+*(bibliographic + abstract-level findings only — no further finding from
+this source may be quoted/paraphrased until its full text is read and
+verified)*
 
 **Before final submission:** re-run every DOI link, confirm no formatting
 drift, and add any newly verified sources from
-`01_Literature_Review/Claims_Needing_Stronger_Evidence.md` once they are
-fetched and logged in the Reference Ledger — do not add a citation here
-that is not already a row in `Reference_Ledger.md`.
+`01_Literature_Review/Screening_Log.md` once they are fetched and logged
+in the Reference Ledger — do not add a citation here that is not already
+a row in `Reference_Ledger.md`.
 
 ---
 
@@ -241,3 +297,11 @@ references) and for anticipated committee questions about sample
 adequacy. It contains no findings and no claim that data collection has
 occurred. Revise the abstract once real results exist — do not leave this
 draft's "has not yet occurred" wording in the final submission.
+
+**Phase 7 sync (2026-12-20):** Sections 2.2 and 3 were brought up to date
+with everything decided in Phases 2–6 of this review (the S4/S16 removal,
+the 6 new sources added since this document was first written, the
+single-form vocabulary test, and the deferred statistical-test choice).
+Section 1 (the abstract) and Section 4 (sample-size justification) needed
+no change — both were already written in a way consistent with these
+later decisions.
