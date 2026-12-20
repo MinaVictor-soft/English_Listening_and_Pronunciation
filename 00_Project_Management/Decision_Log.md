@@ -47,6 +47,8 @@ Record every decision that shapes the project's scope, design, or methodology. D
 
 | 2026-12-20 | Added a theoretical-framework supplement (`01_Literature_Review/Theoretical_Framework_SLA_Theories.md`) grounding the design in four established SLA/learning-science theories — Krashen's Input Hypothesis, Cognitive Load Theory, Mayer's Cognitive Theory of Multimedia Learning, and Nation's framework of word knowledge | Student asked for an idea that adds academic weight without requiring new field data; ties existing design choices (multimodal presentation, vocabulary-test item mix) and existing named complications (cognitive load, learner anxiety) to named theory instead of pragmatic justification alone | Student (via assisted drafting) | **Yes — supervisor should confirm this theoretical grounding is acceptable and sufficient, or specify a different required framework** |
 
+| 2026-12-20 | Created a single, final, ready-to-print "Pilot Session Sheet" (`Pilot_and_Implementation_Pack/Pilot_Session_Sheet.md` + Word version) consolidating attendance, the five pilot-protocol observation dimensions, fidelity checks, and incident logging onto one page | Student asked for one final sheet the team can actually fill by hand during the pilot, instead of several separate reference documents | Student | No — it is an operational consolidation of already-approved-pending content, not a new design decision; it still requires the same readiness approvals as any pilot use before real students fill anything in |
+
 ## Pending decisions (not yet made)
 - Target school, grade/level, and participant recruitment method.
 - Sample size and whether a control/comparison group will be used.

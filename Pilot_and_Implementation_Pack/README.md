@@ -35,6 +35,7 @@ page points to when needed.
 |---|---|
 | `Readiness_Checklist.md` | Single master go/no-go checklist spanning approvals, consent, instruments, content, devices, connectivity, audio, room setup, and roles — the gate before any pilot or intervention session. |
 | `Pilot_Protocol.md` | How a small controlled pilot will check clarity, timing, technical reliability, content suitability, and instrument instructions **before** the real intervention — and how pilot data will (or will not) count toward the final dataset. |
+| `Pilot_Session_Sheet.md` (+ `ورقة_جلسة_التجربة_الاستطلاعية.docx`) | **The single, final, ready-to-print sheet actually filled in during each pilot session** — consolidates attendance, the five pilot-protocol observation dimensions, fidelity checks, and incident logging onto one page, instead of juggling several separate files in the room. |
 | `Session_Implementation_Guide.md` | **Simplified trainer-facing guide (in Arabic)** — simple, step-by-step instructions for the trainer (المدرب) actually running a session with the app: before-session checks, how to walk a student through each activity, and the one rule (technical help only, never content answers). Placeholders for duration/session count still noted but kept minimal. |
 | `Attendance_and_Fidelity_Log.md` | Per-session attendance and implementation-fidelity log templates, using anonymous participant codes only. |
 | `Troubleshooting_Guide.md` | Step-by-step fixes for device, browser, audio, connectivity, and login/session-code problems during a live session. |
