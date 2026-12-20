@@ -17,6 +17,7 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [x] First 8 claims mapped in Claim_to_Source_Evidence_Matrix.md (2026-12-19) — more to follow as more sources are verified
 - [x] Literature review draft written (thematic, 5 themes, 6 sources) — 2026-12-19, see Literature_Review_Draft.md; Theme 2 (listening) and 6 named complications still have no verified-source content
 - [x] Research gap and rationale drafted — see Research_Gap_and_Rationale.md
+- [x] Theoretical framework supplement added (2026-12-20) — four established SLA/learning-science theories (Krashen's Input Hypothesis, Cognitive Load Theory, Mayer's Multimedia Learning, Nation's word-knowledge framework) grounding existing design choices and named complications — see Theoretical_Framework_SLA_Theories.md; not yet reviewed by supervisor
 - [ ] Literature review reviewed by supervisor
 - [ ] Additional searches run to fill Theme 2 and the 6 unsupported complication themes (see Claims_Needing_Stronger_Evidence.md)
 
