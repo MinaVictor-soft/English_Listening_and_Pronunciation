@@ -33,6 +33,7 @@ Check off items only when genuinely complete (not drafted-but-unverified). Dates
 - [ ] Research framework approved by supervisor (see Research_Framework.md Section 11)
 - [x] Methodology options compared and a default design recommended (Option A, one-group pretest/posttest) — 2026-12-19, see Methodology_Options_and_Recommendation.md; **not yet approved**
 - [x] Draft methodology chapter structure, school fieldwork protocol, and ethics/safeguarding checklist written — see 02_Research_Design/ and 05_Ethics/Ethics_and_Safeguarding_Checklist.md
+- [x] Phase 3 research-design review completed (2026-12-20) — reconciled Methodology_Decisions_for_Confirmation.md against Assumptions_and_Open_Questions.md (no actual contradiction found), checked objectives/sub-questions against the confirmed primary/A1 level (none needed rewording), and resolved the child-assent timing question — see Phase3_Research_Design_Review.md
 - [ ] Methodology approved by supervisor
 - [ ] School identified and access requested
 - [ ] Grade/level, participant count, sample size confirmed

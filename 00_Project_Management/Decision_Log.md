@@ -62,6 +62,8 @@ Record every decision that shapes the project's scope, design, or methodology. D
 
 | 2026-12-20 | **Student decided to remove S4 (Kaiser & Ivancheva, 2022) and S16 (Krishna Radi & Md Zabit, 2025) from the literature review entirely**, rather than keep them with caveats as the prior passes had done | S4's venue is non-education with zero citations; S16's DOI was unresolved and its source page was never opened — the student judged both below the bar for inclusion even with a caveat | Student | Final — both IDs retired, not reused. "Unequal device/internet access"/"usability" now rest on S3 alone; "teacher readiness" reverts to having no verified source. No replacement was found for either claim — this is a real narrowing of the evidence base, recorded here so it is never mistaken for an oversight |
 
+| 2026-12-20 | Completed Phase 3 (research-design) review: reconciled Methodology_Decisions_for_Confirmation.md with Assumptions_and_Open_Questions.md (no contradiction found, kept as two separate files), confirmed Research_Framework.md's objectives/sub-questions need no rewording for the primary/A1 level, and resolved that child-assent procedures apply regardless of exact grade | Keeps the research-design documents internally consistent now that the level is confirmed, without inventing a methodology decision that hasn't actually been made | Student | No methodology (design type, control group, sample, instruments) was decided — all of Research_Framework.md Section 11 and Methodology_Decisions_for_Confirmation.md remain open for supervisor confirmation |
+
 ## Pending decisions (not yet made)
 - Target school, grade/level, and participant recruitment method.
 - Sample size and whether a control/comparison group will be used.

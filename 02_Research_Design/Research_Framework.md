@@ -5,6 +5,8 @@
 
 Topic: Technology-Enhanced Learning Environments. This question and the topic are fixed per the Project Brief and Decision Log; nothing below replaces or rewords them. The framework below operationalizes the question for a feasible school-based intervention — it narrows *what is measured*, not *what is asked*.
 
+**Phase 3 note (2026-12-20):** the target participant level is now confirmed as primary (A1) (see Decision_Log.md). This framework's objectives and sub-questions below were written age-neutrally and need no rewording as a result — none of them assume a secondary/tertiary population. Two downstream consequences of the confirmed level are tracked elsewhere, not here: child-assent procedures apply (Methodology_Decisions_for_Confirmation.md, item 9) and the draft instrument items need re-leveling to A1 difficulty (03_Instruments/Vocabulary_Test_PrePost.md, Listening_Test_PrePost.md).
+
 ## 2. Research objectives
 
 | # | Objective |
